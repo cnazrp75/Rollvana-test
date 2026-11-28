@@ -650,7 +650,7 @@ function Prefs({st,act,reduced}){
     </div>
   </${Sec}>`;
 }
-const GL={f:["دختر","f"],m:["پسر","m"],n:["نگفته","n"]};
+const GL={f:["زن","f"],m:["مرد","m"],n:["نگفته","n"]};
 function Field({id,label,value,onChange,err,ok,hint,ltr,type,ro,icon,ph}){
   return html`<div class=${"ax-fd"+(err?" err":"")+(ok?" ok":"")+(ro?" ro":"")}>
     <label for=${id}>${label}</label>
@@ -689,7 +689,7 @@ function Edit({mode,desk,onClose,onSave,reduced}){
         ${fail&&html`<div class="ax-ban" role="alert"><${I} n="warning-circle"/>ذخیره نشد. دوباره تلاش کنید.</div>`}
         <${Field} id="f-name" label="نام" value=${name} onChange=${setName} err=${eName}/>
         <fieldset class="ax-gd"><legend>جنسیت</legend>
-          <div role="radiogroup" aria-label="جنسیت">${["f","m","n"].map(k=>html`<button key=${k} type="button" role="radio" aria-checked=${g===k} class=${"ax-gt"+(g===k?" on":"")} onClick=${()=>setG(k)}><${Av} k=${k} size=${40}/><span>${GL[k][0]}</span></button>`)}</div>
+          <div role="radiogroup" aria-label="جنسیت">${["f","m","n"].map(k=>html`<button key=${k} type="button" role="radio" aria-checked=${g===k} class=${"ax-gt"+(g===k?" on":"")} onClick=${()=>setG(k)}><${Av} k=${k} size=${52}/><span>${GL[k][0]}</span></button>`)}</div>
         </fieldset>
         <${Field} id="f-user" label="نام کاربری" value=${user} onChange=${setUser} ltr=${true} icon="at" err=${taken?"این نام کاربری را کس دیگری دارد":null} ok=${!taken&&user?"این نام آزاد است":null}/>
         <${Field} id="f-mail" label="ایمیل (اختیاری)" value=${mail} onChange=${setMail} ltr=${true} icon="mail" hint="برای بازیابی رمز"/>

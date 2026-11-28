@@ -18,8 +18,7 @@ html .hdr .login:focus-visible,html .hdr .sub:focus-visible,html .hdr .ib.bell:f
 .bcnt{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--v);color:var(--on-light);font:var(--w-bold) 11px/17px var(--f-ui);text-align:center;box-shadow:0 0 0 1.5px rgba(7,7,8,.82);pointer-events:none;direction:rtl;white-space:nowrap}
 .bcnt.cap{right:-9px;padding:0 4px 0 5px}
 .avw{display:grid;place-items:center;width:22px;height:22px;line-height:0}
-.avg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
-.avg .hair{fill:currentColor;stroke-width:6}
+.avg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
 .mg2 .av .avw,.who .avw{width:26px;height:26px}
 @media (min-width:1024px){html .hdr .login,html .hdr .sub{height:36px!important;padding:0 14px!important;font-size:var(--fs-13)!important}html .hdr .ib.bell,html .hdr .av{width:36px!important;height:36px!important}html .hdr .hl{gap:8px!important}}
 html .hdr .bell .cnt{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;font-size:11px;font-weight:var(--w-bold);line-height:17px;box-shadow:0 0 0 1.5px rgba(7,7,8,.82)}
