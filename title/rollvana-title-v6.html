@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1129b">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1129c">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -408,10 +408,9 @@ function MainBtn({t,access,prog,reduced}){
   else if(access==="nosub")label="خرید اشتراک برای تماشا";
   else if(prog){label=t.kind==="film"?"ادامه از "+t.progress.at:"ادامه‌ی فصل "+fa(t.progress.s)+"، قسمت "+fa(t.progress.e);p=t.progress.p;left=t.progress.leftLong}
   else label=t.kind==="film"?"تماشا":"تماشای فصل ۱، قسمت ۱";
-  return html`<${motion.a} href="#" class=${"cta play2"+(p!=null?" resume":"")+(p!=null?" lng":"")} whileTap=${{scale:.97}} transition=${SPR} aria-label=${p!=null?label+"، "+left:label}>
+  return html`<${motion.a} href="#" class=${"cta play2 csm"+(p!=null?" resume":"")} whileTap=${{scale:.97}} transition=${SPR} aria-label=${p!=null?label+"، "+left:label}>
     <${I} n="play"/><span class="pl">${label}</span>
-    ${p!=null&&html`<span class="trk2" aria-hidden="true"><${motion.i} initial=${{scaleX:0}} animate=${{scaleX:p}} transition=${{duration:reduced?0:.8,delay:.6,ease:EASE}}/></span>`}
-  </${motion.a}>`;
+  </${motion.a}>${p!=null&&html`<span class="prg" aria-hidden="true"><span class="prt num">${left}</span><span class="prb"><${motion.i} initial=${{scaleX:0}} animate=${{scaleX:p}} transition=${{duration:reduced?0:.8,delay:.6,ease:EASE}}/></span></span>`}`;
 }
 function IconToggle({on,onClick,label,onLabel,paths}){
   return html`<${motion.button} class="ic2" aria-pressed=${on} aria-label=${on?onLabel:label} onClick=${onClick} whileTap=${{scale:.9}}>

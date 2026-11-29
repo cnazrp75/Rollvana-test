@@ -40,3 +40,16 @@ html.gold body .top .urv .rvm{height:18px}
 html.gold body .top .urv b{font-size:15px}
 html.gold body .top .ub{width:40px;height:40px}
 }
+html.gold body .top .row1{align-items:center!important}
+html.gold body .top .row1 .cta.csm{flex:0 0 auto!important;width:auto!important;min-width:0!important;height:42px!important;min-height:0!important;padding:0 18px!important;gap:8px!important;font-size:13.5px!important;border-radius:var(--rv-r-ctl)!important}
+html.gold body .top .row1 .cta.csm .i{width:16px!important;height:16px!important}
+html.gold body .top .prg{display:flex;flex-direction:column;gap:7px;min-width:0;flex:0 1 128px}
+html.gold body .top .prt{font-size:12px;line-height:1;color:rgba(246,238,228,.74);white-space:nowrap}
+html.gold body .top .prb{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+html.gold body .top .prb i{display:block;height:100%;background:var(--rv-light);transform-origin:right center;border-radius:2px}
+@media (min-width:1024px){
+html.gold body .top .row1 .cta.csm{height:48px!important;padding:0 22px!important;font-size:14.5px!important}
+html.gold body .top .row1 .cta.csm .i{width:18px!important;height:18px!important}
+html.gold body .top .prg{flex-basis:140px;margin-inline-end:8px}
+html.gold body .top .prt{font-size:13px}
+}
