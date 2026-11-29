@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1130q">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1201l">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -540,9 +540,9 @@ function Top({t,access,free,prog,desk,reduced,toast,onRate,vote}){
         paths=${[["M7 5h3.5v14H7z","M7 4.5l6 3.75v7.5L7 19.5z"],["M13.5 5H17v14h-3.5z","M13 8.25l6 3.75v0l-6 3.75z"]]}/>
     </div>`}
       <${motion.div} class="tc" variants=${INFO} initial="hide" animate="show" custom=${reduced}>
-      <${motion.div} class="thead" variants=${ITEM} custom=${reduced}><h1 class="tl"><img src=${M("l-"+t.s+".png")} alt=${t.en}/><span class="tn tnk"><span class="tk"><span class="klab2">${t.kind==="film"?"فیلم":"سریال"}</span> <span class="num tky">${fa(t.y)}</span></span><b>${t.fa}</b></span></h1></${motion.div}>
+      <${motion.div} class="thead" variants=${ITEM} custom=${reduced}><h1 class="tl"><img src=${M("l-"+t.s+".png")} alt=${t.en}/><span class="tn tnk3"><span class="kk3"><span class="mk">${t.kind==="film"?"دانلود فیلم":"دانلود سریال"}</span><i class="sep" aria-hidden="true"></i><span class="num">${fa(t.y)}</span></span><b>${t.fa}</b></span></h1></${motion.div}>
       <${motion.div} class="minfo" variants=${ITEM} custom=${reduced}>
-        <div class="tmeta mline"><span>${t.g.join("، ")}</span><i class="sep" aria-hidden="true"></i><span>${t.rt}</span></div>
+        <div class="tmeta mline"><span class="mg"><span class="mgg">${t.g.join("، ")}</span></span><i class="sep" aria-hidden="true"></i><span>${t.rt}</span></div>
       </${motion.div}>
       <${motion.div} class="rpanel rin" variants=${ITEM} custom=${reduced}>
         <div class="ext">
