@@ -404,3 +404,14 @@ html.gold body .top>.grade{background:linear-gradient(rgba(14,14,16,.5) 0,rgba(1
 html.gold body .top .tn.tnk3 .kk3{gap:12px!important}
 html.gold body .top .tmeta.mline>span,html.gold body .top .tmeta .mgg,html.gold body .top .tn.tnk3 .kk3 .num{font-size:11px!important;font-weight:520!important}
 @media (min-width:1024px){html.gold body .top .tmeta.mline>span,html.gold body .top .tmeta .mgg,html.gold body .top .tn.tnk3 .kk3 .num{font-size:12px!important}}
+html.gold body .top .rpanel .en{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-family:inherit}
+html.gold body .top .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.gold body .top>.tlogo2{position:absolute;z-index:3;top:calc(var(--hdrH,60px) + 14px);left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+html.gold body .top>.tlogo2 img{display:block;width:auto;max-width:min(62vw,250px);max-height:72px;object-fit:contain;filter:drop-shadow(0 2px 14px rgba(0,0,0,.45))}
+html.gold body .top .row1 .tctl.tctlb{position:static!important;inset:auto!important;margin-inline-start:auto!important;display:flex!important;gap:4px!important;z-index:auto!important}
+@media (min-width:1024px){html.gold body .top>.tlogo2{top:calc(var(--hdrH,76px) + 18px)}html.gold body .top>.tlogo2 img{max-width:380px;max-height:112px}}
+@media (min-width:1024px){html.gold body .top>.tc{padding-top:144px!important}}
+html.gold body .top>.grade{background:linear-gradient(rgba(14,14,16,.78) 0,rgba(14,14,16,.42) 130px,rgba(14,14,16,0) 270px,rgba(14,14,16,0) 46%,rgba(14,14,16,.45) 62%,rgba(14,14,16,.82) 80%,rgb(14,14,16) 100%)!important}
+@media (min-width:1024px){html.gold body .top>.grade{background:linear-gradient(rgba(14,14,16,.8) 0,rgba(14,14,16,.45) 160px,rgba(14,14,16,0) 320px,rgba(14,14,16,0) 50%,rgba(14,14,16,.5) 74%,rgba(14,14,16,.85) 90%,rgb(14,14,16) 100%),linear-gradient(to left,rgba(14,14,16,.8) 0,rgba(14,14,16,.5) 30%,rgba(14,14,16,0) 58%)!important}}
+html.gold body .top>.tlogo2{top:calc(var(--hdrH,60px) - 10px)!important}
+@media (min-width:1024px){html.gold body .top>.tlogo2{top:calc(var(--hdrH,76px) - 14px)!important}}
