@@ -164,3 +164,20 @@ html.gold body .top .useg .ub.up.on{background:#1f9d55!important;color:#fff!impo
 html.gold body .top .useg .ub.dn.on{background:#d64545!important;color:#fff!important;box-shadow:none!important}
 @media (max-width:1023px){html.gold body .top .useg{gap:4px!important}}
 @media (min-width:1024px){html.gold body .top .useg .ub,html.gold body .top .useg .ub+.ub{border-radius:999px!important}}
+html.gold body .top{--lh-gap:10px;--in-gap:8px;--fs-l:12.5px;--fs-v:13.5px}
+@media (min-width:1024px){html.gold body .top{--lh-gap:14px;--in-gap:12px;--fs-l:14px;--fs-v:15px}}
+html.gold body .top .thead .kick2{margin:0 0 var(--lh-gap)!important;gap:var(--in-gap)!important}
+html.gold body .top .klab2{font-size:var(--fs-l)!important;font-weight:760!important;gap:var(--in-gap)!important}
+html.gold body .top .kg2{font-size:var(--fs-l)!important;font-weight:520!important}
+html.gold body .top .tmeta.mline{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:var(--in-gap)!important;margin:var(--lh-gap) 0 0!important;font-size:var(--fs-l)!important;line-height:1.3!important;color:rgba(246,238,228,.74)!important;white-space:nowrap}
+html.gold body .top .tmeta.mline>span{font-size:inherit!important;color:inherit!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;font-weight:400!important}
+html.gold body .top .tmeta.mline .sep,html.gold body .top .srow .sdot{display:block;width:3px!important;height:3px!important;border-radius:50%!important;background:rgba(246,238,228,.6)!important;flex:none}
+html.gold body .top .srow{margin:var(--lh-gap) 0 0!important;gap:var(--in-gap)!important;line-height:1.3}
+html.gold body .top .srow b{font-size:var(--fs-v)!important}
+html.gold body .top .srow .ivn,html.gold body .top .srow .sv small{font-size:calc(var(--fs-l) - 1.5px)!important}
+html.gold body .top .acts{margin-top:calc(var(--lh-gap) + 6px)!important}
+@media (max-width:1023px){html.gold body .top .srow{gap:6px!important}html.gold body .top .srow .sc2,html.gold body .top .srow .urv{gap:3px!important}}
+html.gold body .top .minfo{margin-top:var(--lh-gap)!important}
+html.gold body .top .minfo>.tmeta.mline{margin-top:0!important}
+html.gold body .top .acts{margin-top:var(--lh-gap)!important}
+html.gold body .top .thead{row-gap:0!important}
