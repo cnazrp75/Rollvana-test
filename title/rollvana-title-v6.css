@@ -1,0 +1,14 @@
+html.gold body .cta.play2{border-radius:var(--rv-r-ctl);background:var(--rv-light);color:var(--rv-on-light);box-shadow:none}
+html.gold body .cta.play2:hover{background:var(--rv-light-hi)}
+html.gold body .dqg{border-radius:var(--rv-r-ctl)}
+html.gold body li.rec .dqg{background:var(--rv-light);color:var(--rv-on-light)}
+html.gold body li.rec .dqg:hover{background:var(--rv-light-hi)}
+html.gold body .edl1{background:var(--rv-light);color:var(--rv-on-light)}
+html.gold body .edl1:hover{background:var(--rv-light-hi)}
+html.gold body .vb,html.gold body .seasondl,html.gold body .review .grp button,html.gold body .review>div button,html.gold body .cm9f button,html.gold body .cmt .ft button,html.gold body .tqt button,html.gold body .spo .veil span{border-radius:var(--rv-r-ctl)}
+html.gold body .seg2{border-radius:var(--rv-r-ctl)}
+html.gold body .seg2 button,html.gold body .seg2 .ind{border-radius:var(--rv-r-small)}
+html.gold body .etr{border-radius:var(--rv-r-small)}
+html.gold body .bdg.dub,html.gold body .aichip,html.gold body .kcb{border-radius:var(--rv-r-tag)}
+html.gold body .epdl li.cur .qs .edl1{background:var(--rv-light);color:var(--rv-on-light)}
+html.gold body .top .minfo .bdg.dub{border-radius:var(--rv-r-tag)}

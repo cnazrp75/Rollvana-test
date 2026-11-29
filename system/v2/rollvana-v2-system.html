@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سیستم طراحی رولوانا · نسخه‌ی ۲</title>
+<link rel="stylesheet" href="rollvana-v2-tokens.css">
+<link rel="stylesheet" href="rollvana-v2-components.css">
+<style>
+body{margin:0}
+.sh{max-width:1180px;margin:0 auto;padding:56px var(--rv-pad) 96px}
+.sh header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:56px}
+.sh header img{height:30px;width:auto}
+.sh h1{margin:0 0 8px;font:var(--rv-w-black) 34px/1.3 var(--rv-font)}
+.sh .intro{max-width:640px;margin:0}
+.sec{padding:40px 0;border-top:1px solid var(--rv-line)}
+.sec>.rv-h2{margin-bottom:6px}
+.sec>.rv-meta{margin:0 0 24px}
+.grid{display:grid;gap:14px}
+.sw{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.swc{border-radius:var(--rv-r-ctl);overflow:hidden;background:var(--rv-night-1);box-shadow:inset 0 0 0 .5px var(--rv-hair)}
+.swc i{display:block;height:72px}
+.swc div{padding:10px 12px 12px;display:grid;gap:3px}
+.swc b{font:var(--rv-w-semi) 13px/1.3 var(--rv-font)}
+.swc code{font:400 11px/1.3 ui-monospace,monospace;color:var(--rv-m);direction:ltr;text-align:right}
+.spec{display:grid;grid-template-columns:200px 1fr;gap:12px 24px;align-items:center}
+.spec>.rv-meta{line-height:1.6}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.posters{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
+.stills{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.rv-card .rv-meta{margin-top:3px}
+.dont{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.dont li{display:flex;gap:10px;align-items:baseline;color:var(--rv-t-warm);font:var(--rv-w-reg) 14px/1.7 var(--rv-font)}
+.dont li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--rv-neg);transform:translateY(-2px)}
+.type>div{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:baseline;padding:10px 0}
+.radii{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.radii div{height:72px;background:var(--rv-night-2);box-shadow:inset 0 0 0 1px var(--rv-hair-card);display:grid;place-items:center;font:var(--rv-w-mid) 12px/1.4 var(--rv-font);color:var(--rv-m);text-align:center}
+.tabsdemo{max-width:338px}
+.tabsdemo a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding-bottom:4px;color:var(--rv-m);text-decoration:none;font:var(--rv-w-mid) 11px/1 var(--rv-font)}
+.tabsdemo a[aria-current=page]{color:var(--rv-t)}
+.tabsdemo svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:1023px){
+  .sh{padding-top:32px}
+  .sh h1{font-size:22px}
+  .spec,.type>div{grid-template-columns:1fr;gap:8px}
+  .posters{grid-template-columns:repeat(2,1fr)}
+  .stills{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="rv">
+<div class="sh">
+<header>
+  <div>
+    <h1>سیستم طراحی رولوانا</h1>
+    <p class="rv-lead intro">نسخه‌ی ۲، ساخته‌شده از روی صفحه‌ی اصلی تأییدشده. هر مقدار این صفحه از خود صفحه‌ی اصلی اندازه گرفته شده است. صفحه‌های تازه فقط از این دو فایل استفاده می‌کنند: <span class="num">rollvana-v2-tokens.css</span> و <span class="num">rollvana-v2-components.css</span>.</p>
+  </div>
+  <img src="../../brand/rollvana-logo-ali-96.png" alt="رولوانا">
+</header>
+
+<section class="sec">
+  <h2 class="rv-h2">رنگ</h2>
+  <p class="rv-meta">سیاهِ کم‌نور با یک رنگ اصلی: زرد. رنگ دیگری روی صفحه نمی‌آید، جز سه رنگ وضعیت برای نمودار نظر مخاطب.</p>
+  <div class="grid sw">
+    <div class="swc"><i style="background:var(--rv-light)"></i><div><b>زرد اصلی</b><code>--rv-light #F5C451</code></div></div>
+    <div class="swc"><i style="background:var(--rv-light-hi)"></i><div><b>زرد هاور</b><code>--rv-light-hi #FADF92</code></div></div>
+    <div class="swc"><i style="background:var(--rv-light-14)"></i><div><b>زرد کم‌رنگ</b><code>--rv-light-14</code></div></div>
+    <div class="swc"><i style="background:var(--rv-page)"></i><div><b>پس‌زمینه‌ی صفحه</b><code>--rv-page #0E0E10</code></div></div>
+    <div class="swc"><i style="background:var(--rv-night-0)"></i><div><b>شب ۰</b><code>--rv-night-0 #070708</code></div></div>
+    <div class="swc"><i style="background:var(--rv-night-1)"></i><div><b>شب ۱</b><code>--rv-night-1 #141416</code></div></div>
+    <div class="swc"><i style="background:var(--rv-night-2)"></i><div><b>شب ۲</b><code>--rv-night-2 #1B1B1E</code></div></div>
+    <div class="swc"><i style="background:var(--rv-night-3)"></i><div><b>شب ۳</b><code>--rv-night-3 #26262A</code></div></div>
+    <div class="swc"><i style="background:var(--rv-poster)"></i><div><b>زمینه‌ی پوستر</b><code>--rv-poster #17171A</code></div></div>
+    <div class="swc"><i style="background:var(--rv-t)"></i><div><b>متن اصلی</b><code>--rv-t .94</code></div></div>
+    <div class="swc"><i style="background:var(--rv-m)"></i><div><b>متن کم‌رنگ</b><code>--rv-m .5</code></div></div>
+    <div class="swc"><i style="background:var(--rv-t-warm)"></i><div><b>متن روی عکس</b><code>--rv-t-warm .74</code></div></div>
+    <div class="swc"><i style="background:linear-gradient(90deg,var(--rv-pos) 0 33%,var(--rv-mid) 0 66%,var(--rv-neg) 0)"></i><div><b>وضعیت</b><code>--rv-pos / mid / neg</code></div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="rv-h2">دکمه</h2>
+  <p class="rv-meta">گوشه‌ها همه ۱۰ پیکسل است. هیچ دکمه‌ای کپسولی نیست و دکمه‌ها blur ندارند. فقط دکمه‌ی گرد روی عکس شیشه‌ای است.</p>
+  <div class="spec">
+    <span class="rv-meta">اصلی: کار اصلی صفحه، یکی در هر نما</span>
+    <div class="line"><a class="rv-btn rv-btn--primary" href="#"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></svg>جزئیات و تماشا</a></div>
+    <span class="rv-meta">معمولی: کارهای کناری، دکمه‌های هدر</span>
+    <div class="line"><a class="rv-btn" href="#">ورود</a><button class="rv-btn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>لیست من</button><button class="rv-btn rv-btn--icon" aria-label="اعلان‌ها"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/></svg></button></div>
+    <span class="rv-meta">زرد کم‌رنگ: اشتراک و دعوت</span>
+    <div class="line"><a class="rv-btn rv-btn--accent" href="#">خرید اشتراک</a></div>
+    <span class="rv-meta">آرام: «همه» کنار تیتر بخش</span>
+    <div class="line"><a class="rv-btn rv-btn--quiet" href="#">آرشیو فیلم‌ها<svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></a></div>
+    <span class="rv-meta">کوچک زرد: داخل کارت</span>
+    <div class="line"><a class="rv-btn rv-btn--small" href="#">مشاهده‌ی توییت‌ها<svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M14.5 6l-6 6 6 6"/></svg></a></div>
+    <span class="rv-meta">انتخاب‌شده</span>
+    <div class="line"><button class="rv-btn rv-btn--on">فصل ۱</button><button class="rv-btn">فصل ۲</button><button class="rv-btn">فصل ۳</button></div>
+    <span class="rv-meta">کاشی آیکون: شبکه‌های اجتماعی</span>
+    <div class="line"><a class="rv-btn rv-btn--tile" href="#" aria-label="اینستاگرام"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/></svg></a><a class="rv-btn rv-btn--tile" href="#" aria-label="تلگرام"><svg viewBox="0 0 24 24"><path d="M20 5 3.8 11.4l5.6 1.9L18 7.5l-6.8 7 6 4.5z"/></svg></a></div>
+    <span class="rv-meta">گرد شیشه‌ای: فقط روی عکس</span>
+    <div class="line" style="padding:14px;border-radius:var(--rv-r-ctl);background:url(../../home/media/b-dune-part-two.jpg) center/cover"><button class="rv-btn rv-btn--round" aria-label="پخش"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></svg></button><button class="rv-btn rv-btn--round rv-btn--s" aria-label="حذف"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <span class="rv-meta">گزینه‌ی چندتایی</span>
+    <div class="line"><div class="rv-seg"><button aria-pressed="true">جدیدترین</button><button>محبوب‌ترین</button><button>بیشترین پاسخ</button></div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="rv-h2">برچسب و امتیاز</h2>
+  <p class="rv-meta">برچسب‌ها گوشه‌ی ۶ پیکسل دارند و روی عکس شیشه‌ای‌اند. «دوبله» و «زیرنویس» هیچ وقت دوخطی نمی‌شوند. ستاره و IMDb زرد است.</p>
+  <div class="spec">
+    <span class="rv-meta">شیشه‌ای: زبان و نوع مطلب</span>
+    <div class="line" style="padding:14px;border-radius:var(--rv-r-ctl);background:url(../../home/media/b-oppenheimer.jpg) center/cover"><span class="rv-tag">دوبله</span><span class="rv-tag">زیرنویس</span><span class="rv-tag">دوبله+زیرنویس</span><span class="rv-tag">نقد</span><span class="rv-tag">خبر</span></div>
+    <span class="rv-meta">زرد روی عکس: هم‌سلیقگی، قسمت</span>
+    <div class="line" style="padding:14px;border-radius:var(--rv-r-ctl);background:url(../../home/media/b-severance.jpg) center/cover"><span class="rv-tag rv-tag--gold num">۹۷٪ هم‌سلیقه با شما</span><span class="rv-tag rv-tag--gold num">فصل ۴ · قسمت ۲</span></div>
+    <span class="rv-meta">سرخط</span>
+    <div class="line"><span class="rv-tag rv-tag--kicker">فضای گفت‌وگوی سینمایی</span></div>
+    <span class="rv-meta">ساده: ویژگی‌ها</span>
+    <div class="line"><span class="rv-tag rv-tag--flat">دوبله فارسی</span><span class="rv-tag rv-tag--flat num">+۱۳</span></div>
+    <span class="rv-meta">امتیاز و شمارنده</span>
+    <div class="line"><span class="rv-score num">8.5<small>/10</small></span><span class="rv-count num">۳</span></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="rv-h2">کارت</h2>
+  <p class="rv-meta">خط دور کارت ۱ پیکسل و داخل کارت است. با هاور کارت ۶ پیکسل بالا می‌رود و خطش روشن‌تر می‌شود. پایین کارت فقط یک سایه‌ی کوتاه مشکی دارد.</p>
+  <div class="grid posters">
+    <a class="rv-card" href="#"><span class="rv-frame rv-frame--fade rv-poster"><img src="../../home/media/p-dune-part-two.jpg" alt=""><span class="rv-tag">دوبله</span><span class="rv-score num">8.5<small>/10</small></span></span><b class="rv-title">Dune: Part Two</b><div class="rv-meta">علمی‌تخیلی، ماجراجویی · <span class="num">2024</span></div></a>
+    <a class="rv-card" href="#"><span class="rv-frame rv-frame--fade rv-poster"><img src="../../home/media/p-oppenheimer.jpg" alt=""><span class="rv-tag">زیرنویس</span><span class="rv-score num">8.3<small>/10</small></span></span><b class="rv-title">Oppenheimer</b><div class="rv-meta">تاریخی، درام · <span class="num">2023</span></div></a>
+    <a class="rv-card" href="#"><span class="rv-frame rv-frame--fade rv-poster"><img src="../../home/media/p-blade-runner-2049.jpg" alt=""><span class="rv-tag">دوبله+زیرنویس</span><span class="rv-score num">8.0<small>/10</small></span></span><b class="rv-title">Blade Runner 2049</b><div class="rv-meta">علمی‌تخیلی · <span class="num">2017</span></div></a>
+    <a class="rv-card" href="#"><span class="rv-frame rv-frame--fade rv-poster"><img src="../../home/media/p-arrival.jpg" alt=""><span class="rv-tag">دوبله</span><span class="rv-score num">7.9<small>/10</small></span></span><b class="rv-title">Arrival</b><div class="rv-meta">علمی‌تخیلی، درام · <span class="num">2016</span></div></a>
+  </div>
+  <div class="grid stills" style="margin-top:28px">
+    <a class="rv-card" href="#"><span class="rv-frame rv-frame--fade rv-still"><img src="../../home/media/e-sev-2-5.jpg" alt=""><span class="rv-tag rv-tag--gold num">فصل ۲ · قسمت ۵</span></span><b class="rv-title">Severance</b><div class="rv-meta num">۲۸ دقیقه مانده</div><div class="rv-progress" style="margin-top:8px"><i style="transform:scaleX(.46)"></i></div></a>
+    <a class="rv-card" href="#"><span class="rv-frame rv-frame--fade rv-still"><img src="../../home/media/b-shogun.jpg" alt=""><span class="rv-tag">زیرنویس</span></span><b class="rv-title">Shōgun</b><div class="rv-meta">درام، تاریخی</div></a>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="rv-h2">نوشته</h2>
+  <p class="rv-meta">یک فونت: ایران‌یکان. وزن‌ها ۴۰۰، ۴۶۰، ۶۶۰، ۸۲۰ و ۹۰۰. موبایل یک پله کوچک‌تر و سبک‌تر است.</p>
+  <div class="type">
+    <div><span class="rv-meta">تیتر بخش · ۲۶ / ۹۰۰</span><h2 class="rv-h2">فیلم‌های تازه</h2></div>
+    <div><span class="rv-meta">تیتر بزرگ · ۲۶ / ۸۲۰</span><p class="rv-display">تلماسه: بخش دوم</p></div>
+    <div><span class="rv-meta">سرخط زرد · ۱۳ / ۸۲۰</span><span class="rv-kicker">فیلم</span></div>
+    <div><span class="rv-meta">نام کارت · ۱۷ / ۸۲۰</span><b class="rv-title">Past Lives</b></div>
+    <div><span class="rv-meta">متن روی عکس · ۱۵.۵ / ۴۰۰</span><p class="rv-lead" style="margin:0">پل آتریدیز همراه چانی و فرمن‌ها انتقام خانواده‌اش را می‌گیرد.</p></div>
+    <div><span class="rv-meta">توضیح · ۱۳ / ۴۰۰</span><span class="rv-meta">عاشقانه، درام · 2023</span></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="rv-h2">گوشه و فاصله</h2>
+  <p class="rv-meta">فاصله‌ی کناری صفحه در دسکتاپ از ۲۴ تا ۵۶ پیکسل با عرض صفحه بزرگ می‌شود. در موبایل ۱۲ پیکسل است.</p>
+  <div class="grid radii">
+    <div style="border-radius:var(--rv-r-tag)">برچسب<br>۶</div>
+    <div style="border-radius:var(--rv-r-small)">دکمه‌ی کوچک<br>۸</div>
+    <div style="border-radius:var(--rv-r-ctl)">دکمه و فیلد<br>۱۰</div>
+    <div style="border-radius:var(--rv-r-poster)">پوستر<br>۱۱</div>
+    <div style="border-radius:var(--rv-r-tile)">کارت قسمت<br>۱۳</div>
+    <div style="border-radius:var(--rv-r-card)">کارت مجله<br>۱۶</div>
+    <div style="border-radius:var(--rv-r-panel)">پنل<br>۱۸</div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="rv-h2">فیلد و نوار پایین</h2>
+  <p class="rv-meta">سرچ هم مثل دکمه‌های هدر است. نوار پایین موبایل تنها جایی است که پس‌زمینه‌ی مات شیشه‌ای دارد.</p>
+  <div class="spec">
+    <span class="rv-meta">سرچ</span>
+    <label class="rv-field" style="max-width:440px"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input placeholder="جستجوی فیلم، سریال یا بازیگر"><kbd>/</kbd></label>
+    <span class="rv-meta">منوی هدر</span>
+    <nav class="rv-nav"><a href="#" aria-current="page">خانه</a><a href="#">فیلم‌ها</a><a href="#">سریال‌ها</a><a href="#">فیلم‌بازها</a><a href="#">رولوانا توییت</a></nav>
+    <span class="rv-meta">نوار پایین موبایل</span>
+    <nav class="rv-tabs tabsdemo"><a href="#" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8h-5v-5H9v5H4z"/></svg>خانه</a><a href="#"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16"/></svg>فیلم‌ها</a><a href="#"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="11" rx="2"/><path d="M9 20h6"/></svg>سریال‌ها</a><a href="#"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>جستجو</a><a href="#"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg>منو</a></nav>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="rv-h2">ممنوع‌ها</h2>
+  <p class="rv-meta">چیزهایی که در دورهای طراحی رد شده‌اند.</p>
+  <ul class="dont">
+    <li>دکمه‌ی کپسولی (گوشه‌ی ۹۹۹) و ظاهر «AI»</li>
+    <li>گرادیان رنگی و glow؛ فقط سایه‌ی کوتاه مشکی پایین کارت مجاز است</li>
+    <li>blur روی دکمه‌های هدر</li>
+    <li>رنگ بنفش یا کرم برای دکمه‌ها؛ رنگ اصلی فقط زرد است</li>
+    <li>خط دور کارت بیرون از کارت؛ موقع بالا رفتن کارت بریده می‌شود</li>
+    <li>آیکون رنگی یا توپر؛ آیکون‌ها خطی و تک‌رنگ‌اند</li>
+    <li>مودال برای کارهای ساده</li>
+  </ul>
+</section>
+</div>
+</body>
+</html>
