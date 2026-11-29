@@ -511,6 +511,17 @@ function Vote({v,access,big}){
     <span class="vsum"><small class="num">${nf(v.n)} رأی</small></span>
   </div>`;
 }
+const kv=n=>n>=1e6?fa((n/1e6).toFixed(1).replace(/\.0$/,""))+" میلیون":fa(Math.round(n/1000))+" هزار";
+function URate({v,access}){
+  const can=access!=="guest";
+  const B=(dir,label,path)=>html`<${motion.button} class=${"ub"+(v.mine===dir?" on":"")} aria-pressed=${v.mine===dir} aria-label=${label} title=${can?label:"برای رأی دادن وارد شوید"} disabled=${!can} onClick=${()=>v.set(dir)} whileTap=${{scale:.9}}>
+      <${motion.svg} viewBox="0 0 24 24" class="i" aria-hidden="true" animate=${v.mine===dir?{rotate:dir>0?[-12,8,0]:[12,-8,0],scale:[1,1.25,1]}:{rotate:0,scale:1}} transition=${{duration:.45}}><path d=${path}/></${motion.svg}></${motion.button}>`;
+  return html`<div class="urate">
+    <span class="urv" aria-label=${"رضایت کاربران رولوانا "+v.pct+" درصد"}><img class="rvm" src="../brand/rollvana-r-mark-ali-96.png" alt=""/><b class="num">${fa(v.pct)}٪</b><small class="num">${nf(v.n)} رأی</small></span>
+    ${B(1,"پسندیدم","M7 10v10H4V10zM7 10l4-7c1.7 0 2.6 1 2.3 2.7L12.8 9H19a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 20H7")}
+    ${B(-1,"نپسندیدم","M17 14V4h3v10zM17 14l-4 7c-1.7 0-2.6-1-2.3-2.7l.5-3.3H5a2 2 0 0 1-2-2.3l1.3-7A2 2 0 0 1 6.3 4H17")}
+  </div>`;
+}
 function HSyn({text,reduced}){
   const [open,set]=useState(false);
   return html`<${motion.p} class=${"hsyn"+(open?" open":"")} variants=${ITEM} custom=${reduced} onClick=${()=>set(o=>!o)} role="button" tabIndex="0" aria-expanded=${open}>${text}</${motion.p}>`;
@@ -536,13 +547,15 @@ function Top({t,access,free,prog,desk,reduced,toast,onRate,vote}){
         paths=${[["M7 5h3.5v14H7z","M7 4.5l6 3.75v7.5L7 19.5z"],["M13.5 5H17v14h-3.5z","M13 8.25l6 3.75v0l-6 3.75z"]]}/>
     </div>`}
     <${motion.div} class="tc" variants=${INFO} initial="hide" animate="show" custom=${reduced}>
-      <${motion.div} class="thead" variants=${ITEM} custom=${reduced}><h1 class="tl"><img src=${M("l-"+t.s+".png")} alt=${t.en}/><span class="tn"><b>${t.fa}</b><i class="kin">${t.kind==="film"?"فیلم":"سریال"} · ${fa(t.y)} · ${t.g.join("، ")}</i></span></h1></${motion.div}>
+      <${motion.div} class="thead" variants=${ITEM} custom=${reduced}><h1 class="tl"><img src=${M("l-"+t.s+".png")} alt=${t.en}/>${!desk&&t.trs.length>0&&html`<span class="tctl tctlm">${mute}<${IconToggle} on=${paused} onClick=${()=>setPaused(p=>!p)} label="توقف تریلر" onLabel="پخش تریلر"
+        paths=${[["M7 5h3.5v14H7z","M7 4.5l6 3.75v7.5L7 19.5z"],["M13.5 5H17v14h-3.5z","M13 8.25l6 3.75v0l-6 3.75z"]]}/></span>`}<span class="tn"><b>${t.fa}</b><i class="kin">${t.kind==="film"?"فیلم":"سریال"} · ${fa(t.y)} · ${t.g.join("، ")}</i></span></h1></${motion.div}>
       <${motion.div} class="minfo" variants=${ITEM} custom=${reduced}>
       <div class="scores2">
-        ${t.imdb!=null&&html`<span class="sc2 imdb2" aria-label=${"امتیاز IMDb "+t.imdb+" از 10"}><svg class="bi imdb3" viewBox=${BRAND2["imdb-light"].vb} aria-hidden="true" dangerouslySetInnerHTML=${{__html:BRAND2["imdb-light"].body}}></svg><span class="sv num" dir="ltr"><b>${t.imdb.toFixed(1)}</b><small>/10</small></span></span>`}
+        ${t.imdb!=null&&html`<span class="sc2 imdb2" aria-label=${"امتیاز IMDb "+t.imdb+" از 10"}><svg class="bi imdb3" viewBox=${BRAND2["imdb-light"].vb} aria-hidden="true" dangerouslySetInnerHTML=${{__html:BRAND2["imdb-light"].body}}></svg><span class="sv num" dir="ltr"><b>${t.imdb.toFixed(1)}</b><small>/10</small></span>${t.imdbVotes&&html`<small class="ivn num">${kv(t.imdbVotes)} رأی</small>`}</span>`}
         ${t.tomato!=null&&html`<span class="sc2 rt2" aria-label=${"Rotten Tomatoes "+t.tomato+"%"}><svg class="bi" viewBox=${BRAND2["rotten-tomatoes-light"].vb} aria-hidden="true" dangerouslySetInnerHTML=${{__html:BRAND2["rotten-tomatoes-light"].body}}></svg><b class="num" dir="ltr">${t.tomato}%</b></span>`}
         ${t.meta!=null&&html`<span class="sc2 mc4" aria-label=${"Metascore "+t.meta}><svg class="bi mcl" viewBox="0 0 88 88" aria-hidden="true" dangerouslySetInnerHTML=${{__html:MC_MARK}}></svg><b class="num" dir="ltr">${t.meta}</b></span>`}
       </div>
+        <${URate} v=${vote} access=${access}/>
         <div class="tmeta"><span>${t.rt}</span><span class="age">${t.age}</span>${t.dub&&html`<span class="bdg dub">دوبله فارسی</span>`}</div>
       </${motion.div}>
       <div class="acts">
@@ -550,10 +563,7 @@ function Top({t,access,free,prog,desk,reduced,toast,onRate,vote}){
         <${MainBtn} t=${t} access=${access} prog=${prog} reduced=${reduced}/>
         ${desk&&keep}
       </${motion.div}>
-      <${motion.div} class=${"row2"+(desk?"":" hcir")} variants=${ITEM} custom=${reduced}>
-        <${Vote} v=${vote} access=${access}/>
-        ${!desk&&html`${keep}<span class="hcw" data-l=${muted?"صدا":"بی‌صدا"}>${mute}</span>`}
-      </${motion.div}>
+      ${!desk&&html`<${motion.div} class="row3" variants=${ITEM} custom=${reduced}>${keep}</${motion.div}>`}
       </div>
       ${why&&html`<${motion.p} class="why" variants=${ITEM} custom=${reduced}>${why}</${motion.p}>`}
       ${freeln&&html`<${motion.p} class="why freeln" variants=${ITEM} custom=${reduced}>${freeln}</${motion.p}>`}
