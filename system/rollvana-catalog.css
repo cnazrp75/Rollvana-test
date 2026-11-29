@@ -67,11 +67,11 @@ linear-gradient(to bottom,transparent 22%,color-mix(in srgb,var(--night-0) 55%,t
 .review .sw{width:10px;height:10px;border-radius:50%;display:inline-block;margin-inline-end:8px;vertical-align:middle}
 .review .grp{display:flex;flex-direction:column;gap:8px}
 @media (min-width:1024px){
-:root{--pad:56px}
+:root{--pad:clamp(24px,calc(24px + (100vw - 1024px) * .0385),56px)}
 .hdr{height:76px;padding:0 var(--pad);gap:36px}
 .wm svg{height:26px}
 .nav{display:flex;gap:2px;margin-inline-end:auto;font-size:var(--fs-14-5);font-weight:var(--w-medium);position:relative}
-.nav a{height:40px;display:flex;align-items:center;padding:0 16px;color:var(--ink2);position:relative;border-radius:var(--r-pill);--motion:color ink}
+.nav a{height:40px;display:flex;align-items:center;padding:0 10px;color:var(--ink2);position:relative;border-radius:var(--r-pill);--motion:color ink}
 .nav a[aria-current=page],.nav a:hover{color:var(--ink)}
 .nav .hov{position:absolute;inset:0;border-radius:var(--r-pill);background:var(--fill-070);z-index:-1}
 .nav .sel{position:absolute;bottom:3px;right:50%;width:4px;height:4px;margin-right:-2px;border-radius:50%;background:var(--light)}
