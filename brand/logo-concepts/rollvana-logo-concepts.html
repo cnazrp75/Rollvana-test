@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rollvana — Logo concepts</title>
+<style>
+body{margin:0;background:#0D0B12;color:#F2EFF8;font-family:Vazirmatn,Tahoma,sans-serif}
+.wrap{max-width:1400px;margin:0 auto;padding:36px 24px 70px}
+h1{font-size:22px;margin:0 0 6px}
+.lead{color:rgba(242,239,248,.6);font-size:14px;line-height:1.9;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:#15121C;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden}
+.card.top{border-color:#F5C451}
+.card img{display:block;width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in}
+.meta{padding:12px 14px 14px}
+.t{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700}
+.n{color:#F5C451;font-size:13px}
+.d{font-size:13px;color:rgba(242,239,248,.7);line-height:1.8;margin-top:6px}
+.badge{background:#F5C451;color:#111;border-radius:6px;font-size:11px;padding:2px 7px;font-weight:700}
+.zoom{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;z-index:9}
+.zoom img{max-width:92vw;max-height:92vh}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>لوگوی رولوانا — طرح‌های اولیه</h1>
+<p class="lead">۱۲ ایده برای نماد و نوشته‌ی رولوانا: نمادی ساده و پررنگ که کار سایت (تماشا و دانلود فیلم و سریال) را برساند و در اندازه‌ی کوچک هم خوانا بماند، کنار نوشته‌ی اختصاصی. سه طرحی که پیشنهاد می‌کنیم با کادر زرد مشخص‌اند. برای دیدن بزرگ، روی هر طرح بزنید. طرح انتخابی در مرحله‌ی بعد پرداخت و نهایی می‌شود.</p>
+<div class="grid" id="g"></div>
+</div>
+<div class="zoom" id="z" onclick="this.style.display='none'"><img id="zi" alt=""></div>
+<script>
+const items = [
+ ["rollvana-logo-01.png","تماشا و دانلود","R از نوار فیلم، دکمه‌ی پخش در کاسه و فلش دانلود در پایه؛ کار سایت را کامل می‌گوید.",1],
+ ["rollvana-logo-02.png","قاب و پرده","قاب فیلمی که گوشه‌اش مثل رول لوله شده؛ ساده و ماندگار.",2],
+ ["rollvana-logo-03.jpg","حلقه‌ی بی‌پایان","نوار فیلم به شکل بی‌نهایت: پشت‌سرهم دیدن و حس خلسه.",3],
+ ["rollvana-logo-04.png","تماشای آنلاین","نمادی برای تماشای فیلم و سریال.",0],
+ ["rollvana-logo-05.jpg","تماشای آنلاین","نمادی برای تماشای فیلم و سریال، روایت دوم.",0],
+ ["rollvana-logo-06.jpg","قاب و پرده","ترکیب قاب فیلم و صفحه‌ی نمایش.",0],
+ ["rollvana-logo-07.png","پشت‌سرهم دیدن","قسمت‌هایی که پشت هم می‌چرخند؛ تماشای پیوسته و آرام.",0],
+ ["rollvana-logo-08.jpg","پشت‌سرهم دیدن","قسمت‌هایی که پشت هم می‌چرخند، روایت دوم.",0],
+ ["rollvana-logo-09.png","حرف r","حرف r که شبیه فیلمِ در حال چرخیدن به جلو است.",0],
+ ["rollvana-logo-10.jpg","حرف r","حرف r و حرکت رو به جلو، روایت دوم.",0],
+ ["rollvana-logo-11.png","رول فیلم","رول فیلم پیچیده با پرفراژ.",0],
+ ["rollvana-logo-12.jpg","R در دایره","حرف R با حرکت رو به جلو در یک دایره.",0]
+];
+const g = document.getElementById('g');
+items.forEach(([f,t,d,top],i) => {
+  const c = document.createElement('div');
+  c.className = 'card' + (top ? ' top' : '');
+  c.innerHTML = `<img src="${f}" alt="${t}" loading="lazy"><div class="meta"><div class="t"><span><span class="n">${i+1}.</span> ${t}</span>${top ? `<span class="badge">پیشنهاد ${top}</span>` : ''}</div><div class="d">${d}</div></div>`;
+  c.querySelector('img').onclick = () => { document.getElementById('zi').src = f; document.getElementById('z').style.display = 'flex'; };
+  g.appendChild(c);
+});
+</script>
+</body>
+</html>
