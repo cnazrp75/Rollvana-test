@@ -443,3 +443,7 @@ html.gold body .top .tmeta .gl{color:inherit;text-decoration:none;text-underline
 html.gold body .top .tmeta .gl:hover{color:rgba(242,239,248,.94);text-decoration:underline}
 html.gold body .top .rpanel.rin .usr .useg .ub.up.on{background:rgba(110,196,140,.12)!important;box-shadow:inset 0 0 0 1px rgba(110,196,140,.7)!important;color:#6ec48c!important}
 html.gold body .top .rpanel.rin .usr .useg .ub.dn.on{background:rgba(232,116,106,.12)!important;box-shadow:inset 0 0 0 1px rgba(232,116,106,.7)!important;color:#e8746a!important}
+html.gold body .top .actsec .acts .rb.on{background:rgba(245,196,81,.12)!important;box-shadow:inset 0 0 0 1px rgba(245,196,81,.7)!important;color:#F5C451!important}
+html.gold body .top .rpanel.rin .usr .useg .ub:not(.on),html.gold body .top .actsec .acts .rb:not(.on),html.gold body .top .tctl.tctlt .ic2,html.gold body .top .tctlm .ic2{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.gold body .top .rpanel.rin .usr .useg .ub,html.gold body .top .actsec .acts .rb{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.gold body .top .rpanel.rin .usr .useg .ub:not(.on):hover,html.gold body .top .actsec .acts .rb:not(.on):hover,html.gold body .top .tctl.tctlt .ic2:hover,html.gold body .top .tctlm .ic2:hover{background:rgba(242,239,248,.08)!important}
