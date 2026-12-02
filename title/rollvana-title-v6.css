@@ -449,3 +449,10 @@ html.gold body .top .rpanel.rin .usr .useg .ub,html.gold body .top .actsec .acts
 @media (hover:hover) and (pointer:fine){html.gold body .top .rpanel.rin .usr .useg .ub:not(.on):hover,html.gold body .top .actsec .acts .rb:not(.on):hover,html.gold body .top .tctl.tctlt .ic2:hover,html.gold body .top .tctlm .ic2:hover{background:rgba(242,239,248,.08)!important}}
 
 html.gold body .top .rpanel.rin .usr .useg .ub:focus:not(:focus-visible),html.gold body .top .actsec .acts .rb:focus:not(:focus-visible),html.gold body .top .tctl .ic2:focus:not(:focus-visible){outline:none}
+@media (max-width:1023px){html.gold body .top{position:relative}html.gold body .top>.tctl.tctlt.tctlb{position:absolute!important;top:var(--ctlY,120px)!important;right:12px!important;left:auto!important;bottom:auto!important;margin:0!important;z-index:6}}
+@media (max-width:1023px){html.gold body .sec.story{margin-top:-16px!important;padding-top:0!important}}
+html.gold body .aud .pcmore .pcl{display:inline-grid;overflow:hidden}
+html.gold body .aud .pcmore .pcl>span{grid-area:1/1;white-space:nowrap}
+html.gold body .aud .pc4.pcw{overflow:hidden}
+html.gold body .audc .pc4.pcw{margin-top:0!important;padding-top:6px}
+html.gold body .aud .pcmore .pcl>span{justify-self:start}

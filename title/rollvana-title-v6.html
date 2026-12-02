@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1203a">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1203b">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -538,10 +538,11 @@ function Top({t,access,free,prog,desk,reduced,toast,onRate,vote}){
   return html`<section class="top">
     <${Trailer} t=${t} desk=${desk} muted=${muted} paused=${paused}/>
     ${!desk&&t.trs.length>0&&html`<button class="tpz" aria-label=${paused?"پخش تریلر":"توقف تریلر"} onClick=${()=>setPaused(p=>!p)}></button>`}
+    ${!desk&&ctl}
     <div class="grade"></div>
     <${TLogo} src=${M("l-"+t.s+".png")} desk=${desk}/>
       <${motion.div} class="tc" variants=${INFO} initial="hide" animate="show" custom=${reduced}>
-      <${motion.div} class="thead" variants=${ITEM} custom=${reduced}><h1 class="tl"><span class="vh">${t.en}</span><span class="tn tnk3"><span class="kk3"><span class="mk">${t.kind==="film"?"فیلم":"سریال"}</span><i class="ksep" aria-hidden="true"></i><span class="ky num">${fa(t.y)}</span></span><b>${t.fa}</b></span></h1>${ctl}</${motion.div}>
+      <${motion.div} class="thead" variants=${ITEM} custom=${reduced}><h1 class="tl"><span class="vh">${t.en}</span><span class="tn tnk3"><span class="kk3"><span class="mk">${t.kind==="film"?"فیلم":"سریال"}</span><i class="ksep" aria-hidden="true"></i><span class="ky num">${fa(t.y)}</span></span><b>${t.fa}</b></span></h1>${desk&&ctl}</${motion.div}>
       <${motion.div} class="minfo" variants=${ITEM} custom=${reduced}>
         <div class="tmeta mline"><span class="mg"><span class="mgg">${t.g.map((g,k)=>html`${k?"، ":""}<a class="gl" href=${genreHref(g,t.kind)}>${g}</a>`)}</span></span><i class="sep" aria-hidden="true"></i><span>${t.rt}</span></div>
       </${motion.div}>
@@ -599,7 +600,8 @@ function Audience({t,prog}){
   const r=scope==="ep"?t.epReview:{...t.review,mood:t.mood};const [p,m,n]=r.mood;
   const name=ep&&SEV_EP[t.epReview.s][t.epReview.e-1][0];
   const vk=p>=70?"pos":p>=50?"mid":"neg";const verdict=p>=85?"خیلی مثبت":p>=70?"مثبت":p>=50?"دوگانه":"منفی";
-  const [more,setMore]=useState(false);
+  const [more,setMore]=useState(false);const lo=useRef(),lc=useRef();const [wd,setWd]=useState(null);
+  useLayoutEffect(()=>{if(lo.current&&lc.current)setWd([lo.current.offsetWidth,lc.current.offsetWidth])},[]);
   const seg=[["pos",p,"راضی","smile"],["mid",m,"بینابین","meh"],["neg",n,"ناراضی","frown"]];
   return html`<section class="sec aud"><div class="audc">
     <div class="sh"><h3 class="auh">نظر مخاطبان و منتقدان</h3><span class="aichip"><${I} n="sparkles"/>خلاصه با هوش مصنوعی</span></div>
@@ -611,12 +613,12 @@ function Audience({t,prog}){
       </div>
       <div class="legend">${seg.map(([k,v,l,ic])=>html`<span key=${k} class=${"l-"+k}><i></i><b class="num">${fa(v)}٪</b>${l}</span>`)}</div>
       <p class="tone">${r.tone}</p>
-      <button class="pcmore" aria-expanded=${more} onClick=${()=>setMore(o=>!o)}>${more?"بستن":"تعریف‌ها و ایرادها"}<svg class="i" viewBox="0 0 24 24" style=${{transform:more?"rotate(180deg)":"none"}} dangerouslySetInnerHTML=${{__html:ICON.down}}></svg></button>
-      <div class=${"pc4"+(more?" open":"")}>
-        <div class="pro"><h4>تعریف کرده‌اند</h4><ul>${r.pos.map(x=>html`<li key=${x}><${I} n="check"/>${x}</li>`)}</ul></div>
-        <div class="con"><h4>ایراد گرفته‌اند</h4><ul>${r.neg.map(x=>html`<li key=${x}><${I} n="x"/>${x}</li>`)}</ul></div>
-      </div>
-      <p class="src num">بر پایه‌ی ${fa(r.n.toLocaleString("en").replace(/,/g,"٬"))} نظر از IMDb و Rotten Tomatoes · به‌روز ${r.date}</p>
+      <${motion.button} class="pcmore" aria-expanded=${more} onClick=${()=>setMore(o=>!o)}><${motion.span} class="pcl" initial=${false} animate=${wd?{width:more?wd[1]:wd[0]}:{}} transition=${{duration:.3,ease:EASE}}><${motion.span} ref=${lo} aria-hidden=${more} initial=${false} animate=${{opacity:more?0:1}} transition=${{duration:.22,ease:EASE}}>تعریف‌ها و ایرادها</${motion.span}><${motion.span} ref=${lc} aria-hidden=${!more} initial=${false} animate=${{opacity:more?1:0}} transition=${{duration:.22,ease:EASE}}>بستن</${motion.span}></${motion.span}><${motion.svg} class="i" viewBox="0 0 24 24" animate=${{rotate:more?180:0}} transition=${{duration:.35,ease:EASE}} dangerouslySetInnerHTML=${{__html:ICON.down}}></${motion.svg}></${motion.button}>
+      <${AnimatePresence} initial=${false}>${more&&html`<${motion.div} key="pc4" class="pc4 open pcw" initial=${{height:0,opacity:0}} animate=${{height:"auto",opacity:1}} exit=${{height:0,opacity:0}} transition=${{height:{duration:.4,ease:EASE},opacity:{duration:.25}}}>
+        <div class="pro"><h4>تعریف کرده‌اند</h4><ul>${r.pos.map((x,k)=>html`<${motion.li} key=${x} initial=${{opacity:0,y:6}} animate=${{opacity:1,y:0}} transition=${{duration:.3,delay:.08+k*.04}}><${I} n="check"/>${x}</${motion.li}>`)}</ul></div>
+        <div class="con"><h4>ایراد گرفته‌اند</h4><ul>${r.neg.map((x,k)=>html`<${motion.li} key=${x} initial=${{opacity:0,y:6}} animate=${{opacity:1,y:0}} transition=${{duration:.3,delay:.12+k*.04}}><${I} n="x"/>${x}</${motion.li}>`)}</ul></div>
+      </${motion.div}>`}</${AnimatePresence}>
+      <p class="src num">بر پایه‌ی ${fa(r.n.toLocaleString("en").replace(/,/g,"٬"))} نظر از IMDb، Rotten Tomatoes و Metacritic</p>
     </${motion.div}></${AnimatePresence}>
   </div></section>`;
 }
