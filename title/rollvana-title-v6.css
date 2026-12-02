@@ -446,6 +446,6 @@ html.gold body .top .rpanel.rin .usr .useg .ub.dn.on{background:rgba(232,116,106
 html.gold body .top .actsec .acts .rb.on{background:rgba(245,196,81,.12)!important;box-shadow:inset 0 0 0 1px rgba(245,196,81,.7)!important;color:#F5C451!important}
 html.gold body .top .rpanel.rin .usr .useg .ub:not(.on),html.gold body .top .actsec .acts .rb:not(.on),html.gold body .top .tctl.tctlt .ic2,html.gold body .top .tctlm .ic2{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.gold body .top .rpanel.rin .usr .useg .ub,html.gold body .top .actsec .acts .rb{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-@media (hover:hover){html.gold body .top .rpanel.rin .usr .useg .ub:not(.on):hover,html.gold body .top .actsec .acts .rb:not(.on):hover,html.gold body .top .tctl.tctlt .ic2:hover,html.gold body .top .tctlm .ic2:hover{background:rgba(242,239,248,.08)!important}}
+@media (hover:hover) and (pointer:fine){html.gold body .top .rpanel.rin .usr .useg .ub:not(.on):hover,html.gold body .top .actsec .acts .rb:not(.on):hover,html.gold body .top .tctl.tctlt .ic2:hover,html.gold body .top .tctlm .ic2:hover{background:rgba(242,239,248,.08)!important}}
 
 html.gold body .top .rpanel.rin .usr .useg .ub:focus:not(:focus-visible),html.gold body .top .actsec .acts .rb:focus:not(:focus-visible),html.gold body .top .tctl .ic2:focus:not(:focus-visible){outline:none}
