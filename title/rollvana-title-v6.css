@@ -457,5 +457,5 @@ html.gold body .aud .pc4.pcw{overflow:hidden}
 html.gold body .audc .pc4.pcw{margin-top:0!important;padding-top:6px}
 html.gold body .aud .pcmore .pcl>span{justify-self:start}
 html.gold body .story .tagl:has(+.tage){margin-bottom:6px!important}
-html.gold body .story .tage{margin:0 0 14px!important;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;font-weight:400;font-style:italic;letter-spacing:.01em;color:rgba(242,239,248,.5);text-align:right;text-wrap:balance;max-width:none}
+html.gold body .story .tage{margin:0 0 14px!important;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;font-weight:400;font-style:italic;letter-spacing:.01em;color:rgba(242,239,248,.5);text-align:left;text-wrap:balance;max-width:none}
 @media (min-width:1024px){html.gold body .story .tagl:has(+.tage){margin-bottom:8px!important}html.gold body .story .tage{font-size:17px;margin-bottom:18px!important}}
