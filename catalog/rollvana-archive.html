@@ -363,6 +363,7 @@ function preset(s){
   if(s==="oor"){P.req=999;P.page=pc()}
   if(s==="sort")P.sortOpen=true;
   if(s==="genre")P.f.genres=["drama"];
+  if(Q.get("genre")){const g=Q.get("genre").split(",").filter(x=>GEN[x]);if(g.length){P.f.genres=g;P.view=P.view||"grid"}}
   if(s==="filter"){P.sheet=true;P.draft={...blank(),genres:["drama","crime"],yr:[2010,K.yr[1]]}}
   if(s==="applied")P.f={...blank(),genres:["drama","crime"],yr:[2010,K.yr[1]],imdb:8,dub:"yes"};
   if(s==="empty")P.f={...blank(),countries:["jp"],dub:"no",imdb:9};

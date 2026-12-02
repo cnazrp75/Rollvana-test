@@ -541,29 +541,27 @@ function Top({t,access,free,prog,desk,reduced,toast,onRate,vote}){
     <div class="grade"></div>
     <${TLogo} src=${M("l-"+t.s+".png")} desk=${desk}/>
       <${motion.div} class="tc" variants=${INFO} initial="hide" animate="show" custom=${reduced}>
-      <${motion.div} class="thead" variants=${ITEM} custom=${reduced}><h1 class="tl"><span class="vh">${t.en}</span><span class="tn tnk3"><span class="kk3"><span class="mk">${t.kind==="film"?"فیلم":"سریال"}</span></span><b>${t.fa}</b></span></h1>${ctl}</${motion.div}>
+      <${motion.div} class="thead" variants=${ITEM} custom=${reduced}><h1 class="tl"><span class="vh">${t.en}</span><span class="tn tnk3"><span class="kk3"><span class="mk">${t.kind==="film"?"فیلم":"سریال"}</span><i class="ksep" aria-hidden="true"></i><span class="ky num">${fa(t.y)}</span></span><b>${t.fa}</b></span></h1>${ctl}</${motion.div}>
       <${motion.div} class="minfo" variants=${ITEM} custom=${reduced}>
-        <div class="tmeta mline"><span class="mg"><span class="mgg">${t.g.join("، ")}</span></span><i class="sep" aria-hidden="true"></i><span>${t.rt}</span><i class="sep" aria-hidden="true"></i><span class="num">${fa(t.y)}</span></div>
+        <div class="tmeta mline"><span class="mg"><span class="mgg">${t.g.map((g,k)=>html`${k?"، ":""}<a class="gl" href=${genreHref(g,t.kind)}>${g}</a>`)}</span></span><i class="sep" aria-hidden="true"></i><span>${t.rt}</span></div>
       </${motion.div}>
       <${motion.div} class="rpanel rin" variants=${ITEM} custom=${reduced}>
         <div class="ext">
-          ${t.imdb!=null&&html`<span class="sc2 imdb2" aria-label=${"امتیاز IMDb "+t.imdb+" از 10"}><svg class="bi imdb3" viewBox=${BRAND2["imdb-light"].vb} aria-hidden="true" dangerouslySetInnerHTML=${{__html:BRAND2["imdb-light"].body}}></svg><span class="sv num" dir="ltr"><b>${t.imdb.toFixed(1)}</b><small>/10</small></span>${t.imdbVotes&&html`<small class="ivn en">${Number(t.imdbVotes).toLocaleString("en")}<span class="vw"> رأی</span></small>`}</span>`}<i class="sdot" aria-hidden="true"></i>
+          ${t.imdb!=null&&html`<span class="sc2 imdb2" aria-label=${"امتیاز IMDb "+t.imdb+" از 10"}><svg class="bi imdb3" viewBox=${BRAND2["imdb-light"].vb} aria-hidden="true" dangerouslySetInnerHTML=${{__html:BRAND2["imdb-light"].body}}></svg><span class="sv num" dir="ltr"><b>${t.imdb.toFixed(1)}</b><small>/10</small></span>${t.imdbVotes&&html`<small class="ivn">(<bdi class="en">${Number(t.imdbVotes).toLocaleString("en")}</bdi> رأی)</small>`}</span>`}<i class="sdot" aria-hidden="true"></i>
           ${t.tomato!=null&&html`<span class="sc2 rt2" aria-label=${"Rotten Tomatoes "+t.tomato+"%"}><svg class="bi" viewBox=${BRAND2["rotten-tomatoes-light"].vb} aria-hidden="true" dangerouslySetInnerHTML=${{__html:BRAND2["rotten-tomatoes-light"].body}}></svg><b class="num" dir="ltr">${t.tomato}%</b></span>`}<i class="sdot" aria-hidden="true"></i>
           ${t.meta!=null&&html`<span class="sc2 mc4" aria-label=${"Metascore "+t.meta}><svg class="bi mcl" viewBox="0 0 88 88" aria-hidden="true" dangerouslySetInnerHTML=${{__html:MC_MARK}}></svg><b class="num" dir="ltr">${t.meta}</b></span>`}
         </div>
-      </${motion.div}>
-      <${motion.div} class="bx2" variants=${ITEM} custom=${reduced}>
-        <div class="bx bxw"><${Acts} t=${t} access=${access} free=${free} prog=${prog} reduced=${reduced} toast=${toast}/></div>
-        <div class="bx bxu">
-        <div class="usr usr2">
-          <div class="uscore"><span class="uval"><img class="rvm" src="../brand/rollvana-r-mark-ali-96.png" alt="" width="35" height="16"/><b class="en">${vote.pct}%</b><small class="en">${Number(vote.n).toLocaleString("en")}<span class="vw"> رأی</span></small></span></div>
+        <div class="usr">
+          <div class="uscore"><span class="uval"><img class="rvm" src="../brand/rollvana-r-mark-ali-96.png" alt="" width="35" height="16"/><b class="en">${vote.pct}%</b><small class="vcnt">(<bdi class="en">${Number(vote.n).toLocaleString("en")}</bdi> رأی)</small></span></div>
           <${URate} v=${vote} access=${access}/>
         </div>
-        </div>
       </${motion.div}>
+      <${Acts} t=${t} access=${access} free=${free} prog=${prog} reduced=${reduced} toast=${toast}/>
     </${motion.div}>
   </section>`;
 }
+const GENKEY={"اکشن":"action","درام":"drama","کمدی":"comedy","علمی‌تخیلی":"scifi","جنایی":"crime","هیجان‌انگیز":"thriller","ترسناک":"horror","عاشقانه":"romance","انیمیشن":"animation","ماجراجویی":"adventure","فانتزی":"fantasy","معمایی":"mystery","تاریخی":"history","مستند":"documentary","خانوادگی":"family","موسیقی":"music","ورزشی":"sport"};
+function genreHref(g,kind){const p=new URLSearchParams();if(kind!=="film")p.set("k","series");if(GENKEY[g])p.set("genre",GENKEY[g]);const u=new URLSearchParams(location.search).get("user");if(u)p.set("user",u);return "../catalog/rollvana-archive.html?"+p}
 function TLogo({src,desk}){
   const [ink,setInk]=useState(null);
   const load=e=>{const i=e.currentTarget,W=i.naturalWidth,H=i.naturalHeight;try{const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage(i,0,0);const d=x.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=0,y1=0,n=0;for(let y=0;y<H;y++)for(let X=0;X<W;X++)if(d[(y*W+X)*4+3]>40){n++;if(X<x0)x0=X;if(X>x1)x1=X;if(y<y0)y0=y;if(y>y1)y1=y}setInk(x1>x0?{W,H,x0,y0,w:x1-x0+1,h:y1-y0+1,dn:n/((x1-x0+1)*(y1-y0+1))}:{W,H,x0:0,y0:0,w:W,h:H})}catch(_){setInk({W,H,x0:0,y0:0,w:W,h:H})}};
@@ -578,7 +576,9 @@ function Acts({t,access,free,prog,reduced,toast,ctl}){
   const keep=html`<${motion.button} class=${"rb"+(inList?" on":"")} aria-pressed=${inList} data-l="لیست من" title=${inList?"در لیست من":"افزودن به لیست"} aria-label=${inList?"در لیست من":"افزودن به لیست"} whileTap=${{scale:.9}} onClick=${()=>{setInList(v=>!v);toast(inList?"از لیست برداشته شد":"به لیست اضافه شد")}}>
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><${motion.path} initial=${false} animate=${{d:inList?"M5 12.5 L9.5 17 L19 7.5":"M12 4 L12 20 M4 12 L20 12"}} transition=${{duration:.3,ease:EASE}}/></svg></${motion.button}>
         <${motion.button} class=${"rb"+(saved?" on":"")} aria-pressed=${saved} data-l="نشان" title="نشان کردن" aria-label=${saved?"نشان‌شده":"نشان کردن"} whileTap=${{scale:.9}} onClick=${()=>{setSaved(v=>!v);toast(saved?"نشان برداشته شد":"نشان شد")}}>
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11v16l-5.5-3.8-5.5 3.8z" fill=${saved?"currentColor":"none"}/></svg></${motion.button}>`;
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11v16l-5.5-3.8-5.5 3.8z" fill=${saved?"currentColor":"none"}/></svg></${motion.button}>
+        <${motion.button} class="rb rdl" data-l="دانلود" title="رفتن به دانلود" aria-label="رفتن به بخش دانلود" whileTap=${{scale:.9}} onClick=${()=>{const e=document.getElementById("s-dl")||document.getElementById("s-eps");e&&e.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"})}}>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none"/></svg></${motion.button}>`;
   return html`<section class="sec actsec">
       <div class="acts">
       <${motion.div} class="row1" initial=${{opacity:0,y:reduced?0:8}} whileInView=${{opacity:1,y:0}} viewport=${{once:true}} transition=${{duration:.4,ease:EASE}}>
