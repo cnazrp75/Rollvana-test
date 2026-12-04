@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1204i">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1204j">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -800,7 +800,7 @@ function Comment({c,reply,rep:rp}){
   return html`<${motion.div} class="cmt" layout="position" transition=${SOFT}>
     <span class="av2">${c.n[0]}</span>
     <div class="bd">
-      <div class="hd"><b>${c.n}</b><small>${c.t}</small>${c.v?html`<em class=${"cvt "+(c.v>0?"p":"n")}>${c.v>0?"پسندید":"نپسندید"}</em>`:null}</div>
+      <div class="hd"><b>${c.n}</b><small>${c.t}</small></div>
       ${c.spoiler?html`<div class="spo" onClick=${()=>setShown(true)} role="button" tabIndex="0" aria-label="نمایش نظر اسپویل‌دار">
           <p class=${shown?"":"hid"}>${c.text}</p>
           <${AnimatePresence}>${!shown&&html`<${motion.div} class="veil" exit=${{opacity:0}}><span>داستان را لو می‌دهد · نمایش</span></${motion.div}>`}</${AnimatePresence}>

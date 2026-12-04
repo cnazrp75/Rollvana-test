@@ -924,3 +924,10 @@ html.gold body .cm9 .sorts h3 .num{font-weight:600}
 html.gold body .cmt .ft .cv.up.on{color:var(--pos)!important;background:color-mix(in srgb,var(--pos) 14%,transparent)!important}
 html.gold body .cmt .ft .cv.dn.on{color:var(--neg)!important;background:color-mix(in srgb,var(--neg) 14%,transparent)!important}
 html.gold body .cmt .ft .cv.on svg{fill:currentColor;fill-opacity:.3}
+html.gold body :is(.top,.rbar) .ub.up.on,html.gold body .top .useg .ub.up.on{color:var(--pos)!important}
+html.gold body :is(.top,.rbar) .ub.dn.on,html.gold body .top .useg .ub.dn.on{color:var(--neg)!important}
+html.gold body :is(.top,.rbar) .ub.up.on:not(.useg .ub){box-shadow:inset 0 0 0 1px var(--pos)!important}
+html.gold body :is(.top,.rbar) .ub.dn.on:not(.useg .ub){box-shadow:inset 0 0 0 1px var(--neg)!important}
+html.gold body .ub.on svg path{fill:currentColor;fill-opacity:.3}
+html.gold body .cmt .ft .cv.up.on{background:none!important;box-shadow:inset 0 0 0 1px var(--pos)!important}
+html.gold body .cmt .ft .cv.dn.on{background:none!important;box-shadow:inset 0 0 0 1px var(--neg)!important}
