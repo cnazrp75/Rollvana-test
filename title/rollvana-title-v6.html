@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1204j">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1204k">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -602,19 +602,15 @@ function Story({t}){
   return html`<div class="sec story">${t.tag&&html`<div class="tagk">${t.kind==="film"?"شعار فیلم":"شعار سریال"}</div><h2 class="tagh"><span><span class="hl">${t.tag.replace(/\.$/,"")}</span></span></h2>`}<p>${t.syn}</p></div>`;
 }
 function Audience({t,prog}){
-  const ep=t.kind==="series"&&prog&&t.epReview;
-  const [scope,setScope]=useState(ep?"ep":"all");
-  const r=scope==="ep"?t.epReview:{...t.review,mood:t.mood};const [p,m,n]=r.mood;
-  const name=ep&&SEV_EP[t.epReview.s][t.epReview.e-1][0];
+  const r={...t.review,mood:t.mood};const [p,m,n]=r.mood;
   const vk=p>=70?"pos":p>=50?"mid":"neg";const verdict=p>=85?"خیلی مثبت":p>=70?"مثبت":p>=50?"دوگانه":"منفی";
   const [more,setMore]=useState(false);const lo=useRef(),lc=useRef();const [wd,setWd]=useState(null);
   useLayoutEffect(()=>{if(lo.current&&lc.current)setWd([lo.current.offsetWidth,lc.current.offsetWidth])},[]);
   const seg=[["pos",p,"راضی","smile"],["mid",m,"بینابین","meh"],["neg",n,"ناراضی","frown"]];
   return html`<section class="sec aud"><div class="audc">
     <div class="sh"><h3 class="auh">نظر مخاطبان و منتقدان</h3></div>
-    ${ep&&html`<div class="scope"><${Seg} items=${[["ep","قسمت "+fa(t.epReview.e)+"، "+name],["all","کل سریال"]]} val=${scope} set=${setScope} id="scope"/></div>`}
     <${AnimatePresence} mode="wait" initial=${false}>
-    <${motion.div} key=${scope} class="audb" initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0,transition:{duration:.15}}} transition=${{duration:.3,ease:EASE}}>
+    <${motion.div} key="all" class="audb" initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0,transition:{duration:.15}}} transition=${{duration:.3,ease:EASE}}>
       <div class="segbar" role="progressbar" aria-label=${seg.map(x=>x[2]+" "+fa(x[1])+"٪").join("، ")}>
         ${seg.map(([k,v],i)=>html`<${motion.i} key=${k} class=${"s-"+k} initial=${{width:"0%"}} animate=${{width:v+"%"}} transition=${{duration:.8,ease:"easeInOut",delay:i*.1}}/>`)}
       </div>
