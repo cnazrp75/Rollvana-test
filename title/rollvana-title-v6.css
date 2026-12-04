@@ -518,3 +518,15 @@ html.gold body .dlf .dq7 li .dfx{margin-top:8px}}
 html.gold body .dlf .dfn span{text-wrap:balance}
 @media (max-width:1023px){html.gold body .dlf .dq7 li{border-radius:0!important}}
 html.gold body .dlf .dq7w>.dfn,html.gold body .dlf>.dfn{margin:14px 0 16px!important}
+html.gold body .dlf .dq7 li{grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto auto!important;column-gap:12px!important;row-gap:0!important;align-items:center}
+html.gold body .dlf .dq7 li .dft{grid-column:1!important;grid-row:1!important}
+html.gold body .dlf .dq7 li .dft b{font-size:var(--fs-14-5);letter-spacing:0}
+html.gold body .dlf .dq7 li .dfm{grid-column:1!important;grid-row:2!important;margin-top:4px}
+html.gold body .dlf .dq7 li .dfx{grid-column:1!important;grid-row:3!important;margin-top:6px}
+html.gold body .dlf .dq7 li .dqgw{grid-column:2!important;grid-row:1 / span 3!important}
+@media (min-width:1024px){html.gold body .dlf .dq7 li{grid-template-columns:240px 130px minmax(0,1fr) auto!important;grid-template-rows:auto!important;column-gap:18px!important;min-height:64px}
+html.gold body .dlf .dq7 li .dfm{grid-column:2!important;grid-row:1!important;margin:0}
+html.gold body .dlf .dq7 li .dfx{grid-column:3!important;grid-row:1!important;margin:0}
+html.gold body .dlf .dq7 li .dqgw{grid-row:1!important}
+html.gold body .dlf .dq7 li .dft b{font-size:var(--fs-16,16px)}}
+@media (min-width:1024px){html.gold body .dlf .dq7 li .dqgw{grid-column:4!important;justify-self:end}}

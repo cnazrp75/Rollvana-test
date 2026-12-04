@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1203e">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1204a">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -486,7 +486,7 @@ function Recap({t}){
   const [open,set]=useState(false);
   return html`<${motion.div} class="recap" layout transition=${SOFT}><div class="rin">
     <button class="rh2" aria-expanded=${open} onClick=${()=>set(o=>!o)}>
-      <span class="aichip"><${I} n="sparkles"/>AI</span><b>${t.kind==="series"?"در قسمت‌های قبل دیدید":"تا اینجای فیلم دیدید"}</b><small>${t.recap.upto}</small>
+      <b>${t.kind==="series"?"در قسمت‌های قبل دیدید":"تا اینجای فیلم دیدید"}</b><small>${t.recap.upto}</small>
       <svg class="i ch" viewBox="0 0 24 24" style=${{transform:open?"rotate(180deg)":"none"}} dangerouslySetInnerHTML=${{__html:ICON.down}}></svg>
     </button>
     <${motion.p} layout="position" class=${open?"":"clamp"}>${t.recap.text}</${motion.p}>
@@ -603,7 +603,7 @@ function Audience({t,prog}){
   useLayoutEffect(()=>{if(lo.current&&lc.current)setWd([lo.current.offsetWidth,lc.current.offsetWidth])},[]);
   const seg=[["pos",p,"راضی","smile"],["mid",m,"بینابین","meh"],["neg",n,"ناراضی","frown"]];
   return html`<section class="sec aud"><div class="audc">
-    <div class="sh"><h3 class="auh">نظر مخاطبان و منتقدان</h3><span class="aichip"><${I} n="sparkles"/>خلاصه با هوش مصنوعی</span></div>
+    <div class="sh"><h3 class="auh">نظر مخاطبان و منتقدان</h3></div>
     ${ep&&html`<div class="scope"><${Seg} items=${[["ep","قسمت "+fa(t.epReview.e)+"، "+name],["all","کل سریال"]]} val=${scope} set=${setScope} id="scope"/></div>`}
     <${AnimatePresence} mode="wait" initial=${false}>
     <${motion.div} key=${scope} class="audb" initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0,transition:{duration:.15}}} transition=${{duration:.3,ease:EASE}}>
@@ -695,9 +695,8 @@ function Downloads({t,access,title="دانلود",note}){
     ${hasDub&&html`<div class="dlseg"><${Seg} items=${[["sub",html`<span>زیرنویس</span><span class="num dlc">${fa(t.dl.sub.length)}</span>`],["dub",html`<span>دوبله‌ی فارسی</span><span class="num dlc">${fa(t.dl.dub.length)}</span>`]]} val=${v} set=${x=>{setOpen(null);setV(x)}} id="dlv"/></div>`}
     <div class="dq7w">
     <${AnimatePresence} mode="wait" initial=${false} custom=${v==="dub"?-1:1}><${motion.ul} key=${v} class="dq7" custom=${v==="dub"?-1:1} variants=${DLV} initial="in" animate="on" exit="out">${rows.map(([q,,sz])=>{const [tag,codec,hdr]=DLSPEC[q]||[q,"",""];const r=q===rec;return html`<li key=${v+q} class=${r?"rec":""}>
-      <span class="dfi" data-q=${q} aria-hidden="true"></span>
-      <span class="dft"><b>${FIT[q]||tag}</b>${r&&html`<em>پیشنهادی</em>`}</span>
-      <span class="dfm"><i dir="ltr">${q}</i><span class="num"><${Size} v=${sz}/></span></span><span class="dfs" dir="ltr">${[(DLX[q]||[])[0],codec,hdr==="SDR"?"":/Dolby Vision/.test(hdr)?"Dolby Vision":hdr].filter(Boolean).map(x=>html`<span>${x}</span>`)}</span><span class="dfx"><span>انکودر <bdi dir="ltr">${(DLX[q]||[])[2]}</bdi></span><span>${(DLX[q]||[])[1]}</span><span>${v==="dub"?"دوزبانه":q==="480p"?"زیرنویس چسبیده":"زیرنویس جدا"}</span></span>
+      <span class="dft"><b dir="ltr">${[(DLX[q]||[])[0],q,/10-bit/.test(codec)?"10bit":""].filter(Boolean).join(" ")}</b>${r&&html`<em>پیشنهادی</em>`}</span>
+      <span class="dfm"><span class="num"><${Size} v=${sz}/></span></span><span class="dfx"><span>انکودر <bdi dir="ltr">${(DLX[q]||[])[2]}</bdi></span><span>${(DLX[q]||[])[1]}</span><span>${v==="dub"?"دوزبانه":q==="480p"?"زیرنویس چسبیده":"زیرنویس جدا"}</span></span>
       <span class="dqgw"><${motion.button} class="dqg" aria-label=${"دانلود "+q+(v==="dub"?" دوبله":" زیرنویس")} disabled=${lock} whileTap=${{scale:.94}}><${I} n="dl"/><span>دانلود</span></${motion.button}></span>
     </li>`})}</${motion.ul}></${AnimatePresence}>
     ${rows.some(([q])=>/10-bit/.test((DLSPEC[q]||[])[1]||""))&&html`<p class="dfn"><${I} n="info"/><span>نسخه‌های <bdi dir="ltr">10-bit</bdi> عمق رنگ بیشتر و تصویر شفاف‌تری دارند.</span></p>`}
