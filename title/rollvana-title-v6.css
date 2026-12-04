@@ -575,3 +575,23 @@ html.gold body .bt2c p.tqx mark{color:#fff;font-weight:inherit;background:linear
 @media (min-width:1024px){html.gold body .bt2v{margin:0}}
 html.gold body .dlf .dlseg .seg2 .ind{background:var(--acc)!important;box-shadow:none}
 html.gold body .dlf .dlseg .seg2 button[aria-pressed=true],html.gold body .dlf .dlseg button[aria-pressed=true] .dlc{color:#131215}
+@media (max-width:1023px){html.gold body .spx dl{grid-template-columns:minmax(0,1fr)!important}}
+html.gold body .spx dl{display:block!important}
+html.gold body .spx dl>div{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:12px;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+html.gold body .spx dl>div:last-child{border-bottom:0}
+html.gold body .spx dt{font-size:var(--fs-13);line-height:1.7}
+html.gold body .spx dd{margin:0!important;font-size:var(--fs-14);line-height:1.7}
+@media (min-width:1024px){html.gold body .spx dl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}html.gold body .spx dl>div:nth-last-child(2){border-bottom:0}html.gold body .spx dl>div.w{grid-column:auto}}
+html.gold body :is(.dqg,.edl1):is(.dlhit,:active):not(:disabled){background:var(--rv-light)!important;color:#131215!important;box-shadow:none!important}
+html.gold body :is(.dqg,.edl1):is(.dlhit,:active):not(:disabled) svg{color:#131215;stroke:currentColor}
+html.gold body :is(.ep2mg,.mu8g):is(.dlhit,:active){color:var(--rv-light)!important}
+html.gold body .dlf .dlseg .seg2 .ind{background:var(--rv-light)!important}
+html.gold body .dlf .dlseg .seg2 .ind{background:var(--acc)!important}
+html.gold body :is(.dqg,.edl1):is(.dlhit,:active):not(:disabled){background:var(--acc)!important}
+html.gold body :is(.ep2mg,.mu8g):is(.dlhit,:active),html.gold body .mu8g.got{color:var(--acc)!important}
+html.gold body .dlf .dlseg{padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.08)}
+html.gold body .dlf .dlseg .seg2{display:grid!important;grid-template-columns:1fr 1fr;width:min(100%,300px);padding:3px;background:transparent!important;border:1px solid rgba(255,255,255,.12);box-shadow:none!important}
+html.gold body .dlf .dlseg .seg2 button{justify-content:center;position:relative}
+html.gold body .dlf .dlseg .seg2 button+button::before{content:"";position:absolute;inset-inline-start:-1px;top:9px;bottom:9px;width:1px;background:rgba(255,255,255,.14)}
+html.gold body .dlf .dq7w>.dfn,html.gold body .dlf>.dfn{padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--rv-r-ctl)}
+html.gold body .dlf .dq7 li .dfx{direction:ltr;justify-self:start;text-align:right}

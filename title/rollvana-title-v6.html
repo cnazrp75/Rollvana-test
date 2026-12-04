@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1204c">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1204d">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -680,11 +680,11 @@ function Downloads({t,access,title="دانلود",note}){
   useEffect(()=>{if(!open)return;const c=e=>{if(!e.target.closest(".dqm,.dqg,.sheet"))setOpen(null)};const k=e=>{if(e.key==="Escape")setOpen(null)};addEventListener("pointerdown",c);addEventListener("keydown",k);return()=>{removeEventListener("pointerdown",c);removeEventListener("keydown",k)}},[open]);
   const DLX={"2160p":["BluRay","MKV","PSA"],"1080p":["BluRay","MKV","Pahe"],"720p":["WEB-DL","MKV","Pahe"],"480p":["WEB-DL","MP4","PSA"]};const rows=t.dl[v];const rec=rows.some(r=>r[0]==="1080p")?"1080p":rows[0][0];
   return html`<section class="sec dl7 dlf">${title&&html`<h2>${title}${note&&html`<small>${note}</small>`}</h2>`}
-    ${hasDub&&html`<div class="dlseg"><${Seg} items=${[["sub",html`<span>زیرنویس</span><span class="num dlc">${fa(t.dl.sub.length)}</span>`],["dub",html`<span>دوبله‌ی فارسی</span><span class="num dlc">${fa(t.dl.dub.length)}</span>`]]} val=${v} set=${x=>{setOpen(null);setV(x)}} id="dlv"/></div>`}
+    ${hasDub&&html`<div class="dlseg"><${Seg} items=${[["sub",html`<span>زیرنویس</span><span class="num dlc">${fa(t.dl.sub.length)}</span>`],["dub",html`<span>دوبله</span><span class="num dlc">${fa(t.dl.dub.length)}</span>`]]} val=${v} set=${x=>{setOpen(null);setV(x)}} id="dlv"/></div>`}
     <div class="dq7w">
     <${AnimatePresence} mode="wait" initial=${false} custom=${v==="dub"?-1:1}><${motion.ul} key=${v} class="dq7" custom=${v==="dub"?-1:1} variants=${DLV} initial="in" animate="on" exit="out">${rows.map(([q,,sz])=>{const [tag,codec,hdr]=DLSPEC[q]||[q,"",""];const r=q===rec;return html`<li key=${v+q}>
       <span class="dft"><b dir="ltr">${[(DLX[q]||[])[0],q,q==="2160p"?"4K":"",/10-bit/.test(codec)?"10bit":""].filter(Boolean).join(" ")}</b></span>
-      <span class="dfm"><span class="num"><${Size} v=${sz}/></span></span><span class="dfx"><span>${(DLX[q]||[])[1]}</span><span>${v==="dub"?"دوزبانه":"سافت‌ساب"}</span></span>
+      <span class="dfm"><span class="num"><${Size} v=${sz}/></span></span><span class="dfx"><span><bdi dir="ltr">${(DLX[q]||[])[2]}</bdi></span><span>${(DLX[q]||[])[1]}</span><span>${v==="dub"?"Dual Audio":"SoftSub"}</span></span>
       <span class="dqgw"><${motion.button} class="dqg" aria-label=${"دانلود "+q+(v==="dub"?" دوبله":" زیرنویس")} disabled=${lock} whileTap=${{scale:.94}}><${I} n="dl"/><span>دانلود</span></${motion.button}></span>
     </li>`})}</${motion.ul}></${AnimatePresence}>
     ${rows.some(([q])=>/10-bit/.test((DLSPEC[q]||[])[1]||""))&&html`<p class="dfn"><${I} n="info"/><span>نسخه‌های <bdi dir="ltr">10-bit</bdi> عمق رنگ بیشتر و تصویر شفاف‌تری دارند.</span></p>`}
@@ -699,14 +699,14 @@ function Cast({t}){
 }
 
 const CRI={"دنی ویلنوو":"d-dune.jpg","دن اریکسون":"d-sev.jpg","هانس زیمر":"cr-zimmer.jpg","گرگ فریزر":"cr-fraser.jpg","بن استیلر":"cr-stiller.jpg"};
-const CROLE={"کارگردان":"کارگردان","کارگردان‌ها":"کارگردان","سازنده":"سازنده","نویسندگان":"نویسنده","فیلم‌برداری":"فیلم‌بردار","موسیقی":"آهنگساز"};
+const CROLE={"کارگردان":"کارگردان","کارگردان‌ها":"کارگردان","سازنده":"سازنده","نویسندگان":"نویسنده","موسیقی":"آهنگساز"};
 function Crew({t}){
   const P=[];(t.facts||[]).forEach(([k,v])=>{if(!CROLE[k])return;v.split("، ").forEach(n=>{const o=P.find(p=>p.n===n);if(o){if(!o.r.includes(CROLE[k]))o.r.push(CROLE[k])}else P.push({n,r:[CROLE[k]]})})});
   if(!P.length)return null;
   return html`<section class="sec ccl crw"><h3 class="ccsh">عوامل</h3><div class="cclg">${P.map(({n,r},k)=>html`<a href="#" key=${k}>${CRI[n]?html`<img src=${M(CRI[n])} alt="" loading="lazy"/>`:html`<i class="ccm" aria-hidden="true">${n[0]}</i>`}<span><b>${n}</b><small>${r.join("، ")}</small></span><${I} n="chev"/></a>`)}</div></section>`;
 }
 function Specs({t}){
-  const f=(t.facts||[]).filter(([k])=>!CROLE[k]);const lr=["دوبله و زیرنویس",(t.dub?"دوبله فارسی + ":"")+"زیرنویس "+(t.subs||["فارسی"]).join(" و ")];
+  const f=(t.facts||[]).filter(([k])=>!CROLE[k]&&k!=="فیلم‌برداری");const lr=["دوبله و زیرنویس",(t.dub?"دوبله فارسی + ":"")+"زیرنویس "+(t.subs||["فارسی"]).join(" و ")];
   const at=f.findIndex(x=>x[0]==="زبان اصلی");f.splice(at<0?f.length:at+1,0,lr);const WW=["بر اساس","جوایز"];f.sort((x,y)=>WW.includes(x[0])-WW.includes(y[0]));
   return html`<section class="sec spx"><dl>${f.map(([k,v])=>html`<div key=${k} class=${k==="جوایز"||k==="بر اساس"?"w":""}><dt>${k}</dt><dd>${v}</dd></div>`)}</dl></section>`;
 }
@@ -765,7 +765,7 @@ function Music({t}){
     ${tot>0&&html`<div class="mu8l" aria-hidden="true">${t.music.map((x,k)=>html`<i key=${k} class=${k===a?"on":""} style=${{insetInlineStart:pos(x[2])+"%"}}></i>`)}<span>شروع فیلم</span><span>پایان</span></div>`}
     <ol class="mu8o">${t.music.map(([n,ar,at,sc],k)=>html`<li key=${k} class=${k===a?"on":""}>
       <button class="mu8r" aria-pressed=${k===a} onClick=${()=>setA(k)}><span class="num mu8a">${at}</span><span class="mu8x"><b dir="ltr">${n}</b><small>${sc}</small></span></button>
-      <${motion.a} class=${"mu8g"+(got[k]?" got":"")} onClick=${e=>{e.preventDefault();setGot(g=>({...g,[k]:1}))}} href=${"https://dl.rollvana.com/music/"+encodeURIComponent(n)+".mp3"} download whileTap=${{scale:.92}} aria-label=${"دانلود "+n}><${I} n=${got[k]?"check":"dl"}/></${motion.a}></li>`)}</ol>
+      <${motion.a} class=${"mu8g"+(got[k]?" got":"")} onClick=${e=>{e.preventDefault();setGot(g=>({...g,[k]:1}))}} href=${"https://dl.rollvana.com/music/"+encodeURIComponent(n)+".mp3"} download whileTap=${{scale:.92}} aria-label=${"دانلود "+n}><${I} n="dl"/></${motion.a}></li>`)}</ol>
   </section>`;
 }
 
@@ -1119,4 +1119,5 @@ ICON.cTr='<rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.2 9.4v
 ReactDOM.createRoot(document.getElementById("app")).render(html`<${App}/>`);
 
 </script>
+<script>addEventListener("click",e=>{const b=e.target.closest(".dqg,.edl1,.ep2mg,.mu8g,.dl7 .dqm button,.sheet a,.sheet button");if(b&&!b.disabled)b.classList.add("dlhit")},true)</script>
 </body></html>
