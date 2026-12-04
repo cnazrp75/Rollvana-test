@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1203d">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1203e">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -99,7 +99,7 @@ const FILM={kind:"film",acc:"#C9853A",s:"dune-part-two",en:"Dune: Part Two",fa:"
   music:[["Beginnings Are Such Delicate Times","Hans Zimmer","۰:۰۲:۱۰","آغاز فیلم، صحرای آراکیس"],["Harvester Attack","Hans Zimmer","۰:۲۱:۴۰","حمله به برداشت‌کننده‌ی ادویه"],["Worm Ride","Hans Zimmer","۰:۵۸:۰۵","اولین سواری پل بر کرم شنی"],["Harkonnen Arena","Hans Zimmer","۱:۰۴:۳۰","مبارزه‌ی فید-روتا در میدان"],["Kiss the Ring","Hans Zimmer","۲:۲۸:۱۵","رویارویی پایانی"]],
   rating:{avg:8.4,n:1230},votes:{up:1132,down:98},
   trs:[["تریلر رسمی ۲","۲:۵۸","b-dune-part-two.jpg"],["تریلر رسمی ۱","۳:۰۳","c-dune-0.jpg"],["تیزر","۱:۲۷","c-dune-4.jpg"],["پشت صحنه: ساختن آراکیس","۵:۴۰","c-dune-1.jpg"]],
-  tag:"دنیا دیگر مثل قبل نخواهد بود، وقتی آن را از نگاه فارست گامپ ببینی.",tagEn:"The world will never be the same once you've seen it through the eyes of Forrest Gump.",tweet:{x:"نیم ساعت آخر تلماسه رو باید توی سینما دید. وقتی پل روی کرم شنی می‌ایسته، سالن یه لحظه نفس نمی‌کشه.",n:"مهسا",d:"۳ روز پیش",l:2840,c:248},
+  tag:"زنده باد جنگجویان.",tagEn:"Long live the fighters.",tweet:{x:"نیم ساعت آخر تلماسه رو باید توی سینما دید. وقتی پل روی کرم شنی می‌ایسته، سالن یه لحظه نفس نمی‌کشه.",n:"مهسا",d:"۳ روز پیش",l:2840,c:248},
   facts:[["کارگردان","دنی ویلنوو"],["نویسندگان","دنی ویلنوو، جان اسپیتس"],["بر اساس","رمان «تلماسه» نوشته‌ی فرانک هربرت"],["فیلم‌برداری","گرگ فریزر"],["موسیقی","هانس زیمر"],["کشور","آمریکا، کانادا"],["زبان اصلی","انگلیسی"],["اکران","۱۰ اسفند ۱۴۰۲"],["مدت","۲ ساعت و ۴۶ دقیقه"],["رده‌ی سنی","+۱۳"],["استودیو","لجندری پیکچرز، برادران وارنر"],["بودجه","۱۹۰ میلیون دلار"],["فروش جهانی","۷۱۴ میلیون دلار"],["جوایز","برنده‌ی ۲ اسکار: صدا و جلوه‌های ویژه"]],
   lists:[{n:"علمی‌تخیلی‌هایی که باید دید",u:"امیر",c:24,f:1248,p:["dune-part-two","interstellar","arrival","blade-runner-2049","her"],q:"اگه فقط وقت یه علمی‌تخیلی داری، همین رو ببین."},{n:"با صدای بلند ببینید",u:"نگار",c:18,f:840,p:["oppenheimer","f1","dune-part-two","sinners","mission-impossible-the-final-reckoning"],q:"صدای کرم شنی باید کف اتاق رو بلرزونه."},{n:"دنیاهایی که ساختند",u:"رضا",c:21,f:490,p:["dune-part-one","dune-part-two","poor-things","frankenstein","star-wars-andor"],q:"آراکیس رو باور می‌کنی، انگار واقعاً یه جایی هست."}],
   similar:["dune-part-one","blade-runner-2049","interstellar","arrival","oppenheimer","poor-things"],
@@ -591,7 +591,7 @@ function Acts({t,access,free,prog,reduced,toast,ctl}){
   </section>`;
 }
 function Story({t}){
-  return html`<div class="sec story">${t.tag&&html`<p class="tagl"><span class="tq9" aria-hidden="true">«</span>${t.tag.replace(/\.$/,"")}<span class="tq9" aria-hidden="true">»</span></p>`}${t.tagEn&&html`<p class="tage" lang="en" dir="ltr">${t.tagEn}</p>`}<p>${t.syn}</p></div>`;
+  return html`<div class="sec story">${t.tag&&html`<div class="tagk">${t.kind==="film"?"شعار فیلم":"شعار سریال"}</div><h2 class="tagh"><span><span class="hl">${t.tag.replace(/\.$/,"")}</span></span></h2>`}<p>${t.syn}</p></div>`;
 }
 function Audience({t,prog}){
   const ep=t.kind==="series"&&prog&&t.epReview;
@@ -686,22 +686,21 @@ function Size({v}){return html`<${Count} v=${v} dec=${2} fmt=${x=>gb(Number(x))}
 
 const DLSPEC={"2160p":["4K","HEVC 10-bit","HDR · Dolby Vision"],"1080p":["Full HD","HEVC 10-bit","SDR"],"720p":["HD","x264","SDR"],"480p":["SD","x264","SDR"]};
 const FIT={"2160p":"برای تلویزیون 4K","1080p":"برای لپ‌تاپ و تلویزیون","720p":"برای گوشی و تبلت","480p":"کم‌حجم، برای اینترنت ضعیف"};
+const DLV={in:d=>({opacity:0,x:d*28}),on:{opacity:1,x:0,transition:{duration:.28,ease:EASE}},out:d=>({opacity:0,x:-d*28,transition:{duration:.16,ease:EASE}})};
 function Downloads({t,access,title="دانلود",note}){
-  const lock=access!=="sub";const v="sub";const [open,setOpen]=useState(null);const desk=useDesk();
+  const lock=access!=="sub";const [v,setV]=useState("sub");const [open,setOpen]=useState(null);const desk=useDesk();const hasDub=(t.dl.dub||[]).length>0;
   useEffect(()=>{if(!open)return;const c=e=>{if(!e.target.closest(".dqm,.dqg,.sheet"))setOpen(null)};const k=e=>{if(e.key==="Escape")setOpen(null)};addEventListener("pointerdown",c);addEventListener("keydown",k);return()=>{removeEventListener("pointerdown",c);removeEventListener("keydown",k)}},[open]);
-  const rec=t.dl.sub.some(r=>r[0]==="1080p")?"1080p":t.dl.sub[0][0];const rows=t.dl[v];
+  const DLX={"2160p":["BluRay","MKV","PSA"],"1080p":["BluRay","MKV","Pahe"],"720p":["WEB-DL","MKV","Pahe"],"480p":["WEB-DL","MP4","PSA"]};const rows=t.dl[v];const rec=rows.some(r=>r[0]==="1080p")?"1080p":rows[0][0];
   return html`<section class="sec dl7 dlf">${title&&html`<h2>${title}${note&&html`<small>${note}</small>`}</h2>`}
+    ${hasDub&&html`<div class="dlseg"><${Seg} items=${[["sub",html`<span>زیرنویس</span><span class="num dlc">${fa(t.dl.sub.length)}</span>`],["dub",html`<span>دوبله‌ی فارسی</span><span class="num dlc">${fa(t.dl.dub.length)}</span>`]]} val=${v} set=${x=>{setOpen(null);setV(x)}} id="dlv"/></div>`}
     <div class="dq7w">
-    <ul class="dq7">${rows.map(([q,,sz])=>{const [tag,codec,hdr]=DLSPEC[q]||[q,"",""];const r=q===rec;return html`<li key=${v+q} class=${r?"rec":""}>
+    <${AnimatePresence} mode="wait" initial=${false} custom=${v==="dub"?-1:1}><${motion.ul} key=${v} class="dq7" custom=${v==="dub"?-1:1} variants=${DLV} initial="in" animate="on" exit="out">${rows.map(([q,,sz])=>{const [tag,codec,hdr]=DLSPEC[q]||[q,"",""];const r=q===rec;return html`<li key=${v+q} class=${r?"rec":""}>
       <span class="dfi" data-q=${q} aria-hidden="true"></span>
       <span class="dft"><b>${FIT[q]||tag}</b>${r&&html`<em>پیشنهادی</em>`}</span>
-      <span class="dfm"><i dir="ltr">${q}</i><span class="num"><${Size} v=${sz}/></span><small dir="ltr">${codec}${hdr!=="SDR"?" · "+hdr:""}</small></span>
-      <span class="dqgw"><${motion.button} class="dqg" aria-label=${"دانلود "+q} aria-haspopup="menu" aria-expanded=${open===q} disabled=${lock} whileTap=${{scale:.94}} onClick=${()=>setOpen(o=>o===q?null:q)}><${I} n="dl"/><span>دانلود</span></${motion.button}>
-      <${AnimatePresence}>${open===q&&html`<${Pop} desk=${desk} onClose=${()=>setOpen(null)} title=${"دانلود "+q} sub=${FIT[q]||""}>
-        <a href="#" role="menuitem" onClick=${e=>{e.preventDefault();setOpen(null)}}><b>زبان اصلی + زیرنویس</b><small class="num"><${Size} v=${sz}/></small></a>
-        ${(t.dl.dub||[]).some(x=>x[0]===q)&&html`<a href="#" role="menuitem" onClick=${e=>{e.preventDefault();setOpen(null)}}><b>دوبله‌ی فارسی</b><small class="num"><${Size} v=${(t.dl.dub.find(x=>x[0]===q)||[])[2]}/></small></a>`}
-      </${Pop}>`}</${AnimatePresence}></span>
-    </li>`})}</ul>
+      <span class="dfm"><i dir="ltr">${q}</i><span class="num"><${Size} v=${sz}/></span></span><span class="dfs" dir="ltr">${[(DLX[q]||[])[0],codec,hdr==="SDR"?"":/Dolby Vision/.test(hdr)?"Dolby Vision":hdr].filter(Boolean).map(x=>html`<span>${x}</span>`)}</span><span class="dfx"><span>انکودر <bdi dir="ltr">${(DLX[q]||[])[2]}</bdi></span><span>${(DLX[q]||[])[1]}</span><span>${v==="dub"?"دوزبانه":q==="480p"?"زیرنویس چسبیده":"زیرنویس جدا"}</span></span>
+      <span class="dqgw"><${motion.button} class="dqg" aria-label=${"دانلود "+q+(v==="dub"?" دوبله":" زیرنویس")} disabled=${lock} whileTap=${{scale:.94}}><${I} n="dl"/><span>دانلود</span></${motion.button}></span>
+    </li>`})}</${motion.ul}></${AnimatePresence}>
+    ${rows.some(([q])=>/10-bit/.test((DLSPEC[q]||[])[1]||""))&&html`<p class="dfn"><${I} n="info"/><span>نسخه‌های <bdi dir="ltr">10-bit</bdi> عمق رنگ بیشتر و تصویر شفاف‌تری دارند.</span></p>`}
     ${lock&&html`<div class="lock"><${I} n="lock"/><p>${access==="guest"?"برای دانلود اول وارد حساب‌تان شوید.":"دانلود با اشتراک فعال است."}</p><a href="#" class="cta">${access==="guest"?"ورود":"خرید اشتراک"}</a></div>`}
     </div>
     <p class="dlfoot">زیرنویس جدا (SRT): <a href="#">فارسی</a> · <a href="#">انگلیسی</a><span>لینک مستقیم و قابل ادامه</span></p>

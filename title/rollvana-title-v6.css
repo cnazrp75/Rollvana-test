@@ -459,3 +459,62 @@ html.gold body .aud .pcmore .pcl>span{justify-self:start}
 html.gold body .story .tagl:has(+.tage){margin-bottom:6px!important}
 html.gold body .story .tage{margin:0 0 14px!important;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;font-weight:400;font-style:italic;letter-spacing:.01em;color:rgba(242,239,248,.5);text-align:left;text-wrap:balance;max-width:none}
 @media (min-width:1024px){html.gold body .story .tagl:has(+.tage){margin-bottom:8px!important}html.gold body .story .tage{font-size:17px;margin-bottom:18px!important}}
+html.gold body .story .tagk{font-size:12px;line-height:1.4;color:rgba(242,239,248,.5);margin:0 0 6px}
+html.gold body .story>h2.tagh{font-size:var(--fs-14-5)!important;font-weight:var(--w-bold)!important;color:var(--ink-2)!important;margin-bottom:12px!important;line-height:1.8}
+html.gold body .story>h2.tagh>span{display:block}
+html.gold body .story>h2.tagh .hl{background:linear-gradient(transparent 58%,rgba(245,196,81,.32) 58%,rgba(245,196,81,.32) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 3px}
+html.gold body .tinted:has(.sheet),html.gold body .body:has(.sheet){z-index:62!important}
+html.gold body .story>h2.tagh{color:var(--ink-1)!important}
+html.gold body .story>h2.tagh .hl{background:linear-gradient(#81512c,#81512c) no-repeat 0 88%/100% 42%;padding:0 4px}
+html.gold body .dlf .dlseg{margin:0 0 6px}
+html.gold body .dlf .dlseg .seg2 button{display:inline-flex;align-items:center;gap:6px}
+html.gold body .dlf .dlseg .dlc{font-size:var(--fs-11);color:var(--ink-3)}
+html.gold body .dlf .dlseg button[aria-pressed=true] .dlc{color:var(--ink-2)}
+html.gold body .dlf .dq7 li{grid-template-rows:auto auto auto auto;padding-block:14px}
+html.gold body .dlf .dq7 li .dfi{grid-row:1 / span 2}
+html.gold body .dlf .dq7 li .dqgw{grid-column:3;grid-row:1 / span 3;align-self:center}
+html.gold body .dlf .dq7 li .dfm{grid-column:2;grid-row:2}
+html.gold body .dlf .dq7 li .dfs{grid-column:2;grid-row:3;font-size:var(--fs-11-5,11.5px);color:var(--ink-3);text-align:right;line-height:1.6;white-space:normal;margin-top:2px}
+html.gold body .dlf .dq7 li .dfn{grid-column:2 / -1;grid-row:4;display:flex;align-items:flex-start;gap:6px;margin-top:8px;font-size:var(--fs-12);line-height:1.6;color:var(--ink-2)}
+html.gold body .dlf .dq7 li .dfn svg{flex:none;width:15px;height:15px;margin-top:3px;color:var(--ink-3)}
+@media (min-width:1024px){html.gold body .dlf .dq7 li{grid-template-columns:44px 210px auto minmax(0,1fr) auto;grid-template-rows:auto auto}
+html.gold body .dlf .dq7 li .dfi{grid-row:1}
+html.gold body .dlf .dq7 li .dft{grid-row:1}
+html.gold body .dlf .dq7 li .dfm{grid-column:3;grid-row:1}
+html.gold body .dlf .dq7 li .dfs{grid-column:4;grid-row:1;align-self:center;justify-self:start;margin:0;font-size:var(--fs-12)}
+html.gold body .dlf .dq7 li .dfm::after{content:none}
+html.gold body .dlf .dq7 li .dqgw{grid-column:5;grid-row:1}
+html.gold body .dlf .dq7 li .dfn{grid-column:2 / 5;grid-row:2;margin-top:4px}}
+html.gold body .dlf .dq7 li .dfn bdi{white-space:nowrap}
+html.gold body .dlf .dq7 li{grid-template-rows:auto auto auto auto auto}
+html.gold body .dlf .dq7 li .dqgw{grid-row:1 / span 4}
+html.gold body .dlf .dq7 li .dfx{grid-column:2;grid-row:4;display:flex;flex-wrap:wrap;gap:2px 10px;font-size:var(--fs-12);line-height:1.6;color:var(--ink-3);margin-top:2px}
+html.gold body .dlf .dq7 li .dfx>span+span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6;vertical-align:middle;margin-inline-end:10px;margin-inline-start:-6px}
+html.gold body .dlf .dq7 li .dfn{grid-row:5}
+@media (min-width:1024px){html.gold body .dlf .dq7 li{grid-template-rows:auto auto auto}
+html.gold body .dlf .dq7 li .dqgw{grid-row:1 / span 2}
+html.gold body .dlf .dq7 li .dfx{grid-column:2 / 5;grid-row:2}
+html.gold body .dlf .dq7 li .dfn{grid-row:3}}
+html.gold body .dlf .dq7 li .dfx{display:block}
+html.gold body .dlf .dq7 li .dfx>span{display:inline}
+html.gold body .dlf .dq7 li .dfx>span+span::before{margin-inline:8px}
+@media (min-width:1024px){html.gold body .dlf .dq7 li .dfs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;justify-self:stretch}}
+html.gold body .dlf .dq7 li .dfx>span{white-space:nowrap}
+html.gold body .story>h2.tagh{font-size:16.5px!important;font-weight:700!important;line-height:1.7}
+@media (min-width:1024px){html.gold body .story>h2.tagh{font-size:24px!important;font-weight:820!important;line-height:1.6}}
+html.gold body .story>h2.tagh .hl,html.gold body .story>h2.tagh>span{display:inline!important;font:inherit!important;letter-spacing:inherit!important;color:inherit!important}
+html.gold body .story>h2.tagh .hl{background:linear-gradient(color-mix(in srgb,var(--acc) 64%,#000),color-mix(in srgb,var(--acc) 64%,#000)) no-repeat 0 88%/100% 42%!important}
+html.gold body .dlf .dq7 li{row-gap:0}
+html.gold body .dlf .dq7 li .dfm{margin-top:2px}
+html.gold body .dlf .dq7 li .dfs{display:flex;flex-wrap:wrap;justify-content:flex-start;direction:rtl;gap:5px;margin-top:9px;white-space:normal;overflow:visible;text-overflow:clip}
+html.gold body .dlf .dq7 li .dfs>span{direction:ltr;font-size:11.5px;line-height:1;padding:5px 7px;border-radius:var(--r-tag,6px);background:rgba(242,239,248,.06);color:rgba(242,239,248,.7)}
+html.gold body .dlf .dq7 li .dfx{margin-top:9px;font-size:12px;color:rgba(242,239,248,.5)}
+html.gold body .dlf .dq7 li .dfx>span+span::before{margin-inline:7px}
+html.gold body .dlf .dq7w>.dfn,html.gold body .dlf>.dfn{display:flex;align-items:flex-start;gap:6px;margin:12px 0 0;font-size:12px;line-height:1.6;color:rgba(242,239,248,.5)}
+html.gold body .dlf .dfn svg{flex:none;width:15px;height:15px;margin-top:3px}
+html.gold body .dlf .dfn bdi{white-space:nowrap}
+@media (min-width:1024px){html.gold body .dlf .dq7 li .dfs{margin-top:0;align-self:center;justify-self:start}
+html.gold body .dlf .dq7 li .dfx{margin-top:8px}}
+html.gold body .dlf .dfn span{text-wrap:balance}
+@media (max-width:1023px){html.gold body .dlf .dq7 li{border-radius:0!important}}
+html.gold body .dlf .dq7w>.dfn,html.gold body .dlf>.dfn{margin:14px 0 16px!important}
