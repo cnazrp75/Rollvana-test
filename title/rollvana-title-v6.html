@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1204h">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1204i">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -404,8 +404,7 @@ function Countdown({sec}){
 
 function MainBtn({t,access,prog,reduced}){
   let label,p=null,left=null;
-  if(access==="guest")label="ورود برای تماشا";
-  else if(access==="nosub")label="خرید اشتراک برای تماشا";
+  if(access==="nosub")label="خرید اشتراک برای تماشا";
   else if(prog){label=t.kind==="film"?"ادامه تماشا":(innerWidth<1024?"ادامه‌ی قسمت "+fa(t.progress.e):"ادامه‌ی فصل "+fa(t.progress.s)+"، قسمت "+fa(t.progress.e));p=t.progress.p;left=t.progress.leftLong}
   else label=t.kind==="film"?"تماشا":"تماشای فصل ۱، قسمت ۱";
   return html`<${motion.a} href="#" class=${"cta play2 csm"+(p!=null?" resume":"")} whileTap=${{scale:.97}} transition=${SPR} aria-label=${p!=null?label+"، "+left:label}>
@@ -417,6 +416,23 @@ function IconToggle({on,onClick,label,onLabel,paths}){
   return html`<${motion.button} class="ic2" aria-pressed=${on} aria-label=${on?onLabel:label} onClick=${onClick} whileTap=${{scale:.9}}>
     <svg class="i" viewBox="0 0 24 24" aria-hidden="true">${paths.map(([a,b,h],k)=>html`<${motion.path} key=${k} initial=${false} animate=${{d:on?b:a,opacity:on&&h?0:1}} transition=${{duration:.3,ease:EASE}}/>`)}</svg>
   </${motion.button}>`;
+}
+function AuthBar({on}){
+  const [m,setM]=useState(null);const tm=useRef();
+  useEffect(()=>{if(!on){setM(null);return}
+    const say=x=>{setM(x);clearTimeout(tm.current);tm.current=setTimeout(()=>setM(null),4500)};
+    const kind=e=>{const el=e.target.closest&&e.target.closest("a,button,textarea,.write");if(!el||el.closest(".abar"))return null;
+      if(el.closest(".cm9 .write"))return "نوشتن نظر";
+      if(el.matches(".vb,.ub")||el.closest(".rate .stars"))return "رأی دادن";
+      if(el.matches(".play2,.ep2 .cta"))return "تماشای آنلاین";
+      if(!el.matches(".rdl")&&/دانلود|کپی لینک/.test((el.getAttribute("aria-label")||"")+el.textContent))return "دانلود";
+      return null};
+    const clk=e=>{const k=kind(e);if(!k)return;e.preventDefault();e.stopPropagation();say(k)};
+    const fin=e=>{if(e.target.closest&&e.target.closest(".cm9 .write")){e.target.blur&&e.target.blur();say("نوشتن نظر")}};
+    document.addEventListener("click",clk,true);document.addEventListener("focusin",fin,true);
+    return()=>{document.removeEventListener("click",clk,true);document.removeEventListener("focusin",fin,true);clearTimeout(tm.current)}},[on]);
+  return html`<${AnimatePresence}>${m&&html`<${motion.div} key=${m} class="abar" role="status" initial=${{opacity:0,y:-16}} animate=${{opacity:1,y:0}} exit=${{opacity:0,y:-12}} transition=${{duration:.28,ease:EASE}}>
+    <span>برای ${m} اول وارد حساب‌تان شوید یا ثبت‌نام کنید.</span><a href="#">ورود / ثبت‌نام</a><button aria-label="بستن" onClick=${()=>setM(null)}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none"/></svg></button></${motion.div}>`}</${AnimatePresence}>`;
 }
 function Toast({msg}){
   return html`<${AnimatePresence}>${msg&&html`<${motion.div} key=${msg} class="toast" role="status" initial=${{opacity:0,y:12,scale:.98}} animate=${{opacity:1,y:0,scale:1}} exit=${{opacity:0,y:8}} transition=${{duration:.28,ease:EASE}}>${msg}</${motion.div}>`}</${AnimatePresence}>`;
@@ -493,7 +509,7 @@ function useVote(t){
 }
 const nf=x=>fa(Number(x).toLocaleString("en").replace(/,/g,"٬"));
 function Vote({v,access,big}){
-  const can=access!=="guest";
+  const can=true;
   const B=(dir,n,label,path)=>html`<${motion.button} class=${"vb"+(v.mine===dir?" on":"")+(dir<0?" dn":"")} aria-pressed=${v.mine===dir} aria-label=${label+"، "+fa(n)+" رأی"} disabled=${!can} title=${can?"":"برای رأی دادن وارد شوید"}
       onClick=${()=>v.set(dir)} whileTap=${{scale:.9}}>
       <${motion.svg} viewBox="0 0 24 24" class="i" aria-hidden="true" animate=${v.mine===dir?{rotate:dir>0?[-12,8,0]:[12,-8,0],scale:[1,1.25,1]}:{rotate:0,scale:1}} transition=${{duration:.45}}><path d=${path}/></${motion.svg}>
@@ -505,7 +521,7 @@ function Vote({v,access,big}){
 }
 const kv=n=>n>=1e6?fa((n/1e6).toFixed(1).replace(/\.0$/,""))+" میلیون":fa(Math.round(n/1000))+" هزار";
 function URate({v,access}){
-  const can=access!=="guest";
+  const can=true;
   const B=(dir,label,path)=>html`<${motion.button} class=${"ub"+(dir>0?" up":" dn")+(v.mine===dir?" on":"")} aria-pressed=${v.mine===dir} aria-label=${label} title=${can?label:"برای رأی دادن وارد شوید"} disabled=${!can} onClick=${()=>v.set(dir)} whileTap=${{scale:.9}}>
       <${motion.svg} viewBox="0 0 24 24" class="i" aria-hidden="true" animate=${v.mine===dir?{rotate:dir>0?[-12,8,0]:[12,-8,0],scale:[1,1.25,1]}:{rotate:0,scale:1}} transition=${{duration:.45}}><path d=${path}/></${motion.svg}><span class="ul">${label}</span></${motion.button}>`;
   return html`<div class="urate useg">
@@ -563,7 +579,7 @@ function TLogo({src,desk}){
 }
 function Acts({t,access,free,prog,reduced,toast,ctl}){
   const [inList,setInList]=useState(false);const [saved,setSaved]=useState(false);
-  const why=free?null:access==="guest"?"دیدن این صفحه رایگان است؛ تماشا و دانلود برای اعضاست.":access==="nosub"?"تماشا و دانلود با اشتراک فعال است.":null;
+  const why=free?null:access==="nosub"?"تماشا و دانلود با اشتراک فعال است.":null;
   const freeln=free?(access==="guest"?"تماشای رایگان؛ فقط وارد شوید":"تماشا و دانلود رایگان است، تا ۳۰ دی"):null;
   const keep=html`<${motion.button} class=${"rb"+(inList?" on":"")} aria-pressed=${inList} data-l="لیست من" title=${inList?"در لیست من":"افزودن به لیست"} aria-label=${inList?"در لیست من":"افزودن به لیست"} whileTap=${{scale:.9}} onClick=${()=>{setInList(v=>!v);toast(inList?"از لیست برداشته شد":"به لیست اضافه شد")}}>
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><${motion.path} initial=${false} animate=${{d:inList?"M5 12.5 L9.5 17 L19 7.5":"M12 4 L12 20 M4 12 L20 12"}} transition=${{duration:.3,ease:EASE}}/></svg></${motion.button}>
@@ -674,7 +690,7 @@ const DLSPEC={"2160p":["4K","HEVC 10-bit","HDR · Dolby Vision"],"1080p":["Full 
 const FIT={"2160p":"برای تلویزیون 4K","1080p":"برای لپ‌تاپ و تلویزیون","720p":"برای گوشی و تبلت","480p":"کم‌حجم، برای اینترنت ضعیف"};
 const DLV={in:d=>({opacity:0,x:d*28}),on:{opacity:1,x:0,transition:{duration:.28,ease:EASE}},out:d=>({opacity:0,x:-d*28,transition:{duration:.16,ease:EASE}})};
 function Downloads({t,access,title="دانلود",note}){
-  const lock=access!=="sub";const [v,setV]=useState("sub");const [open,setOpen]=useState(null);const desk=useDesk();const hasDub=(t.dl.dub||[]).length>0;
+  const lock=access==="nosub";const [v,setV]=useState("sub");const [open,setOpen]=useState(null);const desk=useDesk();const hasDub=(t.dl.dub||[]).length>0;
   useEffect(()=>{if(!open)return;const c=e=>{if(!e.target.closest(".dqm,.dqg,.sheet"))setOpen(null)};const k=e=>{if(e.key==="Escape")setOpen(null)};addEventListener("pointerdown",c);addEventListener("keydown",k);return()=>{removeEventListener("pointerdown",c);removeEventListener("keydown",k)}},[open]);
   const DLX={"2160p":["BluRay","MKV","PSA"],"1080p":["BluRay","MKV","Pahe"],"720p":["WEB-DL","MKV","Pahe"],"480p":["WEB-DL","MP4","PSA"]};const rows=t.dl[v];const rec=rows.some(r=>r[0]==="1080p")?"1080p":rows[0][0];
   return html`<section class="sec dl7 dlf">${title&&html`<h2>${title}${note&&html`<small>${note}</small>`}</h2>`}
@@ -730,7 +746,7 @@ function About({t}){
 }
 
 function SeriesDl({t,access,onSeason}){
-  const [s,setS]=useState(t.progress?t.progress.s:1);const [open,setOpen]=useState(null);const desk=useDesk();const lock=access!=="sub";
+  const [s,setS]=useState(t.progress?t.progress.s:1);const [open,setOpen]=useState(null);const desk=useDesk();const lock=access==="nosub";
   const cur=t.progress&&t.progress.s===s?t.progress.e:0;const rows=t.dl.sub.filter(r=>r[0]!=="2160p");const dsz=q=>((t.dl.dub||[]).find(x=>x[0]===q)||[])[2];
   useEffect(()=>{if(!open)return;const c=e=>{if(!e.target.closest(".dqm,.qs button,.sheet"))setOpen(null)};const k=e=>{if(e.key==="Escape")setOpen(null)};addEventListener("pointerdown",c);addEventListener("keydown",k);return()=>{removeEventListener("pointerdown",c);removeEventListener("keydown",k)}},[open]);
   return html`<section class="sec sdl sdl3">
@@ -774,7 +790,7 @@ function Rating({t,access}){
   const show=hov||mine;
   return html`<div class="rate">
     <div><div class="avg"><b><${Count} v=${avg} dec=${1} fmt=${x=>fa(x).replace(".","٫")}/></b><span>/ ۱۰</span></div><small>امتیاز کاربران رول‌وانا · <${Count} v=${n} fmt=${x=>fa(Number(x).toLocaleString("en").replace(/,/g,"٬"))}/> رأی</small></div>
-    ${access!=="guest"&&html`<div class="mine"><span>${mine?"امتیاز شما: "+fa(mine)+" (قابل تغییر)":"امتیاز شما"}</span>
+    ${html`<div class="mine"><span>${mine?"امتیاز شما: "+fa(mine)+" (قابل تغییر)":"امتیاز شما"}</span>
       <div class="stars" role="radiogroup" aria-label="امتیاز شما از ۱ تا ۱۰" onPointerLeave=${()=>setHov(0)}>${[1,2,3,4,5,6,7,8,9,10].map(v=>html`<button key=${v} role="radio" aria-checked=${mine===v} aria-label=${fa(v)} class=${v<=show?"on":""} onPointerEnter=${()=>setHov(v)} onClick=${()=>setMine(v)}>${fa(v)}<i><${motion.b} initial=${false} animate=${{scaleX:v<=show?1:0,opacity:hov&&!mine?.55:1}} transition=${{duration:.22,delay:v<=show?(v-1)*.02:0,ease:EASE}}/></i></button>`)}</div></div>`}
   </div>`;
 }
@@ -790,8 +806,8 @@ function Comment({c,reply,rep:rp}){
           <${AnimatePresence}>${!shown&&html`<${motion.div} class="veil" exit=${{opacity:0}}><span>داستان را لو می‌دهد · نمایش</span></${motion.div}>`}</${AnimatePresence}>
         </div>`:html`<p>${c.text}</p>`}
       <div class="ft">
-        <${motion.button} class=${"cv"+(mine===1?" on":"")} aria-pressed=${mine===1} aria-label="پسندیدم" onClick=${()=>setMine(m=>m===1?0:1)} whileTap=${{scale:.9}}><${I} n="thumbup"/><${Count} v=${c.likes+(mine===1?1:0)} fmt=${fa}/></${motion.button}>
-        <${motion.button} class=${"cv"+(mine===-1?" on":"")} aria-pressed=${mine===-1} aria-label="نپسندیدم" onClick=${()=>setMine(m=>m===-1?0:-1)} whileTap=${{scale:.9}}><${I} n="thumbdown"/><${Count} v=${dis+(mine===-1?1:0)} fmt=${fa}/></${motion.button}>
+        <${motion.button} class=${"cv up"+(mine===1?" on":"")} aria-pressed=${mine===1} aria-label="پسندیدم" onClick=${()=>setMine(m=>m===1?0:1)} whileTap=${{scale:.9}}><${I} n="thumbup"/><${Count} v=${c.likes+(mine===1?1:0)} fmt=${fa}/></${motion.button}>
+        <${motion.button} class=${"cv dn"+(mine===-1?" on":"")} aria-pressed=${mine===-1} aria-label="نپسندیدم" onClick=${()=>setMine(m=>m===-1?0:-1)} whileTap=${{scale:.9}}><${I} n="thumbdown"/><${Count} v=${dis+(mine===-1?1:0)} fmt=${fa}/></${motion.button}>
         ${!reply&&html`<button onClick=${()=>setRep(r=>!r)} aria-expanded=${rep}><${I} n="reply"/>پاسخ</button>`}
         ${rp&&(rp.done[c.id]?html`<span class="rpd" role="status"><${I} n="flag"/>گزارش شد</span>`:html`<button aria-label="گزارش این نظر" aria-haspopup="dialog" onClick=${()=>rp.open(c.id)}><${I} n="flag"/></button>`)}
       </div>
@@ -810,7 +826,7 @@ function Comments({t,access,vote,cerr,rep}){
   const [err,setErr]=useState(cerr==="empty"||cerr==="long"?cerr:null);const [mine,setMine]=useState([]);const [flt,setFlt]=useState(0);
   useEffect(()=>{setErr(cerr==="empty"||cerr==="long"?cerr:null);setTxt(cerr==="long"?LONGTXT:"")},[cerr]);
   const base=[...mine,...cmtsOf(t)];
-  const srt=sort==="new"?base:[...base].sort((a,b)=>b.likes-a.likes);const list=flt?srt.filter(c=>c.v===flt):srt;
+  const srt=sort==="new"?base:sort==="old"?[...base].reverse():[...base].sort((a,b)=>b.likes-a.likes);const list=flt?srt.filter(c=>c.v===flt):srt;
   const best=d=>[...base].filter(c=>c.v===d&&!c.spoiler).sort((a,b)=>b.likes-a.likes)[0];const cnt=d=>base.filter(c=>c.v===d).length;
   const Side=(d,pc)=>{const c=best(d);return html`<div class=${"cm9s "+(d>0?"p":"n")}><small><i></i><b class="num">${fa(pc)}٪</b>${d>0?"پسندیدند":"نپسندیدند"}</small>${c?html`<p>${c.text}</p><span>${c.n}<i class="num"><${I} n="thumbup"/>${fa(c.likes)}</i></span>`:html`<p class="none">هنوز کسی از این طرف چیزی ننوشته.</p>`}</div>`};
   const total=base.reduce((n,c)=>n+1+(c.replies?c.replies.length:0),0);
@@ -818,13 +834,12 @@ function Comments({t,access,vote,cerr,rep}){
   const send=()=>{if(!len){setErr("empty");return}if(bad){setErr("long");return}setErr(null);setMine(m=>[{id:"m"+Date.now(),n:"سینا",t:"همین حالا",likes:0,v:vote.mine||0,spoiler:sp,text:txt.trim()},...m]);setTxt("");setSp(false)};
   return html`<section class="sec cmts cm9">
     <div class="cm9a">
-    ${access==="guest"?html`<div class="guest"><span>برای نوشتن نظر وارد شوید.</span><a href="#">ورود</a></div>`
-      :html`<div class=${"write"+(fx||txt||err?" on":"")+(err?" err":"")}><textarea placeholder="نظرتان را بنویسید…" aria-label="نظر شما" aria-invalid=${!!err} aria-describedby=${err?"cerr":undefined} value=${txt} onFocus=${()=>setFx(true)} onBlur=${()=>setFx(false)} onInput=${e=>{setTxt(e.target.value);if(err)setErr(null)}}></textarea>
+    ${html`<div class=${"write"+(fx||txt||err?" on":"")+(err?" err":"")}><textarea placeholder="نظرتان را بنویسید…" aria-label="نظر شما" aria-invalid=${!!err} aria-describedby=${err?"cerr":undefined} value=${txt} onFocus=${()=>setFx(true)} onBlur=${()=>setFx(false)} onInput=${e=>{setTxt(e.target.value);if(err)setErr(null)}}></textarea>
         <${AnimatePresence} initial=${false}>${err&&html`<${motion.p} key=${err} id="cerr" class="ferr" role="alert" initial=${{opacity:0,y:-4}} animate=${{opacity:1,y:0}} exit=${{opacity:0}} transition=${{duration:.25,ease:EASE}}><${I} n="info"/>${CERR[err]}</${motion.p}>`}</${AnimatePresence}>
         <div class="bar"><label><span class="sw2" aria-checked=${sp} role="checkbox" tabIndex="0" onClick=${()=>setSp(s=>!s)}><${motion.i} initial=${false} animate=${{x:sp?-16:0}} transition=${SPR}/></span>داستان را لو می‌دهد</label>
           <span class="sendw">${len>800&&html`<span class=${"num ccount"+(bad?" over":"")}>${nf(len)} از ۱٬۰۰۰</span>`}<${motion.button} class="send" whileTap=${{scale:.96}} onMouseDown=${e=>e.preventDefault()} onClick=${send}>ارسال</${motion.button}></span></div></div>`}</div>
-    <div class="cm9m"><div class="sorts"><h3>نظر کاربران<small>${fa(total)} نظر</small></h3><span class="sort2" role="group" aria-label="مرتب‌سازی">${[["new","جدیدترین"],["top","محبوب‌ترین"]].map(([k,l])=>html`<button key=${k} aria-pressed=${sort===k} onClick=${()=>setSort(k)}>${l}</button>`)}</span></div>
-    <div class="cm9f" role="group" aria-label="فیلتر نظرها">${[[0,"همه",null],[1,"پسندیدند",cnt(1)],[-1,"نپسندیدند",cnt(-1)]].map(([k,l,n])=>html`<button key=${k} aria-pressed=${flt===k} onClick=${()=>setFlt(k)}>${l}${n!=null&&html`<i class="num">${fa(n)}</i>`}</button>`)}</div>
+    <div class="cm9m"><div class="sorts"><h3>تعداد نظرات: <span class="num">${fa(total)}</span></h3><span class="sort2" role="group" aria-label="مرتب‌سازی">${[["new","جدیدترین"],["old","قدیمی‌ترین"],["top","محبوب‌ترین"]].map(([k,l])=>html`<button key=${k} aria-pressed=${sort===k} onClick=${()=>setSort(k)}>${l}</button>`)}</span></div>
+    
     <${Motion.LayoutGroup}><div>${list.map(c=>html`<${Comment} key=${c.id} c=${c} rep=${access==="guest"?null:rep}/>`)}</div></${Motion.LayoutGroup}></div>
   </section>`;
 }
@@ -967,7 +982,7 @@ function Sheet({onClose,children,label,modal}){
 function EpisodeSheet({t,s,e,access,prog,onClose,onGo}){
   const [n,d,rt,syn]=SEV_EP[s][e-1];const sp=React.useContext(Spoil);const [dl,setDl]=useState(false);
   const k=s+"-"+e,hide=sp.on&&prog&&(s>t.lastWatched.s||(s===t.lastWatched.s&&e>t.lastWatched.e))&&!(s===t.progress.s&&e===t.progress.e)&&!sp.rev[k];
-  const show=()=>sp.reveal(k);const lock=access!=="sub";
+  const show=()=>sp.reveal(k);const lock=access==="nosub";
   const rows=t.dl.sub.filter(r=>r[0]!=="2160p");const dsz=q=>((t.dl.dub||[]).find(x=>x[0]===q)||[])[2];
   const mus=t.music.filter(x=>x[2]==="ف"+fa(s)+" ق"+fa(e));
   const cur=prog&&t.progress.s===s&&t.progress.e===e;
@@ -979,7 +994,7 @@ function EpisodeSheet({t,s,e,access,prog,onClose,onGo}){
         ${cur&&html`<span class="ep2bar"><i style=${{transform:"scaleX("+(t.progress.p||.5)+")"}}></i></span>`}</div>
       ${hide?html`<p class="full hid" role="button" tabIndex="0" aria-label="نمایش خلاصه‌ی این قسمت" onClick=${show} onKeyDown=${ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();show()}}}>${syn}</p>`:html`<p class="full">${syn}</p>`}
       <div class="ep2a">
-        <a href="#" class="ep2p"><${I} n="play"/>${access==="guest"?"ورود برای تماشا":access==="nosub"?"خرید اشتراک":cur?"ادامه‌ی تماشا":"تماشا"}</a>
+        <a href="#" class="ep2p"><${I} n="play"/>${access==="nosub"?"خرید اشتراک":cur?"ادامه‌ی تماشا":"تماشا"}</a>
         <button class="ep2d" aria-expanded=${dl} disabled=${lock} onClick=${()=>setDl(x=>!x)}><${I} n="dl"/>دانلود<${I} n="chev"/></button>
       </div>
       <${AnimatePresence} initial=${false}>${dl&&html`<${motion.div} class="ep2dl dqm2" initial=${{height:0,opacity:0}} animate=${{height:"auto",opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:.25,ease:EASE}}>
@@ -998,7 +1013,7 @@ function SeasonSheet({t,s,access,onClose}){
   const links=eps.map((_,k)=>`https://dl.rollvana.com/severance/s0${s}/${ver==="dub"?"dub":"sub"}/${q}/Severance.S0${s}E${String(k+1).padStart(2,"0")}.${q}.${ver==="dub"?"FaDub":"FaSub"}.mkv`).join("\n");
   const size=t.dl[ver].find(r=>r[0]===q)[2]*eps.length;
   const copy=()=>{navigator.clipboard&&navigator.clipboard.writeText(links).catch(()=>{});setCopied(true);setTimeout(()=>setCopied(false),1800)};
-  const lock=access!=="sub";
+  const lock=access==="nosub";
   return html`<${Sheet} onClose=${onClose} label="دانلود کل فصل">
     <div class="in" style=${{paddingTop:8}}>
       <h3><em>${t.fa}</em>دانلود کل فصل ${fa(s)}</h3>
@@ -1102,7 +1117,7 @@ function App(){
           <${Chap} icon="cMore" id="s-more" title="عنوان‌های مشابه"><${Posters} items=${t.similar}/></${Chap}>
           ${t.lists.length>0&&html`<${Chap} icon="cMore" id="s-lists" title="در لیست‌های کاربران"><${ULists} t=${t}/></${Chap}>`}
           <${BestTweet} t=${t}/>
-          <${Chap} icon="cCmt" id="s-cmt" title="نظرها" ><${Comments} key=${t.s} t=${t} access=${st.access} vote=${vote} cerr=${st.cerr} rep=${rep}/></${Chap}>
+          <${Chap} icon="cCmt" id="s-cmt" title="نظرات شما" ><${Comments} key=${t.s} t=${t} access=${st.access} vote=${vote} cerr=${st.cerr} rep=${rep}/></${Chap}>
           </div></div>
         </div><${Footer}/><div class="body rvw"><${Review2} st=${st} set=${setSt}/></div>`}
       </${motion.div}>
@@ -1116,6 +1131,7 @@ function App(){
       ${eptr&&!st.load&&t.kind==="series"&&html`<${EpTrailer} key="eptr" t=${t} s=${eptr[0]} e=${eptr[1]} onClose=${()=>setSt(s=>({...s,eptr:null}))}/>`}
     </${AnimatePresence}>
     <${Toast} msg=${msg}/>
+    <${AuthBar} on=${acc==="guest"}/>
     ${!desk&&html`<${Tabs}/>`}
   </${Spoil.Provider}>`;
 }
