@@ -901,16 +901,14 @@ html.gold body .rvh .epc[data-peek] .epov .csyn{display:-webkit-box!important}
 @media (max-width:1023px){html.gold body .rvh .card .po .cbdg.cbdg,html.gold body .rvh .epc .cbdg.cbdg{height:20px!important;padding:0 8px!important;font-size:9.5px!important}}
 html.gold body .rvh .card .cbdg.cbdg.cbdg,html.gold body .rvh .epc .cbdg.cbdg.cbdg,html.gold body .rvh .cbdg,html.gold body .rvh .cscore{border-radius:var(--r-tag)!important}
 html.gold body .rvh .card .cbt .cmt{padding:0!important;border-top:0!important;gap:0!important}
-html.gold body .dlf .dlseg{padding-bottom:0!important}
-html.gold body .dlf .dlseg .seg2{display:flex!important;width:auto;gap:24px;padding:0!important;border:0!important;border-radius:0!important;background:none!important;border-bottom:1px solid rgba(255,255,255,.08)!important}
-html.gold body .dlf .dlseg .seg2 button{flex:none;padding:0 0 12px!important;height:auto!important;font-size:var(--fs-15)!important;font-weight:600;color:rgba(242,239,248,.5)!important;background:none!important}
-html.gold body .dlf .dlseg .seg2 button[aria-pressed=true],html.gold body .dlf .dlseg .seg2 button[aria-selected=true],html.gold body .dlf .dlseg .seg2 button.on{color:var(--ink)!important}
-html.gold body .dlf .dlseg .seg2 button+button::before{display:none}
-html.gold body .dlf .dlseg .seg2 .ind{top:auto!important;bottom:-1px!important;height:2px!important;border-radius:0!important;background:var(--rv-light)!important;box-shadow:none!important}
-html.gold body .dlf .dq7 li:first-child{border-top:0!important}
-html.gold body .rvh .card .cbt .cmt{display:inline-flex!important;align-self:flex-start;align-items:center;height:22px;padding:0 8px!important;margin:6px 0 2px!important;border-radius:var(--rv-r-tag)!important;background:rgba(245,196,81,.1);box-shadow:inset 0 0 0 1px rgba(245,196,81,.35);color:var(--rv-light)!important;font-size:11px!important}
 html.gold body .rvh .po .cme{position:absolute;top:10px;left:10px;z-index:3;display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--rv-r-tag);background:var(--rv-light);color:#131215;font-size:11.5px;font-weight:700;white-space:nowrap}
 html.gold body .rvh .po .cme{top:auto;left:auto;bottom:12px;right:10px}
 html.gold body .rvh .po .cme{position:static;top:auto;left:auto;bottom:auto;right:auto}
-
-html.gold body .dlf .dlseg .seg2 .ind{background:var(--acc)!important}
+html.gold body .dlf .dq7 li .dfm,html.gold body .dlf .dq7 li .dfm .num,html.gold body .dlf .dq7 li .dfm span{font-size:13px!important}html.gold body .dlf .dq7 li .dfx bdi,html.gold body .dlf .dq7 li .dfx span{font-size:10.5px!important}
+html.gold body .dlf .dlseg .seg2{display:flex!important;width:auto;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html.gold body .dlf .dlseg .seg2 .ind,html.gold body .dlf .dlseg .seg2 button+button::before{display:none!important}
+html.gold body .dlf .dlseg .seg2 button{flex:none;width:auto!important;height:auto!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;color:rgba(242,239,248,.5)!important;font-size:var(--fs-14)!important;font-weight:500}
+html.gold body .dlf .dlseg .seg2 button[aria-pressed=true]{color:var(--ink)!important;font-weight:600}
+html.gold body .dlf .dlseg .seg2{gap:8px}
+html.gold body .dlf .dlseg .seg2 button{height:32px!important;padding:0 14px!important;border-radius:var(--rv-r-ctl)!important;background:rgba(255,255,255,.05)!important}
+html.gold body .dlf .dlseg .seg2 button[aria-pressed=true]{background:var(--rv-light)!important;color:#131215!important}
