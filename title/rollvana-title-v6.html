@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1204b">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1204c">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -683,7 +683,7 @@ function Downloads({t,access,title="دانلود",note}){
     ${hasDub&&html`<div class="dlseg"><${Seg} items=${[["sub",html`<span>زیرنویس</span><span class="num dlc">${fa(t.dl.sub.length)}</span>`],["dub",html`<span>دوبله‌ی فارسی</span><span class="num dlc">${fa(t.dl.dub.length)}</span>`]]} val=${v} set=${x=>{setOpen(null);setV(x)}} id="dlv"/></div>`}
     <div class="dq7w">
     <${AnimatePresence} mode="wait" initial=${false} custom=${v==="dub"?-1:1}><${motion.ul} key=${v} class="dq7" custom=${v==="dub"?-1:1} variants=${DLV} initial="in" animate="on" exit="out">${rows.map(([q,,sz])=>{const [tag,codec,hdr]=DLSPEC[q]||[q,"",""];const r=q===rec;return html`<li key=${v+q}>
-      <span class="dft"><b dir="ltr">${[(DLX[q]||[])[0],q,/10-bit/.test(codec)?"10bit":""].filter(Boolean).join(" ")}</b></span>
+      <span class="dft"><b dir="ltr">${[(DLX[q]||[])[0],q,q==="2160p"?"4K":"",/10-bit/.test(codec)?"10bit":""].filter(Boolean).join(" ")}</b></span>
       <span class="dfm"><span class="num"><${Size} v=${sz}/></span></span><span class="dfx"><span>${(DLX[q]||[])[1]}</span><span>${v==="dub"?"دوزبانه":"سافت‌ساب"}</span></span>
       <span class="dqgw"><${motion.button} class="dqg" aria-label=${"دانلود "+q+(v==="dub"?" دوبله":" زیرنویس")} disabled=${lock} whileTap=${{scale:.94}}><${I} n="dl"/><span>دانلود</span></${motion.button}></span>
     </li>`})}</${motion.ul}></${AnimatePresence}>
