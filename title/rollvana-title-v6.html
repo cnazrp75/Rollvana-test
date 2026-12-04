@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1204a">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1204b">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -214,7 +214,7 @@ function Header({user,desk,logo,alt}){
   const NAV=["خانه","فیلم‌ها","سریال‌ها","فیلم‌بازها","رولوانا توییت"];
   return html`<${React.Fragment}><${motion.header} class="hdr" initial=${false} animate=${{y:hide?"-100%":"0%"}} transition=${{duration:.32,ease:EASE}}>
     <${motion.div} class="hdr-bg" initial=${false} animate=${{opacity:sc?1:0}} transition=${{duration:.35}}/>
-    ${logo&&html`<div class="hlogo" key=${logo}><${motion.img} src=${logo} alt=${alt} initial=${{opacity:0,y:-6}} animate=${{opacity:past?1:0,y:past?0:-6}} transition=${{duration:.35,ease:EASE}}/></div>`}
+    ${logo&&desk&&html`<div class="hlogo" key=${logo}><${motion.img} src=${logo} alt=${alt} initial=${{opacity:0,y:-6}} animate=${{opacity:past?1:0,y:past?0:-6}} transition=${{duration:.35,ease:EASE}}/></div>`}
     ${LOGO_V?html`<a class="wm wm2" data-v=${LOGO_V} href="#" aria-label="Rollvana" dangerouslySetInnerHTML=${{__html:LOGOS[LOGO_V]}}/>`:html`<a class="wm" href="#" aria-label="Rollvana"><svg viewBox="-185.15 -1070.84 5639.51 1330" aria-hidden="true"><g transform="translate(-205.54 -1261.62) scale(14.24)"><path d="M38.84 65.48L36.32 63.7 33.73 62.06 32.42 61.29 29.76 59.88 28.42 59.23 27.07 58.63 25.72 58.07 24.37 57.55 23.02 57.07 21.67 56.65 20.32 56.27 18.98 55.93 17.64 55.65 16.31 55.41 14.99 55.23 14.9 56.92 14.87 58.6 14.92 60.29 15.02 61.98 15.19 63.66 15.43 65.33 15.72 67 16.08 68.65 16.49 70.3 16.95 71.92 17.47 73.54 18.04 75.13 18.66 76.71 19.34 78.26 20.06 79.79 20.82 81.29 21.63 82.76 22.48 84.2 23.38 85.61 24.31 86.99 25.28 88.33 26.29 89.63 27.33 90.89 28.4 92.11 29.51 93.29 30.65 94.42 31.81 95.5 33 96.53 34.22 97.5 35.46 98.43 36.73 99.3 38.01 100.1 39.31 100.85 40.63 101.54 41.96 102.16 43.31 102.72 44.67 103.21 46.04 103.62 47.42 103.97 48.81 104.24 50.21 104.44 51.61 104.55 53.01 104.59 54.41 104.54 54.99 104.49 54.41 103.96 53.14 102.68 51.79 101.17 50.52 99.59 49.21 97.8 48.1 96.1 47.07 94.34 46.11 92.54 45.22 90.68 44.47 88.93 43.71 86.98 42.98 84.86 42.38 82.85 41.86 80.93 41.36 78.72 40.94 76.61 40.59 74.48 40.32 72.45 40.09 70.16 39.93 68.09 39.84 66.24ZM65.59 104.54L66.99 104.59 68.39 104.55 69.79 104.44 71.19 104.24 72.58 103.97 73.96 103.62 75.33 103.21 76.69 102.72 78.04 102.16 79.37 101.54 80.69 100.85 81.99 100.1 83.27 99.3 84.54 98.43 85.78 97.5 87 96.53 88.19 95.5 89.35 94.42 90.49 93.29 91.6 92.11 92.67 90.89 93.71 89.63 94.72 88.33 95.69 86.99 96.62 85.61 97.52 84.2 98.37 82.76 99.18 81.29 99.94 79.79 100.66 78.26 101.34 76.71 101.96 75.13 102.53 73.54 103.05 71.92 103.51 70.3 103.92 68.65 104.28 67 104.57 65.33 104.81 63.66 104.98 61.98 105.08 60.29 105.13 58.6 105.1 56.92 105.01 55.23 103.69 55.41 102.36 55.65 101.02 55.93 99.68 56.27 98.33 56.65 96.98 57.07 95.63 57.55 94.28 58.07 92.93 58.63 91.58 59.23 90.24 59.88 88.91 60.56 86.27 62.06 83.68 63.7 82.41 64.57 80.16 66.24 80.07 68.09 79.91 70.16 79.69 72.33 79.39 74.6 79.03 76.74 78.64 78.72 78.17 80.8 77.62 82.85 76.97 85 76.29 86.98 75.59 88.78 74.78 90.68 73.89 92.54 72.93 94.34 71.9 96.1 70.68 97.95 69.6 99.44 68.34 101.01 66.86 102.68 65.59 103.96 65.01 104.49Z" fill="var(--logo-petal,#6A55C2)"/><path d="M60 103.5C83.04 85.9 80.16 38.38 60 15.5C39.84 38.38 36.96 85.9 60 103.5Z" fill="var(--light)"/></g><path transform="translate(1622.2 0)" d="M76 -700V0H210V-259H275.74L445 0H604L409.94 -274.01Q426.49 -279.32 441.5 -286.5Q499 -314 530.5 -364Q562 -414 562 -479Q562 -546 530.5 -595.5Q499 -645 441.5 -672.5Q384 -700 304 -700ZM635 -230Q635 -159 668 -105Q701 -51 758.5 -20.5Q816 10 887 10Q960 10 1017 -20.5Q1074 -51 1107 -105Q1140 -159 1140 -230Q1140 -302 1107 -356Q1074 -410 1017 -440Q960 -470 887 -470Q816 -470 758.5 -440Q701 -410 668 -356Q635 -302 635 -230ZM2242 -334Q2252 -341 2273 -351Q2294 -361 2322.5 -368.5Q2351 -376 2383 -376Q2404 -376 2421.5 -372Q2439 -368 2451.5 -359Q2464 -350 2470.5 -336Q2477 -322 2477 -302V-250.59Q2455.24 -263.21 2422.5 -272.5Q2389 -282 2344 -282Q2258 -282 2210.5 -242.5Q2163 -203 2163 -137Q2163 -90 2185.5 -57Q2208 -24 2245 -7Q2282 10 2325 10Q2367 10 2405 -5Q2443 -20 2468 -50Q2473 -56 2477 -62.56V0H2595V-326Q2595 -373 2569.5 -405.5Q2549.16 -431.42 2516.43 -447.48Q2470.77 -418.04 2437 -369V-469.69Q2417.38 -472 2396 -472Q2331 -472 2280 -454Q2229 -436 2196 -417ZM3294 -334Q3304 -341 3325 -351Q3346 -361 3374.5 -368.5Q3403 -376 3435 -376Q3456 -376 3473.5 -372Q3491 -368 3503.5 -359Q3516 -350 3522.5 -336Q3529 -322 3529 -302V-250.59Q3507.24 -263.21 3474.5 -272.5Q3441 -282 3396 -282Q3310 -282 3262.5 -242.5Q3215 -203 3215 -137Q3215 -90 3237.5 -57Q3260 -24 3297 -7Q3334 10 3377 10Q3419 10 3457 -5Q3495 -20 3520 -50Q3525 -56 3529 -62.56V0H3647V-326Q3647 -373 3621.5 -405.5Q3601.16 -431.42 3568.43 -447.48Q3522.77 -418.04 3489 -369V-469.69Q3469.38 -472 3448 -472Q3383 -472 3332 -454Q3281 -436 3248 -417ZM3006 -280V0H3130V-294Q3130 -376 3089.5 -423Q3049 -470 2969 -470Q2921 -470 2886.5 -449.5Q2852 -429 2830 -390V-460H2709V0H2830V-280Q2830 -310 2842 -332Q2854 -354 2875.5 -366Q2897 -378 2926 -378Q2967 -378 2986.5 -353Q3006 -328 3006 -280ZM1476 1H1597V-580C1597 -808 1535.29 -937.2 1494.15 -960C1486.89 -937.2 1476 -808 1476 -580ZM1231 1H1352V-580C1352 -808 1341.11 -937.2 1333.85 -960C1292.71 -937.2 1231 -808 1231 -580ZM1653 -460 1900 46 2147 -460H2016L1900 -175L1784 -460ZM759 -230Q759 -271 776 -302Q793 -333 822 -350Q851 -367 887 -367Q924 -367 953 -350Q982 -333 999 -302Q1016 -271 1016 -230Q1016 -189 999 -158.5Q982 -128 953 -111Q924 -94 887 -94Q851 -94 822 -111Q793 -128 776 -158.5Q759 -189 759 -230ZM210 -366V-586H297Q336 -586 364.5 -573Q393 -560 409 -535.5Q425 -511 425 -476Q425 -441 409 -416.5Q393 -392 364.5 -379Q336 -366 297 -366ZM2285 -143Q2285 -163 2294.5 -177.5Q2304 -192 2324 -200Q2344 -208 2376 -208Q2414 -208 2448 -198Q2463.09 -193.56 2477 -186.96V-184Q2477 -150 2462 -125.5Q2447 -101 2421.5 -88.5Q2396 -76 2366 -76Q2343 -76 2324.5 -83.5Q2306 -91 2295.5 -106.5Q2285 -122 2285 -143ZM3337 -143Q3337 -163 3346.5 -177.5Q3356 -192 3376 -200Q3396 -208 3428 -208Q3466 -208 3500 -198Q3515.09 -193.56 3529 -186.96V-184Q3529 -150 3514 -125.5Q3499 -101 3473.5 -88.5Q3448 -76 3418 -76Q3395 -76 3376.5 -83.5Q3358 -91 3347.5 -106.5Q3337 -122 3337 -143Z" fill="currentColor"/></svg></a>`}
     ${desk&&html`<nav class=${"nav"+(nh?" nh":"")} aria-hidden=${nh||undefined} aria-label="ناوبری اصلی" onMouseLeave=${()=>setHov(null)}>
       ${NAV.map((l,k)=>html`<a href="#" aria-current=${k===0?"page":undefined} onMouseEnter=${()=>setHov(k)} onFocus=${()=>setHov(k)}>
@@ -468,17 +468,10 @@ function EpTrailer({t,s,e,onClose}){
     </${motion.div}></${React.Fragment}>`;
 }
 function Trailers({t}){
-  const [cur,setCur]=useState(0);const [go,setGo]=useState(false);
-  const n=t.trs.length;const kind=x=>x.includes("تیزر")?"تیزر":x.includes("پشت صحنه")?"پشت صحنه":"تریلر";
-  const fr=k=>M("tf-"+t.s+"-"+k+".jpg");
-  const pick=k=>{setCur(k);setGo(true)};
-  const end=()=>{if(cur<n-1)pick(cur+1);else{setGo(false);setCur(0)}};
-  return html`<div class="tv9">
-    <div class="tv9s">${go?html`<video key=${cur} src=${M("t-"+t.s+".mp4")} controls autoPlay playsInline poster=${fr(cur)} onEnded=${end}></video>`
-      :html`<button class="tv9p" onClick=${()=>pick(cur)} aria-label=${"پخش "+t.trs[cur][0]}><img src=${fr(cur)} alt=""/><span class="tv9g"><svg viewBox="0 0 24 24" dangerouslySetInnerHTML=${{__html:ICON.play}}></svg></span><span class="tv9c"><small>${fa(cur+1)} از ${fa(n)}</small><b>${t.trs[cur][0]}</b><i class="num">${t.trs[cur][1]}</i></span></button>`}</div>
-    <div class="tv9t" style=${{"--n":n}}>${t.trs.map(([nm,d],k)=>html`<button key=${k} aria-current=${k===cur} onClick=${()=>pick(k)}>
-      <span class="tv9i"><img src=${fr(k)} alt="" loading="lazy"/></span>
-      <span class="tv9n"><b>${nm}</b><small class="num">${go&&k===cur?"در حال پخش":d}</small></span></button>`)}</div>
+  const [go,setGo]=useState(false);const tr=t.trs[0];const fr=M("tf-"+t.s+"-0.jpg");
+  return html`<div class="tv9 tv1">
+    <div class="tv9s">${go?html`<video src=${M("t-"+t.s+".mp4")} controls autoPlay playsInline poster=${fr} onEnded=${()=>setGo(false)}></video>`
+      :html`<button class="tv9p" onClick=${()=>setGo(true)} aria-label=${"پخش "+tr[0]}><img src=${fr} alt=""/><span class="tv9g"><svg viewBox="0 0 24 24" dangerouslySetInnerHTML=${{__html:ICON.play}}></svg></span><span class="tv9c"><b>${tr[0]}</b><i class="num">${tr[1]}</i></span></button>`}</div>
   </div>`;
 }
 
@@ -504,11 +497,10 @@ function Vote({v,access,big}){
   const B=(dir,n,label,path)=>html`<${motion.button} class=${"vb"+(v.mine===dir?" on":"")+(dir<0?" dn":"")} aria-pressed=${v.mine===dir} aria-label=${label+"، "+fa(n)+" رأی"} disabled=${!can} title=${can?"":"برای رأی دادن وارد شوید"}
       onClick=${()=>v.set(dir)} whileTap=${{scale:.9}}>
       <${motion.svg} viewBox="0 0 24 24" class="i" aria-hidden="true" animate=${v.mine===dir?{rotate:dir>0?[-12,8,0]:[12,-8,0],scale:[1,1.25,1]}:{rotate:0,scale:1}} transition=${{duration:.45}}><path d=${path}/></${motion.svg}>
-      <span class="vl">${label}</span><span class="num vn">${fa(dir>0?v.pct:100-v.pct)}٪</span></${motion.button}>`;
+      <span class="vl">${label}</span></${motion.button}>`;
   return html`<div class=${"vote"+(big?" big":"")}>
     ${B(1,v.up,"پسندیدم","M7 10v10H4V10zM7 10l4-7c1.7 0 2.6 1 2.3 2.7L12.8 9H19a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 20H7")}
     ${B(-1,v.down,"نپسندیدم","M17 14V4h3v10zM17 14l-4 7c-1.7 0-2.6-1-2.3-2.7l.5-3.3H5a2 2 0 0 1-2-2.3l1.3-7A2 2 0 0 1 6.3 4H17")}
-    <span class="vsum"><small class="en">${Number(v.n).toLocaleString("en")}<span class="vw"> رأی</span></small></span>
   </div>`;
 }
 const kv=n=>n>=1e6?fa((n/1e6).toFixed(1).replace(/\.0$/,""))+" میلیون":fa(Math.round(n/1000))+" هزار";
@@ -661,21 +653,17 @@ const TWT={"dune-part-two":[
   ["بازی‌ها",27,[["آدام اسکات دو تا آدم رو بازی می‌کنه و [با یه پلک زدن می‌فهمی کدومه].","مانی","۴ روز پیش",980],["میلچیک ترسناک‌ترین لبخند تلویزیونه.","یاسمن","دیروز",455],["جان تورتورو و کریستوفر واکن کنار هم طلا هستن.","رضا","۶ روز پیش",301]]],
   ["موسیقی",33,[["تیتراژ این سریال رو [حتی یک بار هم رد نکردم].","غزل","۵ روز پیش",1210],["موسیقی تیتراژ دو روزه ولم نمی‌کنه.","نیما","۲ روز پیش",498],["اون پیانوی سرد دقیقاً صدای خود لومونه.","هستی","هفته‌ی پیش",270]]],
   ["تصویر",52,[["Severance تنها سریالیه که بعد از هر قسمت ده دقیقه به دیوار نگاه می‌کنم. اون راهروهای سفید [از هر هیولایی ترسناک‌ترن].","آرش","هفته‌ی پیش",1930],["هیچ‌وقت فکر نمی‌کردم یه دفتر کار این‌قدر دلهره داشته باشه.","مریم","۳ روز پیش",587],["طراحی صحنه خودش نصف داستانه.","داوود","دیروز",322]]]]};
+const TWV={in:d=>({opacity:0,x:d*28}),on:{opacity:1,x:0,transition:{duration:.28,ease:EASE}},out:d=>({opacity:0,x:-d*28,transition:{duration:.16,ease:EASE}})};
 function BestTweet({t}){
-  const w=t.tweet;if(!w)return null;const T=TWT[t.s]||[];const [cur,setCur]=useState(0);
-  if(!T.length)return null;const tw=T[cur][2];
+  const w=t.tweet;if(!w)return null;const T=(TWT[t.s]||[]).filter(x=>x[2]&&x[2].length);const [cur,setCur]=useState(0);const [dir,setDir]=useState(1);
+  if(!T.length)return null;const c=Math.min(cur,T.length-1);const tw=T[c][2];
   const Tx=x=>x.split(/[\[\]]/).map((q,k)=>k%2?html`<mark key=${k}>${q}</mark>`:q);
-  const U=([x,n,d,l],k)=>html`<span class="btwu"><i class=${"btwa a"+k}>${n[0]}</i><b>${n}</b><small>${d}</small><span class="btwl num"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20Z"/></svg>${fa(l)}</span></span>`;
-  return html`<section class="btw" aria-label=${"توییت‌ها درباره‌ی "+t.fa}>
-    <div class="btwh"><span class="btwm"><b>رولوانا</b><em>توییت</em></span><span class="btwk">${fa(w.c)} توییت درباره‌ی ${t.fa}</span></div>
-    <div class="tqc">
-      <div class="tqt" role="tablist">${T.map(([n,c],k)=>html`<button key=${k} role="tab" aria-selected=${k===cur} onClick=${()=>setCur(k)}><b>${n}</b><i class="num">${fa(c)}</i></button>`)}</div>
-      <${AnimatePresence} mode="wait" initial=${false}><${motion.div} key=${cur} class="tqb" initial=${{opacity:0,y:6}} animate=${{opacity:1,y:0}} exit=${{opacity:0}} transition=${{duration:.2,ease:EASE}}>
-        <a href="../tweet/rollvana-tweet.html" class="tqm"><span class="tqx">${Tx(tw[0][0])}</span>${U(tw[0],0)}</a>
-        <div class="tqr">${tw.slice(1).map((x,k)=>html`<a href="../tweet/rollvana-tweet.html" class="tqs" key=${k}><span class="tqx">${Tx(x[0])}</span>${U(x,k+1)}</a>`)}</div>
-      </${motion.div}></${AnimatePresence}>
-    </div>
-    <a href="../tweet/rollvana-tweet.html" class="btwg">همه‌ی توییت‌های این ${t.kind==="film"?"فیلم":"سریال"}<${I} n="left"/></a>
+  return html`<section class="btw bt2" aria-label=${"توییت‌ها درباره‌ی "+t.fa}>
+    <div class="btwh"><span class="btwm"><b>رولوانا</b><em>توییت</em></span><a href="../tweet/rollvana-tweet.html" class="bt2k">همه‌ی <span class="num">${fa(w.c)}</span> توییت<${I} n="left"/></a></div>
+    ${T.length>1&&html`<div class="tqt" role="tablist">${T.map(([n,cn],k)=>html`<button key=${k} role="tab" aria-selected=${k===c} onClick=${()=>{setDir(k>c?-1:1);setCur(k)}}><b>${n}</b><i class="num">${fa(cn)}</i></button>`)}</div>`}
+    <div class="bt2v"><${AnimatePresence} mode="wait" initial=${false} custom=${dir}><${motion.div} key=${c} class="bt2r" custom=${dir} variants=${TWV} initial="in" animate="on" exit="out">
+      ${tw.map(([x,n,d,l],k)=>html`<a href="../tweet/rollvana-tweet.html" class="bt2c" key=${k}><p class="tqx">${Tx(x)}</p><span class="bt2u"><i class=${"btwa a"+k}>${n[0]}</i><b>${n}</b><small>${d}</small><span class="num"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20Z"/></svg>${fa(l)}</span></span></a>`)}
+    </${motion.div}></${AnimatePresence}></div>
   </section>`;
 }
 
@@ -694,21 +682,33 @@ function Downloads({t,access,title="دانلود",note}){
   return html`<section class="sec dl7 dlf">${title&&html`<h2>${title}${note&&html`<small>${note}</small>`}</h2>`}
     ${hasDub&&html`<div class="dlseg"><${Seg} items=${[["sub",html`<span>زیرنویس</span><span class="num dlc">${fa(t.dl.sub.length)}</span>`],["dub",html`<span>دوبله‌ی فارسی</span><span class="num dlc">${fa(t.dl.dub.length)}</span>`]]} val=${v} set=${x=>{setOpen(null);setV(x)}} id="dlv"/></div>`}
     <div class="dq7w">
-    <${AnimatePresence} mode="wait" initial=${false} custom=${v==="dub"?-1:1}><${motion.ul} key=${v} class="dq7" custom=${v==="dub"?-1:1} variants=${DLV} initial="in" animate="on" exit="out">${rows.map(([q,,sz])=>{const [tag,codec,hdr]=DLSPEC[q]||[q,"",""];const r=q===rec;return html`<li key=${v+q} class=${r?"rec":""}>
-      <span class="dft"><b dir="ltr">${[(DLX[q]||[])[0],q,/10-bit/.test(codec)?"10bit":""].filter(Boolean).join(" ")}</b>${r&&html`<em>پیشنهادی</em>`}</span>
-      <span class="dfm"><span class="num"><${Size} v=${sz}/></span></span><span class="dfx"><span>انکودر <bdi dir="ltr">${(DLX[q]||[])[2]}</bdi></span><span>${(DLX[q]||[])[1]}</span><span>${v==="dub"?"دوزبانه":q==="480p"?"زیرنویس چسبیده":"زیرنویس جدا"}</span></span>
+    <${AnimatePresence} mode="wait" initial=${false} custom=${v==="dub"?-1:1}><${motion.ul} key=${v} class="dq7" custom=${v==="dub"?-1:1} variants=${DLV} initial="in" animate="on" exit="out">${rows.map(([q,,sz])=>{const [tag,codec,hdr]=DLSPEC[q]||[q,"",""];const r=q===rec;return html`<li key=${v+q}>
+      <span class="dft"><b dir="ltr">${[(DLX[q]||[])[0],q,/10-bit/.test(codec)?"10bit":""].filter(Boolean).join(" ")}</b></span>
+      <span class="dfm"><span class="num"><${Size} v=${sz}/></span></span><span class="dfx"><span>${(DLX[q]||[])[1]}</span><span>${v==="dub"?"دوزبانه":"سافت‌ساب"}</span></span>
       <span class="dqgw"><${motion.button} class="dqg" aria-label=${"دانلود "+q+(v==="dub"?" دوبله":" زیرنویس")} disabled=${lock} whileTap=${{scale:.94}}><${I} n="dl"/><span>دانلود</span></${motion.button}></span>
     </li>`})}</${motion.ul}></${AnimatePresence}>
     ${rows.some(([q])=>/10-bit/.test((DLSPEC[q]||[])[1]||""))&&html`<p class="dfn"><${I} n="info"/><span>نسخه‌های <bdi dir="ltr">10-bit</bdi> عمق رنگ بیشتر و تصویر شفاف‌تری دارند.</span></p>`}
     ${lock&&html`<div class="lock"><${I} n="lock"/><p>${access==="guest"?"برای دانلود اول وارد حساب‌تان شوید.":"دانلود با اشتراک فعال است."}</p><a href="#" class="cta">${access==="guest"?"ورود":"خرید اشتراک"}</a></div>`}
     </div>
-    <p class="dlfoot">زیرنویس جدا (SRT): <a href="#">فارسی</a> · <a href="#">انگلیسی</a><span>لینک مستقیم و قابل ادامه</span></p>
   </section>`;
 }
 
 function Cast({t}){
   const key=t.kind==="film"?"dune":"sev";
-  return html`<section class="sec ccl"><div class="cclg">${t.cast.map(([n,r],k)=>html`<a href="#" key=${k}><img src=${M("c-"+key+"-"+k+".jpg")} alt="" loading="lazy"/><span><b>${n}</b><small>${r}</small></span><${I} n="chev"/></a>`)}</div></section>`;
+  return html`<section class="sec ccl"><h3 class="ccsh">بازیگران</h3><div class="cclg">${t.cast.map(([n,r],k)=>html`<a href="#" key=${k}><img src=${M("c-"+key+"-"+k+".jpg")} alt="" loading="lazy"/><span><b>${n}</b><small>${r}</small></span><${I} n="chev"/></a>`)}</div></section>`;
+}
+
+const CRI={"دنی ویلنوو":"d-dune.jpg","دن اریکسون":"d-sev.jpg","هانس زیمر":"cr-zimmer.jpg","گرگ فریزر":"cr-fraser.jpg","بن استیلر":"cr-stiller.jpg"};
+const CROLE={"کارگردان":"کارگردان","کارگردان‌ها":"کارگردان","سازنده":"سازنده","نویسندگان":"نویسنده","فیلم‌برداری":"فیلم‌بردار","موسیقی":"آهنگساز"};
+function Crew({t}){
+  const P=[];(t.facts||[]).forEach(([k,v])=>{if(!CROLE[k])return;v.split("، ").forEach(n=>{const o=P.find(p=>p.n===n);if(o){if(!o.r.includes(CROLE[k]))o.r.push(CROLE[k])}else P.push({n,r:[CROLE[k]]})})});
+  if(!P.length)return null;
+  return html`<section class="sec ccl crw"><h3 class="ccsh">عوامل</h3><div class="cclg">${P.map(({n,r},k)=>html`<a href="#" key=${k}>${CRI[n]?html`<img src=${M(CRI[n])} alt="" loading="lazy"/>`:html`<i class="ccm" aria-hidden="true">${n[0]}</i>`}<span><b>${n}</b><small>${r.join("، ")}</small></span><${I} n="chev"/></a>`)}</div></section>`;
+}
+function Specs({t}){
+  const f=(t.facts||[]).filter(([k])=>!CROLE[k]);const lr=["دوبله و زیرنویس",(t.dub?"دوبله فارسی + ":"")+"زیرنویس "+(t.subs||["فارسی"]).join(" و ")];
+  const at=f.findIndex(x=>x[0]==="زبان اصلی");f.splice(at<0?f.length:at+1,0,lr);const WW=["بر اساس","جوایز"];f.sort((x,y)=>WW.includes(x[0])-WW.includes(y[0]));
+  return html`<section class="sec spx"><dl>${f.map(([k,v])=>html`<div key=${k} class=${k==="جوایز"||k==="بر اساس"?"w":""}><dt>${k}</dt><dd>${v}</dd></div>`)}</dl></section>`;
 }
 
 function About({t}){
@@ -752,12 +752,11 @@ function SeriesDl({t,access,onSeason}){
     </li>`)}</ol>
     ${lock&&html`<div class="lock"><${I} n="lock"/><p>${access==="guest"?"برای دانلود اول وارد حساب‌تان شوید.":"دانلود با اشتراک فعال است."}</p><a href="#" class="cta">${access==="guest"?"ورود":"خرید اشتراک"}</a></div>`}
     </div>
-    <p class="dlfoot">زیرنویس جدا (SRT): <a href="#">فارسی</a> · <a href="#">انگلیسی</a><span>لینک مستقیم و قابل ادامه</span></p>
   </section>`;
 }
 
 function Music({t}){
-  const [a,setA]=useState(0);const en=x=>String(x).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+  const [a,setA]=useState(0);const [got,setGot]=useState({});const en=x=>String(x).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
   const m=en(t.rt).match(/(\d+)\D+(\d+)/);const tot=t.kind==="film"&&m?(+m[1]*60+ +m[2])*60:0;
   const pos=at=>{const x=en(at).split(":").map(Number);return x.length===3&&tot?(x[0]*3600+x[1]*60+x[2])/tot*100:0};
   return html`<section class="sec mu8">
@@ -766,7 +765,7 @@ function Music({t}){
     ${tot>0&&html`<div class="mu8l" aria-hidden="true">${t.music.map((x,k)=>html`<i key=${k} class=${k===a?"on":""} style=${{insetInlineStart:pos(x[2])+"%"}}></i>`)}<span>شروع فیلم</span><span>پایان</span></div>`}
     <ol class="mu8o">${t.music.map(([n,ar,at,sc],k)=>html`<li key=${k} class=${k===a?"on":""}>
       <button class="mu8r" aria-pressed=${k===a} onClick=${()=>setA(k)}><span class="num mu8a">${at}</span><span class="mu8x"><b dir="ltr">${n}</b><small>${sc}</small></span></button>
-      <${motion.a} class="mu8g" href=${"https://dl.rollvana.com/music/"+encodeURIComponent(n)+".mp3"} download whileTap=${{scale:.92}} aria-label=${"دانلود "+n}><${I} n="dl"/></${motion.a}></li>`)}</ol>
+      <${motion.a} class=${"mu8g"+(got[k]?" got":"")} onClick=${e=>{e.preventDefault();setGot(g=>({...g,[k]:1}))}} href=${"https://dl.rollvana.com/music/"+encodeURIComponent(n)+".mp3"} download whileTap=${{scale:.92}} aria-label=${"دانلود "+n}><${I} n=${got[k]?"check":"dl"}/></${motion.a}></li>`)}</ol>
   </section>`;
 }
 
@@ -819,9 +818,8 @@ function Comments({t,access,vote,cerr,rep}){
   const len=txt.trim().length,bad=len>CMAX;
   const send=()=>{if(!len){setErr("empty");return}if(bad){setErr("long");return}setErr(null);setMine(m=>[{id:"m"+Date.now(),n:"سینا",t:"همین حالا",likes:0,v:vote.mine||0,spoiler:sp,text:txt.trim()},...m]);setTxt("");setSp(false)};
   return html`<section class="sec cmts cm9">
-    <div class="cm9a"><div class="cm9t"><${Vote} v=${vote} access=${access} big=${true}/><span class="vbar2" aria-hidden="true"><${motion.i} class="vp" initial=${{width:0}} whileInView=${{width:vote.pct+"%"}} viewport=${{once:true}} transition=${{duration:.9,ease:EASE}}/><${motion.i} class="vn" initial=${{width:0}} whileInView=${{width:(100-vote.pct)+"%"}} viewport=${{once:true}} transition=${{duration:.9,ease:EASE,delay:.1}}/></span>
-      <div class="cm9d">${Side(1,vote.pct)}${Side(-1,100-vote.pct)}</div></div>
-    ${access==="guest"?html`<div class="guest"><span>برای امتیاز دادن و نوشتن نظر وارد شوید.</span><a href="#">ورود</a></div>`
+    <div class="cm9a">
+    ${access==="guest"?html`<div class="guest"><span>برای نوشتن نظر وارد شوید.</span><a href="#">ورود</a></div>`
       :html`<div class=${"write"+(fx||txt||err?" on":"")+(err?" err":"")}><textarea placeholder="نظرتان را بنویسید…" aria-label="نظر شما" aria-invalid=${!!err} aria-describedby=${err?"cerr":undefined} value=${txt} onFocus=${()=>setFx(true)} onBlur=${()=>setFx(false)} onInput=${e=>{setTxt(e.target.value);if(err)setErr(null)}}></textarea>
         <${AnimatePresence} initial=${false}>${err&&html`<${motion.p} key=${err} id="cerr" class="ferr" role="alert" initial=${{opacity:0,y:-4}} animate=${{opacity:1,y:0}} exit=${{opacity:0}} transition=${{duration:.25,ease:EASE}}><${I} n="info"/>${CERR[err]}</${motion.p}>`}</${AnimatePresence}>
         <div class="bar"><label><span class="sw2" aria-checked=${sp} role="checkbox" tabIndex="0" onClick=${()=>setSp(s=>!s)}><${motion.i} initial=${false} animate=${{x:sp?-16:0}} transition=${SPR}/></span>داستان را لو می‌دهد</label>
@@ -1064,7 +1062,7 @@ function App(){
   const T0=st.kind==="film"?FILM:SERIES_T;
   const t=React.useMemo(()=>({...T0,trs:st.trailer?T0.trs:[],imdb:st.imdb?T0.imdb:null,tomato:st.rt?T0.tomato:null,music:st.music?T0.music:[],few:st.reviews==="few"}),[T0,st.trailer,st.imdb,st.rt,st.music,st.reviews]);
   const acc=st.free&&st.access==="nosub"?"sub":st.access;const prog=!!st.prog&&acc==="sub";
-  const SECS=[...(t.kind==="series"?[["s-eps","قسمت‌ها","cEps"]]:[]),["s-dl","دانلود","cDl"],...(t.trs.length?[["s-tr","تریلرها","cTr"]]:[]),["s-about","بازیگران و عوامل","cAbout"],...(t.music.length?[["s-music","موسیقی","cMusic"]]:[]),["s-cmt","نظرها","cCmt"],["s-more","مشابه","cMore"]];
+  const SECS=[...(t.kind==="series"?[["s-eps","قسمت‌ها","cEps"]]:[]),["s-dl","دانلود","cDl"],...(t.trs.length?[["s-tr","تریلر","cTr"]]:[]),["s-info","مشخصات","info"],["s-about","بازیگران و عوامل","cAbout"],...(t.music.length?[["s-music","موسیقی","cMusic"]]:[]),["s-more","مشابه","cMore"],["s-cmt","نظرها","cCmt"]];
   const rep={open:id=>setSt(s=>({...s,report:"pick",repId:id})),done:st.done};
   const vote=useVote(t);
   useEffect(()=>{RVM.accent(t.acc)},[t.acc]);
@@ -1091,12 +1089,13 @@ function App(){
           ${t.kind==="series"&&html`<${Chap} icon="cEps" id="s-eps" title="قسمت‌ها" sub="هر قسمت جدا، یا کل فصل یک‌جا"><${Episodes} t=${t} prog=${prog} access=${acc} onOpen=${(s,e)=>setEp([s,e])} onSeason=${s=>setSeason(s)} onTrailer=${(s,e)=>setSt(x=>({...x,eptr:[s,e]}))}/></${Chap}>`}
           ${t.kind==="series"&&html`<${Chap} id="s-dl" title="دانلود" sub="یک قسمت یا کل فصل، دوبله یا زیرنویس" icon="cDl"><${SeriesDl} t=${t} access=${acc} onSeason=${s=>setSeason(s)}/></${Chap}>`}
           ${t.kind==="film"&&html`<${Chap} icon="cDl" id="s-dl" title="دانلود" sub="دوبله یا زیرنویس، در چهار کیفیت"><${Downloads} t=${t} access=${acc} title=""/></${Chap}>`}
-          ${t.trs.length>0&&html`<${Chap} icon="cTr" id="s-tr" title="تریلرها"><${Trailers} key=${t.s} t=${t}/></${Chap}>`}
-          <${Chap} icon="cAbout" id="s-about" title="بازیگران و عوامل" sub=${t.music.length?"داستان، عوامل، بازیگران و موسیقی":"داستان، عوامل و بازیگران"} cls="about"><${Cast} t=${t}/><${About} t=${t}/></${Chap}>
+          ${t.trs.length>0&&html`<${Chap} icon="cTr" id="s-tr" title="تریلر"><${Trailers} key=${t.s} t=${t}/></${Chap}>`}
+          <${Chap} icon="info" id="s-info" title="مشخصات"><${Specs} t=${t}/></${Chap}>
+          <${Chap} icon="cAbout" id="s-about" title="بازیگران و عوامل" sub=${t.music.length?"داستان، عوامل، بازیگران و موسیقی":"داستان، عوامل و بازیگران"} cls="about"><${Cast} t=${t}/><${Crew} t=${t}/></${Chap}>
           ${t.music.length>0&&html`<${Chap} icon="cMusic" id="s-music" title="موسیقی"><${Music} t=${t}/></${Chap}>`}
           <${BestTweet} t=${t}/>
-          <${Chap} icon="cCmt" id="s-cmt" title="نظرها" ><${Comments} key=${t.s} t=${t} access=${st.access} vote=${vote} cerr=${st.cerr} rep=${rep}/></${Chap}>
           <${Chap} icon="cMore" id="s-more" title="مشابه" sub=${t.kind==="film"?"بقیه‌ی مجموعه و عنوان‌هایی در همین حال‌وهوا":"اگر "+t.en+" را دوست دارید"}>${t.kind==="film"&&html`<${Posters} title="مجموعه‌ی تلماسه" items=${t.franchise} cur=${t.s}/>`}<${Posters} title=${t.kind==="film"?"عنوان‌های مشابه":""} items=${t.similar}/><${ULists} t=${t}/></${Chap}>
+          <${Chap} icon="cCmt" id="s-cmt" title="نظرها" ><${Comments} key=${t.s} t=${t} access=${st.access} vote=${vote} cerr=${st.cerr} rep=${rep}/></${Chap}>
           </div></div>
         </div><${Footer}/><div class="body rvw"><${Review2} st=${st} set=${setSt}/></div>`}
       </${motion.div}>
