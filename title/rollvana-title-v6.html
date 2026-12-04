@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1204d">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1204e">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -655,15 +655,13 @@ const TWT={"dune-part-two":[
   ["تصویر",52,[["Severance تنها سریالیه که بعد از هر قسمت ده دقیقه به دیوار نگاه می‌کنم. اون راهروهای سفید [از هر هیولایی ترسناک‌ترن].","آرش","هفته‌ی پیش",1930],["هیچ‌وقت فکر نمی‌کردم یه دفتر کار این‌قدر دلهره داشته باشه.","مریم","۳ روز پیش",587],["طراحی صحنه خودش نصف داستانه.","داوود","دیروز",322]]]]};
 const TWV={in:d=>({opacity:0,x:d*28}),on:{opacity:1,x:0,transition:{duration:.28,ease:EASE}},out:d=>({opacity:0,x:-d*28,transition:{duration:.16,ease:EASE}})};
 function BestTweet({t}){
-  const w=t.tweet;if(!w)return null;const T=(TWT[t.s]||[]).filter(x=>x[2]&&x[2].length);const [cur,setCur]=useState(0);const [dir,setDir]=useState(1);
-  if(!T.length)return null;const c=Math.min(cur,T.length-1);const tw=T[c][2];
-  const Tx=x=>x.split(/[\[\]]/).map((q,k)=>k%2?html`<mark key=${k}>${q}</mark>`:q);
+  const w=t.tweet;if(!w)return null;const tw=(TWT[t.s]||[]).flatMap(x=>x[2]||[]).sort((a,b)=>b[3]-a[3]).slice(0,3);
+  if(!tw.length)return null;const Tx=x=>x.replace(/[\[\]]/g,"");
   return html`<section class="btw bt2" aria-label=${"توییت‌ها درباره‌ی "+t.fa}>
-    <div class="btwh"><span class="btwm"><b>رولوانا</b><em>توییت</em></span><a href="../tweet/rollvana-tweet.html" class="bt2k">همه‌ی <span class="num">${fa(w.c)}</span> توییت<${I} n="left"/></a></div>
-    ${T.length>1&&html`<div class="tqt" role="tablist">${T.map(([n,cn],k)=>html`<button key=${k} role="tab" aria-selected=${k===c} onClick=${()=>{setDir(k>c?-1:1);setCur(k)}}><b>${n}</b><i class="num">${fa(cn)}</i></button>`)}</div>`}
-    <div class="bt2v"><${AnimatePresence} mode="wait" initial=${false} custom=${dir}><${motion.div} key=${c} class="bt2r" custom=${dir} variants=${TWV} initial="in" animate="on" exit="out">
+    <div class="btwh"><span class="btwm"><b>رولوانا توییت</b></span><a href="../tweet/rollvana-tweet.html" class="bt2k">همه‌ی <span class="num">${fa(w.c)}</span> توییت<${I} n="left"/></a></div>
+    <div class="bt2v"><div class="bt2r">
       ${tw.map(([x,n,d,l],k)=>html`<a href="../tweet/rollvana-tweet.html" class="bt2c" key=${k}><p class="tqx">${Tx(x)}</p><span class="bt2u"><i class=${"btwa a"+k}>${n[0]}</i><b>${n}</b><small>${d}</small><span class="num"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20Z"/></svg>${fa(l)}</span></span></a>`)}
-    </${motion.div}></${AnimatePresence}></div>
+    </div></div>
   </section>`;
 }
 
@@ -680,7 +678,7 @@ function Downloads({t,access,title="دانلود",note}){
   useEffect(()=>{if(!open)return;const c=e=>{if(!e.target.closest(".dqm,.dqg,.sheet"))setOpen(null)};const k=e=>{if(e.key==="Escape")setOpen(null)};addEventListener("pointerdown",c);addEventListener("keydown",k);return()=>{removeEventListener("pointerdown",c);removeEventListener("keydown",k)}},[open]);
   const DLX={"2160p":["BluRay","MKV","PSA"],"1080p":["BluRay","MKV","Pahe"],"720p":["WEB-DL","MKV","Pahe"],"480p":["WEB-DL","MP4","PSA"]};const rows=t.dl[v];const rec=rows.some(r=>r[0]==="1080p")?"1080p":rows[0][0];
   return html`<section class="sec dl7 dlf">${title&&html`<h2>${title}${note&&html`<small>${note}</small>`}</h2>`}
-    ${hasDub&&html`<div class="dlseg"><${Seg} items=${[["sub",html`<span>زیرنویس</span><span class="num dlc">${fa(t.dl.sub.length)}</span>`],["dub",html`<span>دوبله</span><span class="num dlc">${fa(t.dl.dub.length)}</span>`]]} val=${v} set=${x=>{setOpen(null);setV(x)}} id="dlv"/></div>`}
+    ${hasDub&&html`<div class="dlseg"><${Seg} items=${[["sub",html`<span>زیرنویس</span>`],["dub",html`<span>دوبله</span>`]]} val=${v} set=${x=>{setOpen(null);setV(x)}} id="dlv"/></div>`}
     <div class="dq7w">
     <${AnimatePresence} mode="wait" initial=${false} custom=${v==="dub"?-1:1}><${motion.ul} key=${v} class="dq7" custom=${v==="dub"?-1:1} variants=${DLV} initial="in" animate="on" exit="out">${rows.map(([q,,sz])=>{const [tag,codec,hdr]=DLSPEC[q]||[q,"",""];const r=q===rec;return html`<li key=${v+q}>
       <span class="dft"><b dir="ltr">${[(DLX[q]||[])[0],q,q==="2160p"?"4K":"",/10-bit/.test(codec)?"10bit":""].filter(Boolean).join(" ")}</b></span>
@@ -705,9 +703,10 @@ function Crew({t}){
   if(!P.length)return null;
   return html`<section class="sec ccl crw"><h3 class="ccsh">عوامل</h3><div class="cclg">${P.map(({n,r},k)=>html`<a href="#" key=${k}>${CRI[n]?html`<img src=${M(CRI[n])} alt="" loading="lazy"/>`:html`<i class="ccm" aria-hidden="true">${n[0]}</i>`}<span><b>${n}</b><small>${r.join("، ")}</small></span><${I} n="chev"/></a>`)}</div></section>`;
 }
+const IMDBID={"dune-part-two":"tt15239678","severance":"tt11280740"};
 function Specs({t}){
   const f=(t.facts||[]).filter(([k])=>!CROLE[k]&&k!=="فیلم‌برداری");const lr=["دوبله و زیرنویس",(t.dub?"دوبله فارسی + ":"")+"زیرنویس "+(t.subs||["فارسی"]).join(" و ")];
-  const at=f.findIndex(x=>x[0]==="زبان اصلی");f.splice(at<0?f.length:at+1,0,lr);const WW=["بر اساس","جوایز"];f.sort((x,y)=>WW.includes(x[0])-WW.includes(y[0]));
+  const at=f.findIndex(x=>x[0]==="زبان اصلی");f.splice(at<0?f.length:at+1,0,lr);const WW=["بر اساس","جوایز"];f.sort((x,y)=>WW.includes(x[0])-WW.includes(y[0]));const im=IMDBID[t.s];if(im)f.push(["IMDb",html`<a class="spim" href=${"https://www.imdb.com/title/"+im+"/"} target="_blank" rel="noopener">صفحه‌ی اثر در IMDb</a>`]);
   return html`<section class="sec spx"><dl>${f.map(([k,v])=>html`<div key=${k} class=${k==="جوایز"||k==="بر اساس"?"w":""}><dt>${k}</dt><dd>${v}</dd></div>`)}</dl></section>`;
 }
 
@@ -1093,8 +1092,8 @@ function App(){
           <${Chap} icon="info" id="s-info" title="مشخصات"><${Specs} t=${t}/></${Chap}>
           <${Chap} icon="cAbout" id="s-about" title="بازیگران و عوامل" sub=${t.music.length?"داستان، عوامل، بازیگران و موسیقی":"داستان، عوامل و بازیگران"} cls="about"><${Cast} t=${t}/><${Crew} t=${t}/></${Chap}>
           ${t.music.length>0&&html`<${Chap} icon="cMusic" id="s-music" title="موسیقی"><${Music} t=${t}/></${Chap}>`}
-          <${BestTweet} t=${t}/>
           <${Chap} icon="cMore" id="s-more" title="مشابه" sub=${t.kind==="film"?"بقیه‌ی مجموعه و عنوان‌هایی در همین حال‌وهوا":"اگر "+t.en+" را دوست دارید"}>${t.kind==="film"&&html`<${Posters} title="مجموعه‌ی تلماسه" items=${t.franchise} cur=${t.s}/>`}<${Posters} title=${t.kind==="film"?"عنوان‌های مشابه":""} items=${t.similar}/><${ULists} t=${t}/></${Chap}>
+          <${BestTweet} t=${t}/>
           <${Chap} icon="cCmt" id="s-cmt" title="نظرها" ><${Comments} key=${t.s} t=${t} access=${st.access} vote=${vote} cerr=${st.cerr} rep=${rep}/></${Chap}>
           </div></div>
         </div><${Footer}/><div class="body rvw"><${Review2} st=${st} set=${setSt}/></div>`}

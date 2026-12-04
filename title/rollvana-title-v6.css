@@ -595,3 +595,14 @@ html.gold body .dlf .dlseg .seg2 button{justify-content:center;position:relative
 html.gold body .dlf .dlseg .seg2 button+button::before{content:"";position:absolute;inset-inline-start:-1px;top:9px;bottom:9px;width:1px;background:rgba(255,255,255,.14)}
 html.gold body .dlf .dq7w>.dfn,html.gold body .dlf>.dfn{padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--rv-r-ctl)}
 html.gold body .dlf .dq7 li .dfx{direction:ltr;justify-self:start;text-align:right}
+html.gold body .dlf .dq7 li:last-child{border-bottom:1px solid rgba(255,255,255,.08)!important}
+html.gold body .dlf .dq7w>.dfn,html.gold body .dlf>.dfn{margin:20px 0 16px!important}
+html.gold body .dlf .dq7 li .dfm,html.gold body .dlf .dq7 li .dfm .num,html.gold body .dlf .dq7 li .dfx,html.gold body .dlf .dq7 li .dfx span{font-size:12px!important;line-height:18px!important}
+html.gold body .dlf .dq7 li .dfx bdi,html.gold body .dlf .dq7 li .dfx span{font-size:11px!important}
+html.gold body .spx dt::after{content:":"}
+html.gold body .spx a.spim{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:4px}
+html.gold body .dlf .dlseg .seg2 .ind{background:var(--rv-light)!important}
+html.gold body :is(.dqg,.edl1):is(.dlhit,:active):not(:disabled){background:var(--rv-light)!important}
+html.gold body :is(.ep2mg,.mu8g):is(.dlhit,:active),html.gold body .mu8g.got{color:var(--rv-light)!important}
+html.gold body :is(.top,.actsec) .row1 .cta.csm.resume{background:var(--rv-light)!important}
+html.gold body :is(.top,.actsec) .row1 .cta.csm.resume .cfill{background:rgba(0,0,0,.14)!important}
