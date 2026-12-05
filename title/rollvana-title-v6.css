@@ -582,12 +582,12 @@ html.gold body .spx dl>div:last-child{border-bottom:0}
 html.gold body .spx dt{font-size:var(--fs-13);line-height:1.7}
 html.gold body .spx dd{margin:0!important;font-size:var(--fs-14);line-height:1.7}
 @media (min-width:1024px){html.gold body .spx dl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}html.gold body .spx dl>div:nth-last-child(2){border-bottom:0}html.gold body .spx dl>div.w{grid-column:auto}}
-html.gold body :is(.dqg,.edl1):is(.dlhit,:active):not(:disabled){background:var(--rv-light)!important;color:#131215!important;box-shadow:none!important}
-html.gold body :is(.dqg,.edl1):is(.dlhit,:active):not(:disabled) svg{color:#131215;stroke:currentColor}
+html.gold body :is(.dqg,.edl1):is(.dlhit,:active):not(:disabled):not(.sdqb){background:var(--rv-light)!important;color:#131215!important;box-shadow:none!important}
+html.gold body :is(.dqg,.edl1):is(.dlhit,:active):not(:disabled):not(.sdqb) svg{color:#131215;stroke:currentColor}
 html.gold body :is(.ep2mg,.mu8g):is(.dlhit,:active){color:var(--rv-light)!important}
 html.gold body .dlf .dlseg .seg2 .ind{background:var(--rv-light)!important}
 html.gold body .dlf .dlseg .seg2 .ind{background:var(--acc)!important}
-html.gold body :is(.dqg,.edl1):is(.dlhit,:active):not(:disabled){background:var(--acc)!important}
+html.gold body :is(.dqg,.edl1):is(.dlhit,:active):not(:disabled):not(.sdqb){background:var(--acc)!important}
 html.gold body :is(.ep2mg,.mu8g):is(.dlhit,:active),html.gold body .mu8g.got{color:var(--acc)!important}
 html.gold body .dlf .dlseg{padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.08)}
 html.gold body .dlf .dlseg .seg2{display:grid!important;grid-template-columns:1fr 1fr;width:min(100%,300px);padding:3px;background:transparent!important;border:1px solid rgba(255,255,255,.12);box-shadow:none!important}
@@ -602,7 +602,7 @@ html.gold body .dlf .dq7 li .dfx bdi,html.gold body .dlf .dq7 li .dfx span{font-
 html.gold body .spx dt::after{content:":"}
 html.gold body .spx a.spim{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:4px}
 html.gold body .dlf .dlseg .seg2 .ind{background:var(--rv-light)!important}
-html.gold body :is(.dqg,.edl1):is(.dlhit,:active):not(:disabled){background:var(--rv-light)!important}
+html.gold body :is(.dqg,.edl1):is(.dlhit,:active):not(:disabled):not(.sdqb){background:var(--rv-light)!important}
 html.gold body :is(.ep2mg,.mu8g):is(.dlhit,:active),html.gold body .mu8g.got{color:var(--rv-light)!important}
 html.gold body :is(.top,.actsec) .row1 .cta.csm.resume{background:var(--rv-light)!important}
 html.gold body :is(.top,.actsec) .row1 .cta.csm.resume .cfill{background:rgba(0,0,0,.14)!important}
@@ -1106,3 +1106,20 @@ html.gold body .mu8 .mu8o{overflow:hidden}
 @keyframes rv-word{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 html.gold body .sheet .copyall{border-radius:var(--rv-r-ctl);background:var(--rv-light);color:var(--rv-on-light);transition:background-color .2s}
 html.gold body .sheet .copyall:hover{background:var(--rv-light-hi)}
+html.gold body,html.gold body .tinted{--hl:var(--rv-light)}
+html.gold body .chh h2 mark{background:none;color:inherit;padding-inline:0}
+html.gold body .chh{display:flex!important;flex-wrap:wrap;align-items:center;column-gap:10px}
+html.gold body .chh h2{margin:0!important;padding:0!important;flex:none}
+html.gold body .chh::after{content:"";display:block;order:1;flex:1;height:1px;min-width:24px;align-self:center;background:linear-gradient(to left,var(--fill-160),rgba(242,239,248,0))}
+html.gold body .chh>:not(.chi):not(h2){order:2}
+html.gold body .chh>:not(.chi):not(h2){flex-basis:100%}
+html.gold body .chh .chi{display:inline-grid!important;place-items:center;flex:none;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;margin:0!important;background:none!important;box-shadow:none!important;color:var(--rv-light)!important}
+html.gold body .chh .chi svg{width:22px!important;height:22px!important}
+html.gold body .story .tagh>span>.hl.hl{background:none!important;background-image:none!important;box-shadow:none!important;padding-inline:0}
+html.gold body .bt2c p.tqx mark{background:none;color:var(--rv-light)}
+html.gold body section.chap{padding-bottom:0!important}
+html.gold body .chaps section.chap#s-eps{padding-bottom:0!important;margin-bottom:-4px}
+html.gold body section.chap .dq7w .dfn{margin-bottom:0!important}
+html.gold body .chaps section.chap{padding-top:32px!important}
+html.gold body .epupd>svg{display:none}
+html.gold body .story .tagh>span>.hl.hl{color:var(--rv-light)!important}
