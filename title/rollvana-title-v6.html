@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1204k">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1205b2">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -147,6 +147,7 @@ const SERIES_T={kind:"series",acc:"#3C86B4",s:"severance",en:"Severance",fa:"ج�
     neg:["ریتم کند چند قسمت میانی","پاسخ‌های کم به سؤال‌های اصلی","فاصله‌ی طولانی میان فصل‌ها"]},
   music:[["Main Title Theme","Theodore Shapiro","ف۱ ق۱","تیتراژ آغاز"],["Defiant Jazz","Theodore Shapiro","ف۱ ق۷","رقص بخش ام‌دی‌آر"],["Kier, Chosen","Theodore Shapiro","ف۲ ق۴","سفر به دره‌ی وو"]],
   dl:{dub:[["1080p","Full HD",1.6],["720p","HD",0.8],["480p","SD",0.38]],sub:[["1080p","Full HD",1.5],["720p","HD",0.75],["480p","SD",0.35]]},
+  nextSeason:{s:3,d:"۲۵ اردیبهشت ۱۴۰۶"},
   similar:["the-last-of-us","fallout","shogun","slow-horses","the-bear","the-white-lotus"]};
 const COMMENTS=[
   {id:1,v:1,n:"مهسا",t:"۲ ساعت پیش",likes:48,text:"صحنه‌ی سواری روی کرم شنی رو باید توی بزرگ‌ترین صفحه‌ای که دارید ببینید. موسیقی‌اش هنوز توی گوشمه.",replies:[{id:11,n:"آرش",t:"۱ ساعت پیش",likes:6,text:"دقیقاً. نسخه‌ی 4K اینجا هم خیلی تمیزه."}]},
@@ -718,7 +719,7 @@ function Crew({t}){
 const IMDBID={"dune-part-two":"tt15239678","severance":"tt11280740"};
 function Specs({t}){
   const f=(t.facts||[]).filter(([k])=>!CROLE[k]&&k!=="فیلم‌برداری");const lr=["دوبله و زیرنویس",(t.dub?"دوبله فارسی + ":"")+"زیرنویس "+(t.subs||["فارسی"]).join(" و ")];
-  const at=f.findIndex(x=>x[0]==="زبان اصلی");f.splice(at<0?f.length:at+1,0,lr);const WW=["بر اساس","جوایز"];f.sort((x,y)=>WW.includes(x[0])-WW.includes(y[0]));const im=IMDBID[t.s];if(im)f.push(["IMDb",html`<a class="spim" href=${"https://www.imdb.com/title/"+im+"/"} target="_blank" rel="noopener">صفحه‌ی اثر در IMDb</a>`]);
+  const at=f.findIndex(x=>x[0]==="زبان اصلی");f.splice(at<0?f.length:at+1,0,lr);if(t.nextSeason){const ns=f.findIndex(x=>x[0]==="فصل‌ها");f.splice(ns<0?f.length:ns+1,0,["پخش فصل "+fa(t.nextSeason.s),t.nextSeason.d])}const WW=["بر اساس","جوایز"];f.sort((x,y)=>WW.includes(x[0])-WW.includes(y[0]));const im=IMDBID[t.s];if(im)f.push(["IMDb",html`<a class="spim" href=${"https://www.imdb.com/title/"+im+"/"} target="_blank" rel="noopener">صفحه‌ی اثر در IMDb</a>`]);
   return html`<section class="sec spx"><dl>${f.map(([k,v])=>html`<div key=${k} class=${k==="جوایز"||k==="بر اساس"?"w":""}><dt>${k}</dt><dd>${v}</dd></div>`)}</dl></section>`;
 }
 
@@ -741,26 +742,34 @@ function About({t}){
   </section>`;
 }
 
+function SeasonPick({val,set}){
+  const [open,setOpen]=useState(false);const ref=useRef();const ks=Object.keys(SEV_EP).map(Number);
+  useEffect(()=>{if(!open)return;const c=e=>{if(ref.current&&!ref.current.contains(e.target))setOpen(false)};const k=e=>{if(e.key==="Escape")setOpen(false)};addEventListener("pointerdown",c);addEventListener("keydown",k);return()=>{removeEventListener("pointerdown",c);removeEventListener("keydown",k)}},[open]);
+  return html`<div class="ssp" ref=${ref}>
+    <button class="sspb" aria-haspopup="listbox" aria-expanded=${open} onClick=${()=>setOpen(o=>!o)}><span>فصل ${fa(val)}</span><small class="num">${fa(SEV_EP[val].length)} قسمت</small><${I} n="chev"/></button>
+    <${AnimatePresence}>${open&&html`<${motion.ul} class="sspm" role="listbox" initial=${{opacity:0,y:-4}} animate=${{opacity:1,y:0}} exit=${{opacity:0,y:-4}} transition=${{duration:.16}}>
+      ${ks.map(k=>html`<li key=${k}><button role="option" aria-selected=${k===val} onClick=${()=>{set(k);setOpen(false)}}><span>فصل ${fa(k)}</span><small class="num">${fa(SEV_EP[k].length)} قسمت</small>${k===val&&html`<${I} n="check"/>`}</button></li>`)}
+    </${motion.ul}>`}</${AnimatePresence}>
+  </div>`;
+}
 function SeriesDl({t,access,onSeason}){
-  const [s,setS]=useState(t.progress?t.progress.s:1);const [open,setOpen]=useState(null);const desk=useDesk();const lock=access==="nosub";
-  const cur=t.progress&&t.progress.s===s?t.progress.e:0;const rows=t.dl.sub.filter(r=>r[0]!=="2160p");const dsz=q=>((t.dl.dub||[]).find(x=>x[0]===q)||[])[2];
-  useEffect(()=>{if(!open)return;const c=e=>{if(!e.target.closest(".dqm,.qs button,.sheet"))setOpen(null)};const k=e=>{if(e.key==="Escape")setOpen(null)};addEventListener("pointerdown",c);addEventListener("keydown",k);return()=>{removeEventListener("pointerdown",c);removeEventListener("keydown",k)}},[open]);
-  return html`<section class="sec sdl sdl3">
-    <div class="sdlh">
-      <${Seg} items=${Object.keys(SEV_EP).map(k=>[+k,"فصل "+fa(+k)])} val=${s} set=${setS} id="dlseason"/>
-      <${motion.button} class="seasondl" whileTap=${{scale:.96}} onClick=${()=>onSeason(s)}><${I} n="dl"/>کل فصل ${fa(s)}</${motion.button}>
-    </div>
+  const pn=x=>+String(x).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));const [s,setS]=useState(t.progress?t.progress.s:1);const [v,setV]=useState("sub");const [q,setQ]=useState(null);const lock=access==="nosub";
+  const DLX={"2160p":["BluRay","MKV","PSA"],"1080p":["WEB-DL","MKV","Pahe"],"720p":["WEB-DL","MKV","Pahe"],"480p":["WEB-DL","MP4","PSA"]};
+  const rows=(t.dl[v]||[]).filter(r=>r[0]!=="2160p");const hasDub=(t.dl.dub||[]).length>0;const eps=SEV_EP[s];
+  const cur=t.progress&&t.progress.s===s?t.progress.e:0;
+  return html`<section class="sec dl7 dlf sdl4">
+    <div class="sdlh4"><${SeasonPick} val=${s} set=${x=>{setS(x);setQ(null)}}/>
+      ${hasDub&&html`<div class="dlseg"><${Seg} items=${[["sub",html`<span>زیرنویس</span>`],["dub",html`<span>دوبله</span>`]]} val=${v} set=${x=>{setQ(null);setV(x)}} id="sdlv"/></div>`}</div>
     <div class="dq7w">
-    <ol class="epdl">${SEV_EP[s].map((x,k)=>html`<li key=${s+"-"+k} class=${cur===k+1?"cur":""}>
-      <span class="num n">${fa(k+1)}</span>
-      <span class="ent"><b>${x[0]}</b><small class="num">${x[2]} دقیقه${cur===k+1?" · در حال تماشا":""}</small></span>
-      <span class="qs"><span class="qw"><button class="edl1" disabled=${lock} aria-haspopup="menu" aria-expanded=${open===s+"-"+k} aria-label=${"دانلود قسمت "+fa(k+1)} onClick=${()=>setOpen(o=>o===s+"-"+k?null:s+"-"+k)}><${I} n="dl"/></button>
-        <${AnimatePresence}>${open===s+"-"+k&&html`<${Pop} desk=${desk} cls="dqm2" onClose=${()=>setOpen(null)} title=${"قسمت "+fa(k+1)+": "+x[0]} sub="کیفیت و زبان را انتخاب کنید">
-          ${rows.map(([q,,sz])=>html`<div class="dqr" key=${q}><span class="dqq"><span class="dfi" data-q=${q} aria-hidden="true"></span><i dir="ltr">${q}</i></span>
-            <a href="#" role="menuitem" onClick=${e=>{e.preventDefault();setOpen(null)}}>زیرنویس<small class="num">${gb(sz)}</small></a>
-            ${dsz(q)&&html`<a href="#" role="menuitem" onClick=${e=>{e.preventDefault();setOpen(null)}}>دوبله<small class="num">${gb(dsz(q))}</small></a>`}</div>`)}
-        </${Pop}>`}</${AnimatePresence}></span></span>
-    </li>`)}</ol>
+    <ul class="dq7 sdq">${rows.map(([qq,,sz])=>{const [tag,codec]=DLSPEC[qq]||[qq,""];const on=q===qq;return html`<li key=${v+qq} class=${on?"on":""}>
+      <span class="dft"><b dir="ltr">${[(DLX[qq]||[])[0],qq,/10-bit/.test(codec)?"10bit":""].filter(Boolean).join(" ")}</b></span>
+      <span class="dfm"><span class="num">هر قسمت حدود ${gb(sz)}</span></span><span class="dfx"><span><bdi dir="ltr">${(DLX[qq]||[])[2]}</bdi></span><span>${(DLX[qq]||[])[1]}</span><span>${v==="dub"?"Dual Audio":"SoftSub"}</span></span>
+      <span class="dqgw"><button class="dqg sdqb" aria-expanded=${on} aria-label=${"قسمت‌های فصل "+fa(s)+" با کیفیت "+qq} onClick=${()=>setQ(on?null:qq)}><span>قسمت‌ها</span><${I} n="chev"/></button></span>
+      <${AnimatePresence} initial=${false}>${on&&html`<${motion.div} key="e" class="sdqe" initial=${{height:0,opacity:0}} animate=${{height:"auto",opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:.25,ease:EASE}}>
+        <ol class="sdqo">${eps.map((x,k)=>html`<li key=${k} class=${cur===k+1?"cur":""}><span class="num n">${fa(k+1)}</span><span class="ent"><b>${x[0]}</b><small class="num">${gb(sz*pn(x[2])/50)}</small></span><a href="#" class="sdqd" aria-label=${"دانلود قسمت "+fa(k+1)+" "+qq} aria-disabled=${lock} onClick=${e=>e.preventDefault()}><${I} n="dl"/></a></li>`)}</ol>
+        <button class="sdqa" disabled=${lock} onClick=${()=>onSeason(s,qq,v)}><${I} n="dl"/>لینک‌های کل فصل ${fa(s)} با همین کیفیت</button>
+      </${motion.div}>`}</${AnimatePresence}>
+    </li>`})}</ul>
     ${lock&&html`<div class="lock"><${I} n="lock"/><p>${access==="guest"?"برای دانلود اول وارد حساب‌تان شوید.":"دانلود با اشتراک فعال است."}</p><a href="#" class="cta">${access==="guest"?"ورود":"خرید اشتراک"}</a></div>`}
     </div>
   </section>`;
@@ -881,11 +890,11 @@ const KC={
 "arrival":{syn:"زبان‌شناسی مأمور می‌شود با موجوداتی فضایی که به زمین آمده‌اند حرف بزند، پیش از آنکه جهان وارد جنگ شود.",en:"Arrival",y:2016,g:"علمی‌تخیلی، درام",imdb:"7.9",b:"زیرنویس",why:"از همین کارگردان"},
 "oppenheimer":{syn:"داستان رابرت اوپنهایمر و ساخت بمب اتم؛ مردی که جهان را نجات داد و شاید نابودش کرد.",en:"Oppenheimer",y:2023,g:"زندگی‌نامه، درام",imdb:"8.3",b:"دوبله",why:"ساخته‌شده برای پرده‌ی بزرگ"},
 "poor-things":{syn:"بلا، زنی که دانشمندی عجیب او را دوباره زنده کرده، از خانه فرار می‌کند تا دنیا و خودش را کشف کند.",en:"Poor Things",y:2023,g:"کمدی، فانتزی",imdb:"7.8",b:"زیرنویس",why:"دنیایی که جای دیگری ندیده‌اید"},
-"the-last-of-us":{syn:"بیست سال بعد از فروپاشی تمدن، جوئل مأمور می‌شود الی نوجوان را از میان آمریکای ویران‌شده عبور دهد.",en:"The Last of Us",y:2023,g:"درام، ماجراجویی",imdb:"8.6",b:"دوبله",why:"درام پرتعلیق"},
-"fallout":{syn:"دویست سال بعد از جنگ هسته‌ای، دختری از پناهگاه زیرزمینی بیرون می‌آید و با دنیای وحشی بیرون روبه‌رو می‌شود.",en:"Fallout",y:2024,g:"علمی‌تخیلی، اکشن",imdb:"8.3",b:"دوبله",why:"زندگی پشت درهای بسته"},
-"shogun":{syn:"ژاپن سال ۱۶۰۰؛ دریانوردی انگلیسی در میان جنگ قدرت اربابان گرفتار می‌شود و به ابزار لرد توراناگا بدل می‌شود.",en:"Shōgun",y:2024,g:"تاریخی، درام",imdb:"8.6",b:"دوبله",why:"بازی قدرت"},
-"slow-horses":{syn:"گروهی از مأموران اخراجی MI5 زیر دست رئیسی بدعنق، ناخواسته وسط پرونده‌های خطرناک می‌افتند.",en:"Slow Horses",y:2022,g:"جاسوسی، درام",imdb:"8.3",b:"زیرنویس",why:"از همین شبکه"},
-"the-bear":{syn:"آشپزی جوان از دنیای رستوران‌های لوکس به شیکاگو برمی‌گردد تا ساندویچ‌فروشی آشفته‌ی خانوادگی را سرپا کند.",en:"The Bear",y:2022,g:"درام، کمدی",imdb:"8.5",b:"زیرنویس",why:"محل کاری که نفس را می‌بُرد"}};
+"the-last-of-us":{syn:"بیست سال بعد از فروپاشی تمدن، جوئل مأمور می‌شود الی نوجوان را از میان آمریکای ویران‌شده عبور دهد.",en:"The Last of Us",y:2023,g:"درام، ماجراجویی",ss:"فصل ۲ · قسمت ۷",imdb:"8.6",b:"دوبله",why:"درام پرتعلیق"},
+"fallout":{syn:"دویست سال بعد از جنگ هسته‌ای، دختری از پناهگاه زیرزمینی بیرون می‌آید و با دنیای وحشی بیرون روبه‌رو می‌شود.",en:"Fallout",y:2024,g:"علمی‌تخیلی، اکشن",ss:"فصل ۱ · قسمت ۸",imdb:"8.3",b:"دوبله",why:"زندگی پشت درهای بسته"},
+"shogun":{syn:"ژاپن سال ۱۶۰۰؛ دریانوردی انگلیسی در میان جنگ قدرت اربابان گرفتار می‌شود و به ابزار لرد توراناگا بدل می‌شود.",en:"Shōgun",y:2024,g:"تاریخی، درام",ss:"فصل ۱ · قسمت ۱۰",imdb:"8.6",b:"دوبله",why:"بازی قدرت"},
+"slow-horses":{syn:"گروهی از مأموران اخراجی MI5 زیر دست رئیسی بدعنق، ناخواسته وسط پرونده‌های خطرناک می‌افتند.",en:"Slow Horses",y:2022,g:"جاسوسی، درام",ss:"فصل ۴ · قسمت ۶",imdb:"8.3",b:"زیرنویس",why:"از همین شبکه"},
+"the-bear":{syn:"آشپزی جوان از دنیای رستوران‌های لوکس به شیکاگو برمی‌گردد تا ساندویچ‌فروشی آشفته‌ی خانوادگی را سرپا کند.",en:"The Bear",y:2022,g:"درام، کمدی",ss:"فصل ۳ · قسمت ۱۰",imdb:"8.5",b:"زیرنویس",why:"محل کاری که نفس را می‌بُرد"}};
 const HSTAR=html`<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg>`;
 const HSW=t=>t.split(" ").map((x,j,a)=>html`<span class="w" style=${{"--j":j}}>${x}${j<a.length-1?" ":""}</span>`);
 function HLang({b}){return /دوبله/.test(b)&&/زیرنویس/.test(b)?html`<span class="bdg cbdg duo" aria-label="دوبله و زیرنویس فارسی"><span>دوبله</span><i class="pl">+</i><span>زیرنویس</span></span>`:html`<span class="bdg cbdg">${b}</span>`}
@@ -895,7 +904,7 @@ function Posters({title,items,cur}){
   return html`<section class=${"sec wide"+(cur?" kfr":"")}>${title&&html`<h2>${title}</h2>`}<div class="posters kcs rvh">${L.map(k=>{const c={s:k,...KC[k]};const me=k===cur;
     const In=html`<${motion.div} class="pw" variants=${{r:{y:0},h:{y:-6}}} transition=${SPR}>
       <div class="po"><${motion.div} style=${{width:"100%",height:"100%"}} variants=${{r:{scale:1},h:{scale:1.04}}} transition=${{duration:.6,ease:EASE}}><${Img} src=${M("p-"+k+".jpg")}/></${motion.div}>
-        <span class="cbl" aria-hidden="true"><img src=${M("p-"+k+".jpg")} alt="" loading="lazy"/></span><span class="cfd"></span><span class="ctr">${me?html`<span class="cme">همین فیلم</span>`:html`<${HLang} b=${c.b}/>`}</span><span class="ctl">${c.imdb&&html`<span class="cscore"><${HScore} v=${c.imdb}/></span>`}</span>
+        <span class="cbl" aria-hidden="true"><img src=${M("p-"+k+".jpg")} alt="" loading="lazy"/></span><span class="cfd"></span><span class="ctr">${me?html`<span class="cme">همین فیلم</span>`:html`<${HLang} b=${c.b}/>`}</span><span class=${"ctl"+(c.ss?" css":"")}>${c.ss&&html`<span class="cse num">${c.ss}</span>`}${c.imdb&&html`<span class="cscore"><${HScore} v=${c.imdb}/></span>`}</span>
         ${c.syn&&!me&&html`<div class="ov"><p class="csyn">${HSW(c.syn)}</p></div>`}</div>
     </${motion.div}>
     <span class="ept cbt cfl"><b dir="ltr">${c.en}</b>${(c.y||c.g)&&html`<small>${c.g&&html`<span class="cgn">${c.g}</span>`}${c.y&&html`<span class="cyy" dir="ltr">${c.y}</span>`}</small>`}</span>`;
@@ -921,9 +930,8 @@ function Episodes({t,prog,onOpen,onSeason,onTrailer,access}){
   const by=d=>{const el=rail.current;el.scrollBy({left:-d*el.clientWidth*.8,behavior:reduced?"auto":"smooth"})};
   return html`<section class="sec epsr">
     <div class="eph2">
-      <${Seg} items=${[[1,"فصل ۱"],[2,"فصل ۲"]]} val=${s} set=${setS} id="season"/>
+      <${SeasonPick} val=${s} set=${setS}/>
       <span class="epact">
-        <${motion.button} class="seasondl" whileTap=${{scale:.96}} onClick=${()=>onSeason(s)} aria-label=${"دانلود کل فصل "+fa(s)}><${I} n="dl"/><span class="lbl2">کل فصل</span></${motion.button}>
         ${desk&&html`<button class="rarr" aria-label="قبلی" disabled=${edge.s} onClick=${()=>by(-1)}><${I} n="right"/></button><button class="rarr" aria-label="بعدی" disabled=${edge.e} onClick=${()=>by(1)}><${I} n="left"/></button>`}
       </span>
     </div>
@@ -976,10 +984,9 @@ function Sheet({onClose,children,label,modal}){
   </${React.Fragment}>`;
 }
 function EpisodeSheet({t,s,e,access,prog,onClose,onGo}){
-  const [n,d,rt,syn]=SEV_EP[s][e-1];const sp=React.useContext(Spoil);const [dl,setDl]=useState(false);
+  const [n,d,rt,syn]=SEV_EP[s][e-1];const sp=React.useContext(Spoil);
   const k=s+"-"+e,hide=sp.on&&prog&&(s>t.lastWatched.s||(s===t.lastWatched.s&&e>t.lastWatched.e))&&!(s===t.progress.s&&e===t.progress.e)&&!sp.rev[k];
-  const show=()=>sp.reveal(k);const lock=access==="nosub";
-  const rows=t.dl.sub.filter(r=>r[0]!=="2160p");const dsz=q=>((t.dl.dub||[]).find(x=>x[0]===q)||[])[2];
+  const show=()=>sp.reveal(k);
   const mus=t.music.filter(x=>x[2]==="ف"+fa(s)+" ق"+fa(e));
   const cur=prog&&t.progress.s===s&&t.progress.e===e;
   return html`<${Sheet} onClose=${onClose} label=${"قسمت "+fa(e)+": "+n}>
@@ -990,21 +997,15 @@ function EpisodeSheet({t,s,e,access,prog,onClose,onGo}){
         ${cur&&html`<span class="ep2bar"><i style=${{transform:"scaleX("+(t.progress.p||.5)+")"}}></i></span>`}</div>
       ${hide?html`<p class="full hid" role="button" tabIndex="0" aria-label="نمایش خلاصه‌ی این قسمت" onClick=${show} onKeyDown=${ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();show()}}}>${syn}</p>`:html`<p class="full">${syn}</p>`}
       <div class="ep2a">
-        <a href="#" class="ep2p"><${I} n="play"/>${access==="nosub"?"خرید اشتراک":cur?"ادامه‌ی تماشا":"تماشا"}</a>
-        <button class="ep2d" aria-expanded=${dl} disabled=${lock} onClick=${()=>setDl(x=>!x)}><${I} n="dl"/>دانلود<${I} n="chev"/></button>
+        <a href="#" class="ep2p"><${I} n="play"/>${access==="nosub"?"خرید اشتراک":cur?"ادامه‌ی تماشا":"تماشای آنلاین"}</a>
       </div>
-      <${AnimatePresence} initial=${false}>${dl&&html`<${motion.div} class="ep2dl dqm2" initial=${{height:0,opacity:0}} animate=${{height:"auto",opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:.25,ease:EASE}}>
-        ${rows.map(([q,,sz])=>html`<div class="dqr" key=${q}><span class="dqq"><span class="dfi" data-q=${q} aria-hidden="true"></span><i dir="ltr">${q}</i></span>
-          <a href="#">زیرنویس<small class="num">${gb(sz)}</small></a>
-          ${dsz(q)&&html`<a href="#">دوبله<small class="num">${gb(dsz(q))}</small></a>`}</div>`)}
-      </${motion.div}>`}</${AnimatePresence}>
       ${mus.length>0&&html`<div class="ep2m"><h4>موسیقی این قسمت</h4>${mus.map(([mn,ar,,sc])=>html`<div class="ep2mr" key=${mn}><span class="ep2mi"><${I} n="cMusic"/></span><span class="ep2mt"><b dir="ltr">${mn}</b><small>${sc} · <span dir="ltr">${ar}</span></small></span><a class="ep2mg" href=${"https://dl.rollvana.com/music/"+encodeURIComponent(mn)+".mp3"} download aria-label=${"دانلود "+mn}><${I} n="dl"/></a></div>`)}</div>`}
     </div>
   </${Sheet}>`;
 }
 
-function SeasonSheet({t,s,access,onClose}){
-  const [q,setQ]=useState("1080p");const [ver,setVer]=useState("dub");const [copied,setCopied]=useState(false);
+function SeasonSheet({t,s,access,onClose,q0,v0}){
+  const [q,setQ]=useState(q0||"1080p");const [ver,setVer]=useState(v0||"dub");const [copied,setCopied]=useState(false);
   const eps=SEV_EP[s];
   const links=eps.map((_,k)=>`https://dl.rollvana.com/severance/s0${s}/${ver==="dub"?"dub":"sub"}/${q}/Severance.S0${s}E${String(k+1).padStart(2,"0")}.${q}.${ver==="dub"?"FaDub":"FaSub"}.mkv`).join("\n");
   const size=t.dl[ver].find(r=>r[0]===q)[2]*eps.length;
@@ -1102,8 +1103,8 @@ function App(){
             ${t.kind==="series"&&t.next&&html`<div class="nextep"><span class="lbl">قسمت بعد<b>فصل ${fa(t.next.s)}، قسمت ${fa(t.next.e)}</b></span><${Countdown} sec=${t.next.in}/></div>`}
           </div>`}
           ${!t.few&&html`<${Audience} key=${t.s+prog} t=${t} prog=${prog}/>`}</div>`}
-          ${t.kind==="series"&&html`<${Chap} icon="cEps" id="s-eps" title="قسمت‌ها" sub="هر قسمت جدا، یا کل فصل یک‌جا"><${Episodes} t=${t} prog=${prog} access=${acc} onOpen=${(s,e)=>setEp([s,e])} onSeason=${s=>setSeason(s)} onTrailer=${(s,e)=>setSt(x=>({...x,eptr:[s,e]}))}/></${Chap}>`}
-          ${t.kind==="series"&&html`<${Chap} id="s-dl" title="دانلود" sub="یک قسمت یا کل فصل، دوبله یا زیرنویس" icon="cDl"><${SeriesDl} t=${t} access=${acc} onSeason=${s=>setSeason(s)}/></${Chap}>`}
+          ${t.kind==="series"&&html`<${Chap} icon="cEps" id="s-eps" title="قسمت‌ها" sub="هر قسمت را آنلاین ببینید"><${Episodes} t=${t} prog=${prog} access=${acc} onOpen=${(s,e)=>setEp([s,e])} onTrailer=${(s,e)=>setSt(x=>({...x,eptr:[s,e]}))}/></${Chap}>`}
+          ${t.kind==="series"&&html`<${Chap} id="s-dl" title="دانلود" sub="فصل، بعد کیفیت، بعد قسمت" icon="cDl"><${SeriesDl} t=${t} access=${acc} onSeason=${(s,q,v)=>setSeason({s,q,v})}/></${Chap}>`}
           ${t.kind==="film"&&html`<${Chap} icon="cDl" id="s-dl" title="دانلود" sub="دوبله یا زیرنویس، در چهار کیفیت"><${Downloads} t=${t} access=${acc} title=""/></${Chap}>`}
           ${t.trs.length>0&&html`<${Chap} icon="cTr" id="s-tr" title="تریلر"><${Trailers} key=${t.s} t=${t}/></${Chap}>`}
           <${Chap} icon="info" id="s-info" title="مشخصات"><${Specs} t=${t}/></${Chap}>
@@ -1120,7 +1121,7 @@ function App(){
     </${AnimatePresence}>
     <${AnimatePresence}>
       ${ep&&!st.load&&t.kind==="series"&&html`<${EpisodeSheet} key="ep" t=${t} s=${ep[0]} e=${ep[1]} access=${acc} prog=${prog} onClose=${()=>setEp(null)} onGo=${(s,e)=>setEp([s,e])}/>`}
-      ${season&&html`<${SeasonSheet} key="ss" t=${t} s=${season} access=${acc} onClose=${()=>setSeason(null)}/>`}
+      ${season&&html`<${SeasonSheet} key="ss" t=${t} s=${season.s} q0=${season.q} v0=${season.v} access=${acc} onClose=${()=>setSeason(null)}/>`}
       ${st.report!=="off"&&!st.load&&html`<${ReportSheet} key=${"rp"+st.kind+st.repId} t=${t} id=${st.repId} step=${st.report} onClose=${()=>setSt(s=>({...s,report:"off"}))} onSend=${()=>setSt(s=>({...s,report:"done",done:{...s.done,[s.repId]:1}}))}/>`}
     </${AnimatePresence}>
     <${AnimatePresence}>
