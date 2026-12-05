@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1205b7">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1205b8">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -405,7 +405,7 @@ function Countdown({sec}){
 function MainBtn({t,access,prog,reduced}){
   let label,p=null,left=null;
   if(access==="nosub")label="خرید اشتراک برای تماشا";
-  else if(prog){label=t.kind==="film"?"ادامه تماشا":"ادامه‌ی فصل "+fa(t.progress.s)+"، قسمت "+fa(t.progress.e);p=t.progress.p;left=t.progress.leftLong}
+  else if(prog){label=t.kind==="film"?"ادامه تماشا":"ادامه فصل "+fa(t.progress.s)+"، قسمت "+fa(t.progress.e);p=t.progress.p;left=t.progress.leftLong}
   else label=t.kind==="film"?"تماشا":"تماشای آنلاین";
   const toEps=t.kind==="series"&&!prog&&access!=="nosub";
   return html`<${motion.a} href="#" class=${"cta play2 csm"+(p!=null?" resume":"")} onClick=${toEps?(e=>{e.preventDefault();dispatchEvent(new CustomEvent("rv-spy",{detail:"s-eps"}))}):undefined} whileTap=${{scale:.97}} transition=${SPR} aria-label=${p!=null?label+"، "+left:label}>
@@ -872,11 +872,12 @@ const KC={
 "fallout":{syn:"دویست سال بعد از جنگ هسته‌ای، دختری از پناهگاه زیرزمینی بیرون می‌آید و با دنیای وحشی بیرون روبه‌رو می‌شود.",en:"Fallout",y:2024,g:"علمی‌تخیلی، اکشن",ss:"فصل ۱ · قسمت ۸",imdb:"8.3",b:"دوبله",why:"زندگی پشت درهای بسته"},
 "shogun":{syn:"ژاپن سال ۱۶۰۰؛ دریانوردی انگلیسی در میان جنگ قدرت اربابان گرفتار می‌شود و به ابزار لرد توراناگا بدل می‌شود.",en:"Shōgun",y:2024,g:"تاریخی، درام",ss:"فصل ۱ · قسمت ۱۰",imdb:"8.6",b:"دوبله",why:"بازی قدرت"},
 "slow-horses":{syn:"گروهی از مأموران اخراجی MI5 زیر دست رئیسی بدعنق، ناخواسته وسط پرونده‌های خطرناک می‌افتند.",en:"Slow Horses",y:2022,g:"جاسوسی، درام",ss:"فصل ۴ · قسمت ۶",imdb:"8.3",b:"زیرنویس",why:"از همین شبکه"},
-"the-bear":{syn:"آشپزی جوان از دنیای رستوران‌های لوکس به شیکاگو برمی‌گردد تا ساندویچ‌فروشی آشفته‌ی خانوادگی را سرپا کند.",en:"The Bear",y:2022,g:"درام، کمدی",ss:"فصل ۳ · قسمت ۱۰",imdb:"8.5",b:"زیرنویس",why:"محل کاری که نفس را می‌بُرد"}};
+"the-bear":{syn:"آشپزی جوان از دنیای رستوران‌های لوکس به شیکاگو برمی‌گردد تا ساندویچ‌فروشی آشفته‌ی خانوادگی را سرپا کند.",en:"The Bear",y:2022,g:"درام، کمدی",ss:"فصل ۳ · قسمت ۱۰",imdb:"8.5",b:"دوبله و زیرنویس",why:"محل کاری که نفس را می‌بُرد"}};
 const HSTAR=html`<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg>`;
 const HSW=t=>t.split(" ").map((x,j,a)=>html`<span class="w" style=${{"--j":j}}>${x}${j<a.length-1?" ":""}</span>`);
 function HLang({b}){return /دوبله/.test(b)&&/زیرنویس/.test(b)?html`<span class="bdg cbdg duo" aria-label="دوبله و زیرنویس فارسی"><span>دوبله</span><i class="pl">+</i><span>زیرنویس</span></span>`:html`<span class="bdg cbdg">${b}</span>`}
 function HScore({v}){return html`<span class="scr" aria-label=${"امتیاز IMDb "+v+" از 10"}><bdi class="sx" dir="ltr">${HSTAR}<span class="sv"><b>${v}</b><small>/10</small></span></bdi></span>`}
+const WIDE=new Set(["slow-horses","the-bear","the-white-lotus","severance","star-wars-andor","the-penguin","house-of-the-dragon","squid-game","wednesday"]);
 function Posters({title,items,cur}){
   const L=items.map(x=>Array.isArray(x)?x[0]:x).filter(k=>KC[k]&&k!==cur&&(cur||k!=="dune-part-one")).slice(0,5);
   return html`<section class=${"sec wide"+(cur?" kfr":"")}>${title&&html`<h2>${title}</h2>`}<div class="posters kcs rvh">${L.map(k=>{const c={s:k,...KC[k]};const me=k===cur;
@@ -886,6 +887,13 @@ function Posters({title,items,cur}){
         ${c.syn&&!me&&html`<div class="ov"><p class="csyn">${HSW(c.syn)}</p></div>`}</div>
     </${motion.div}>
     <span class="ept cbt cfl"><b dir="ltr">${c.en}</b>${(c.y||c.g)&&html`<small>${c.g&&html`<span class="cgn">${c.g}</span>`}${c.y&&html`<span class="cyy" dir="ltr">${c.y}</span>`}</small>`}</span>`;
+    if(c.ss&&!me)return html`<${motion.a} href="#" class="epc" key=${k} initial="r" animate="r" whileHover="h" whileTap=${{scale:.98}} aria-label=${c.en+"، "+c.ss}>
+    <${motion.span} class="epi" variants=${{r:{y:0},h:{y:-6}}} transition=${SPR}>
+      <${motion.img} src=${M((WIDE.has(k)?"w-":"b-")+k+".jpg")} alt="" variants=${{r:{scale:1},h:{scale:1.04}}} transition=${{duration:.6,ease:EASE}}/><span class="cbl" aria-hidden="true"><img src=${M((WIDE.has(k)?"w-":"b-")+k+".jpg")} alt="" loading="lazy"/></span>
+      <span class="ctr"><${HLang} b=${c.b}/></span><span class="ctl">${c.imdb&&html`<span class="cscore"><${HScore} v=${c.imdb}/></span>`}</span>
+      <span class="epov in"><span class="ept epg"><span class="etl"><b dir="ltr">${c.en}</b><i class="dot2"></i><span class="eyy" dir="ltr">${c.y}</span></span><em class="num">${c.ss}</em><small><span>${c.g}</span></small></span>${c.syn&&html`<p class="csyn">${HSW(c.syn)}</p>`}</span>
+    </${motion.span}>
+  </${motion.a}>`;
     return me?html`<${motion.div} class="card me" key=${k} aria-current="page" initial="r" animate="r">${In}</${motion.div}>`:html`<${motion.a} href="#" class="card" key=${k} initial="r" animate="r" whileHover="h" whileTap=${{scale:.97}}>${In}</${motion.a}>`})}</div></section>`;
 }
 

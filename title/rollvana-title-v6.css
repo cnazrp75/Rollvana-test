@@ -972,11 +972,123 @@ html.gold body .sspm{display:grid;gap:4px}
 html.gold body .sspm button span{margin-inline-end:6px}
 @media (min-width:1024px){html.gold body .dlf .dq7.sdq li{grid-template-columns:240px max-content minmax(0,1fr) auto!important;column-gap:24px!important}}
 html.gold body .dlf .dq7 .sdqo li{margin-inline:0!important}
-html.gold body .eplast{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border:0;border-radius:var(--rv-r-ctl);background:var(--rv-light);color:var(--rv-on-light);font-size:12.5px;font-weight:600;white-space:nowrap;cursor:pointer;transition:transform .15s}
+html.gold body .eplast{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border:0;border-radius:var(--rv-r-ctl);background:var(--rv-light);color:var(--rv-on-light);font-size:12px;font-weight:500;white-space:nowrap;cursor:pointer;transition:transform .15s}
 html.gold body .eplast:active{transform:scale(.97)}
-html.gold body .eplast .i{width:12px;height:12px;fill:currentColor}
+html.gold body .eplast .i{width:11px;height:11px;fill:currentColor}
 @media (max-width:379px){html.gold body .eplast{padding:0 10px;font-size:12px;gap:5px}}
 @media (max-width:379px){html.gold body .eplast .elw{display:none}}
 html.gold body .epupd{display:flex;align-items:center;gap:7px;margin:0 0 12px;font-size:12.5px;line-height:20px;color:rgba(242,239,248,.55)}
 html.gold body .epupd .i{flex:none;width:16px;height:16px;color:var(--acc)}
 html.gold body .epupd b{font-weight:500;color:rgba(242,239,248,.85)}
+html.gold body :is(.eph2,.sdlh4) .sspb{height:32px;padding:0 11px;gap:6px;font-size:12px;font-weight:500}
+html.gold body :is(.eph2,.sdlh4) .sspb small{font-size:11px}
+html.gold body :is(.eph2,.sdlh4) .sspb .i{width:13px;height:13px}
+html.gold body .posters .epc .csyn{display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; margin: 0px; max-height: 0px; opacity: 0; font-size: var(--fs-12-5); line-height: 1.75; color: var(--fill-850); --motion: max-height grow,opacity swing,margin grow;}
+@media (min-width: 1024px){html.gold body .posters .epc .csyn{font-size: var(--fs-13);}}
+@media (hover: none){html.gold body .posters .epc .csyn{display: none;}}
+html.gold body .posters .epc{flex: 0 0 auto; width: calc(100vw - var(--pad) - 30px); display: flex; flex-direction: column; gap: 12px; scroll-snap-align: start; color: var(--ink-1); border-radius: var(--r-14); outline: none;}
+html.gold body .posters .epc:focus-visible .epi{box-shadow: var(--ring);}
+html.gold body .posters .epi{position: relative; display: block; aspect-ratio: 16 / 10; border-radius: var(--r-14); overflow: hidden; background: var(--bg-up); box-shadow: inset 0 0 0 1px var(--fill-080);}
+html.gold body .posters .epi img{position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; display: block;}
+html.gold body .posters .epi::before{content: ""; position: absolute; inset: 0px 0px auto; height: 34%; z-index: 1; pointer-events: none; background: linear-gradient(rgba(5, 5, 6, 0.5), rgba(5, 5, 6, 0.3) 40%, rgba(5, 5, 6, 0.1) 75%, rgba(5, 5, 6, 0));}
+html.gold body .posters .epi .ctl,html.gold body .posters .epi .ctr{z-index: 2;}
+html.gold body .posters .epc .ept{display: flex; flex-direction: column; gap: 4px; padding: 0px 2px;}
+html.gold body .posters .epc .ept b{font-size: var(--fs-16); font-weight: var(--w-heavy); line-height: 1.35; text-align: right; letter-spacing: -0.005em;}
+html.gold body .posters .epc .ept em{font-style: normal; font-size: var(--fs-13); font-weight: var(--w-bold); color: var(--light-hi);}
+html.gold body .posters .epc .ept small{display: flex; align-items: center; gap: 7px; font-size: var(--fs-12-5); color: var(--ink-3);}
+html.gold body .posters .epc .ept small .dot2{width: 3px; height: 3px; border-radius: 50%; background: var(--ink-4); display: inline-block;}
+@media (min-width: 1024px){html.gold body .posters .epc{width: 468px;}}
+@media (min-width: 1024px){html.gold body .posters .epc .ept b{font-size: var(--fs-17);}}
+@media (min-width: 1024px){html.gold body .posters .epc .ept em{font-size: var(--fs-13-5);}}
+@media (min-width: 1024px){html.gold body .posters .epc .ept small{font-size: var(--fs-13);}}
+html.gold body .posters .epi{user-select: none;}
+html.gold body .posters .epi img{-webkit-user-drag: none; user-select: none;}
+html.gold body .posters .epi .ctl,html.gold body .posters .epi .ctr{z-index: 3; pointer-events: none;}
+html.gold body .posters .epc.sum .csum{opacity: 1; visibility: visible; transform: none; transition: opacity .22s var(--e-out),transform .28s var(--e-out),visibility 0s;}
+@media (hover: hover){html.gold body .posters .epc:hover .csum,html.gold body .posters .epc:focus-within .csum{opacity: 1; visibility: visible; transform: none; transition: opacity .22s var(--e-out) .12s,transform .28s var(--e-out) .12s,visibility 0s .12s;}}
+html.gold body .posters .epc .csum p{-webkit-line-clamp: 3;}
+@media (prefers-reduced-motion: reduce){html.gold body .posters .epc.sum .csum{transition: opacity 0.15s linear, visibility; transform: none !important;}}
+html.gold body .posters .epc{width: 272px !important; gap: 0px !important;}
+html.gold body .posters .epi{aspect-ratio: 16 / 9 !important;}
+html.gold body .posters .epi::after{content: ""; position: absolute; inset: 0px; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(5, 5, 6, 0.8) 0px, rgba(5, 5, 6, 0.6) 24%, rgba(5, 5, 6, 0.26) 46%, rgba(5, 5, 6, 0) 64%);}
+html.gold body .posters .epi .ept{position: absolute; inset: auto 0px 0px; z-index: 3; pointer-events: none; padding: 0px 12px 11px; gap: 2px;}
+html.gold body .posters .epi .ept b{font-size: var(--fs-14); font-weight: var(--w-heavy); line-height: 1.35; color: rgb(255, 255, 255); text-shadow: rgba(0, 0, 0, 0.55) 0px 1px 2px;}
+html.gold body .posters .epi .ept em{font-size: var(--fs-12); font-weight: var(--w-bold); color: var(--gold); text-shadow: rgba(0, 0, 0, 0.55) 0px 1px 2px;}
+html.gold body .posters .epi .ept small{font-size: var(--fs-11-5); color: var(--fill-720); gap: 6px;}
+html.gold body .posters .epi .ept small .dot2{background: var(--fill-500);}
+@media (min-width: 1024px){html.gold body .posters .epc{width: 360px !important;}}
+@media (min-width: 1024px){html.gold body .posters .epi .ept{padding: 0px 14px 13px;}}
+@media (min-width: 1024px){html.gold body .posters .epi .ept b{font-size: var(--fs-15-5);}}
+@media (min-width: 1024px){html.gold body .posters .epi .ept em{font-size: var(--fs-12-5);}}
+@media (min-width: 1024px){html.gold body .posters .epi .ept small{font-size: var(--fs-12);}}
+html.gold body .posters .epc .cbdg.two{height: auto !important; padding: 4px 8px !important; border-radius: 9px !important;}
+html.gold body .posters .epc .ept em,html.gold body .posters .epi .ept em{color: var(--gold) !important;}
+html.gold body .posters .epov{position: absolute; inset: 0px; z-index: 2; display: flex; align-items: flex-end; padding: 12px 14px; pointer-events: none; background: linear-gradient(to top,color-mix(in srgb,var(--night-0) 94%,transparent) 0,color-mix(in srgb,var(--night-0) 78%,transparent) 45%,transparent 100%); opacity: 0; transition: opacity .25s var(--e-out);}
+html.gold body .posters .epov .csyn{color: var(--fill-850);}
+html.gold body .posters .epc:hover .epov,html.gold body .posters .epc:focus-visible .epov{opacity: 1;}
+html.gold body .posters .epc:hover .epov .csyn,html.gold body .posters .epc:focus-visible .epov .csyn{max-height: 92px; opacity: 1;}
+@media (hover: none){html.gold body .posters .epov{display: none;}}
+html.gold body .posters .epc .ctr .cbdg{height: 24px !important; padding: 0px 10px !important; font-size: var(--fs-11-5) !important; border-radius: var(--r-pill) !important; background: color-mix(in srgb,var(--night-1) 50%,transparent) !important; box-shadow: rgba(255, 255, 255, 0.18) 0px 0px 0px 1px inset !important; backdrop-filter: blur(12px) !important;}
+html.gold body .posters .epc .ctr .cbdg.two{height: auto !important; padding: 4px 8px !important; border-radius: 9px !important;}
+html.gold body .posters .epc .ept{margin-top: 12px;}
+@media (max-width: 1023px){html.gold body .posters .epc .ctr{top: auto !important; bottom: 8px !important; right: 8px !important;}}
+html.gold body .posters .epc{width: 78vw !important; gap: 0px !important;}
+html.gold body .posters .epc .epi{height: 192px; border-radius: 13px; aspect-ratio: auto !important;}
+html.gold body .posters .epov.in{flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 0px; padding: 14px 14px 12px; background: linear-gradient(to top,color-mix(in srgb,var(--night-0) 94%,transparent) 0,color-mix(in srgb,var(--night-0) 80%,transparent) 20%,color-mix(in srgb,var(--night-0) 50%,transparent) 38%,color-mix(in srgb,var(--night-0) 20%,transparent) 54%,color-mix(in srgb,var(--night-0) 0%,transparent) 70%); opacity: 1 !important; display: flex !important;}
+html.gold body .posters .epov.in .ept{gap: 3px; text-shadow: rgba(0, 0, 0, 0.6) 0px 1px 2px; position: static !important; inset: auto !important; margin: 0px !important; padding: 0px !important;}
+html.gold body .posters .epov.in .ept b{font-size: 15px;}
+html.gold body .posters .epov.in .ept em{font-size: 12px;}
+html.gold body .posters .epov.in .ept small{font-size: 12px;}
+html.gold body .posters .epc:hover .epov.in .csyn,html.gold body .posters .epc:focus-visible .epov.in .csyn{margin-top: 8px;}
+@media (max-width: 1023px){html.gold body .posters .epc .ctr{top: 8px !important; bottom: auto !important; right: 8px !important;}}
+html.gold body .posters .epc .cbdg.duo{flex-direction: row; align-items: center; gap: 4px; white-space: nowrap;}
+html.gold body .posters .epc .cbdg.duo .pl{line-height: 1;}
+html.gold body .posters .epc .ctl .sv small{font-size: 0.72em !important; color: var(--fill-500) !important; font-weight: var(--w-medium) !important;}
+@media (min-width: 1024px){html.gold body .posters .epc{width: 365px !important;}}
+@media (min-width: 1024px){html.gold body .posters .epc .epi{height: 213px;}}
+@media (min-width: 1024px){html.gold body .posters .epov.in{padding: 16px 16px 14px;}}
+@media (min-width: 1024px){html.gold body .posters .epov.in .ept b{font-size: 19px;}}
+html.gold body .posters .epc .cbdg.cbdg{height: 22px !important; min-height: 0px !important; padding: 0px 9px !important; font-size: 10px !important; line-height: 1 !important;}
+html.gold body .posters .epc .ctl{top: 7.25px;}
+@media (max-width: 1023px){html.gold body .posters .epc .ctl{top: 5.25px;}}
+html.gold body .posters .epc .ctl{top: auto !important; bottom: 10px !important; z-index: 4 !important;}
+@media (max-width: 1023px){html.gold body .posters .epc .ctl{bottom: 8px !important;}}
+html.gold body .posters .epc .ctl{transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;}
+html.gold body .posters .epc:hover .ctl,html.gold body .posters .epc:focus-visible .ctl{opacity: 1; transform: none;}
+html.gold body .posters .epc :is(.hdr, main) :is(.hero .klab, .hdr .sub, .hcg, .cwl > .i, .hci, .ept .cmt, .ept em, .cmk, .jzwt small em){color: var(--light) !important;}
+html.gold body .posters .epc .ept.cfl > b{align-self: stretch; text-align: left;}
+html.gold body .posters .epc .ept.cfl > small{justify-content: space-between; align-items: baseline; gap: 10px; align-self: stretch; display: flex !important;}
+html.gold body .posters .epc .ept.cfl > small .cgn{min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+html.gold body .posters .epc .ept.cfl > small .cyy{flex: 0 0 auto; font-variant-numeric: tabular-nums;}
+html.gold body .posters .epov.in .ept.epg{grid-template-columns: auto minmax(0px, 1fr); grid-template-rows: auto auto; column-gap: 14px; align-items: baseline; display: grid !important;}
+html.gold body .posters .epc .ept.epg > .etl{grid-area: 1 / 2; justify-self: end; max-width: 100%; display: flex; direction: ltr; align-items: center; gap: 7px; min-width: 0px;}
+html.gold body .posters .epc .ept.epg > .etl > b{min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+html.gold body .posters .epc .ept.epg .eyy{flex: 0 0 auto; font-size: 13px; color: rgba(242, 239, 248, 0.5);}
+html.gold body .posters .epc .ept.epg .dot2{flex: 0 0 auto; background: rgba(242, 239, 248, 0.5) !important;}
+html.gold body .posters .epov.in{position: absolute !important; inset: 0px 0px -2px !important; padding-bottom: 16px !important;}
+@media (max-width: 1023px){html.gold body .posters .epov.in{padding-bottom: 14px !important;}}
+html.gold body .posters .epc .epi{background: var(--night-0);}
+html.gold body .posters .epc .ept.epg > em{position: absolute; top: 10px; left: 10px; right: auto; height: 22px; padding: 0px 9px; box-sizing: border-box; display: flex; align-items: center; white-space: nowrap; border-radius: var(--r-tag,6px); background: rgba(20, 20, 22, 0.5); box-shadow: none; backdrop-filter: blur(12px); margin: 0px !important; font-size: 11px !important;}
+@media (max-width: 1023px){html.gold body .posters .epc .ept.epg > em{top: 8px; left: 8px; height: 20px; padding: 0px 8px; font-size: 10.5px !important;}}
+html.gold body .posters .epc .ept.epg > small{grid-area: 2 / 1; justify-self: start; white-space: nowrap;}
+@media (max-width: 1023px){html.gold body .posters .epc .ept.epg .eyy{font-size: 12px;}}
+html.gold body .posters .epc .ept.epg > em{font-size: 11px !important;}
+@media (max-width: 1023px){html.gold body .posters .epc .ept.epg > em{font-size: 10.5px !important;}}
+html.gold body .posters :is(.jkf, .jkii, .epc .epi){box-shadow: none !important; position: relative;}
+html.gold body .posters :is(.jkf, .jkii, .epc .epi)::after{content: ""; position: absolute; inset: 0px; border-radius: inherit; box-shadow: rgba(255, 255, 255, 0.09) 0px 0px 0px 1px inset; pointer-events: none; z-index: 3; transition: box-shadow 0.2s ease-out;}
+html.gold body .posters .epc :is(.epov, .ept, .ept *){text-shadow: none !important;}
+html.gold body .posters .epc:hover .cbl,html.gold body .posters .epc:focus-visible .cbl{opacity: 1; transition: opacity 0.24s ease-out;}
+html.gold body .posters .epc .epov{z-index: 2;}
+html.gold body .posters .epc .epov .csyn.csyn{left: 16px; right: 16px; top: calc(50% - 14px); transform: translateY(-50%); overflow: hidden; visibility: hidden; text-align: center; font-size: 13px; line-height: 1.85; color: rgba(242, 239, 248, 0.94); pointer-events: none; display: block !important; position: absolute !important; margin: 0px !important; max-height: calc(9.25em) !important; opacity: 0 !important; -webkit-line-clamp: unset !important; transition: opacity 0.1s ease-in, visibility 0.1s !important;}
+html.gold body .posters .epc .epov .csyn.csyn{max-height: calc(5.55em) !important;}
+html.gold body .posters .epc .csyn .w{display: inline-block; white-space: pre;}
+html.gold body .posters .epc:hover .epov .csyn.csyn,html.gold body .posters .epc:focus-visible .epov .csyn.csyn{visibility: visible; opacity: 1 !important; transition: none !important;}
+html.gold body .posters .epc:hover .csyn .w,html.gold body .posters .epc:focus-visible .csyn .w{animation-duration: ; animation-timing-function: ; animation-iteration-count: ; animation-direction: ; animation-fill-mode: ; animation-play-state: ; animation-name: ; animation-timeline: ; animation-range-start: ; animation-range-end: ; animation-delay: calc(90ms + var(--j) * 6ms);}
+@media (prefers-reduced-motion: reduce){html.gold body .posters .epc .csyn .w{animation: auto ease 0s 1 normal none running none !important;}}
+html.gold body .posters .epc .epi::before,html.gold body .posters .epc .epi::after{display: none;}
+html.gold body .posters .epc{user-select: none;}
+@media (max-width: 1023px){html.gold body .posters .epc .cbdg.cbdg{height: 20px !important; padding: 0px 8px !important; font-size: 9.5px !important;}}
+html.gold body .posters .epc .cbdg.cbdg.cbdg{border-radius: var(--r-tag) !important;}
+html.gold body .posters .epc .ept.epg{height:auto;background:none}
+@media (min-width:1024px){html.gold body .posters:has(>.epc){display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}}
+html.gold body .dlf .sdlh4 .dlseg .seg2 button{padding:0 11px!important;font-size:12px!important;font-weight:500!important}
