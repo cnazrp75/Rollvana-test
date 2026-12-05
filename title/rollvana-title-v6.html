@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1205b8">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1205b9">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -144,7 +144,7 @@ const SERIES_T={kind:"series",acc:"#3C86B4",s:"severance",en:"Severance",fa:"ج�
   review:{n:6180,date:"۷ آبان",tone:"بیشتر بینندگان ایده و فضای سرد سریال را ستوده‌اند و فصل دوم را تاریک‌تر اما جسورتر از فصل اول دانسته‌اند.",
     pos:["فضای سرد و طراحی منحصربه‌فرد دفتر","بازی آدام اسکات و بریت لوئر","معماهایی که مخاطب را تا آخر نگه می‌دارد"],
     neg:["ریتم کند چند قسمت میانی","پاسخ‌های کم به سؤال‌های اصلی","فاصله‌ی طولانی میان فصل‌ها"]},
-  music:[["Main Title Theme","Theodore Shapiro","ف۱ ق۱","تیتراژ آغاز"],["Defiant Jazz","Theodore Shapiro","ف۱ ق۷","رقص بخش ام‌دی‌آر"],["Kier, Chosen","Theodore Shapiro","ف۲ ق۴","سفر به دره‌ی وو"]],
+  music:[["Main Titles", "Theodore Shapiro", "۱:۲۰", "", 1], ["Labor Of Love", "Theodore Shapiro", "۲:۰۴", "", 1], ["Kimono Hallway", "Theodore Shapiro", "۴:۲۶", "", 1], ["Hall Of Eagans", "Theodore Shapiro", "۲:۱۸", "", 1], ["Note To Self", "Theodore Shapiro", "۲:۰۴", "", 1], ["Tokens", "Theodore Shapiro", "۱:۴۷", "", 1], ["Expiration Date", "Theodore Shapiro", "۴:۲۹", "", 1], ["Still Vibrating", "Theodore Shapiro", "۱:۴۹", "", 1], ["Tree Of Life", "Theodore Shapiro", "۳:۰۱", "", 1], ["Done For The Night", "Theodore Shapiro", "۲:۳۸", "", 1], ["Secret Places", "Theodore Shapiro", "۳:۲۴", "", 1], ["Interdepartmental", "Theodore Shapiro", "۱:۲۱", "", 1], ["After Hours", "Theodore Shapiro", "۳:۵۷", "", 1], ["Batter Up", "Theodore Shapiro", "۲:۴۲", "", 1], ["Safely Situated", "Theodore Shapiro", "۲:۱۰", "", 1], ["The Four Tempers", "Theodore Shapiro", "۲:۱۲", "", 1], ["That Innie", "Theodore Shapiro", "۵:۲۵", "", 1], ["Cobel At Lumon", "Theodore Shapiro", "۱:۲۳", "", 1], ["Alive", "Theodore Shapiro", "۲:۵۱", "", 1], ["The Ballad of Ambrose and Gunnel", "Theodore Shapiro", "۴:۲۷", "", 2], ["Elevator Down", "Theodore Shapiro", "۲:۵۱", "", 2], ["Head Fake", "Theodore Shapiro", "۲:۰۲", "", 2], ["Visitation Suite", "Theodore Shapiro", "۱:۳۰", "", 2], ["Something About Gemma", "Theodore Shapiro", "۱:۵۰", "", 2], ["The Fourth Appendix", "Theodore Shapiro", "۴:۵۴", "", 2], ["Beast With Two Backs", "Theodore Shapiro", "۴:۴۸", "", 2], ["The Eternal Dark", "Theodore Shapiro", "۵:۳۶", "", 2], ["Morning Routine", "Theodore Shapiro", "۲:۳۶", "", 2], ["Salt's Neck", "Theodore Shapiro", "۲:۳۶", "", 2], ["Beginnings", "Theodore Shapiro", "۳:۲۱", "", 2], ["Three's a Crowd", "Theodore Shapiro", "۳:۰۷", "", 2], ["Trains Running", "Theodore Shapiro", "۵:۰۳", "", 2], ["The Equator", "Theodore Shapiro", "۳:۴۹", "", 2], ["Knock Down Drag Out", "Theodore Shapiro", "۴:۲۰", "", 2], ["Together Again", "Theodore Shapiro", "۲:۴۱", "", 2], ["Escape", "Theodore Shapiro", "۳:۳۱", "", 2], ["Entering Lumon (ODESZA Severance Remix)", "Theodore Shapiro", "۲:۱۱", "", 2]],
   dl:{dub:[["1080p","Full HD",1.6],["720p","HD",0.8],["480p","SD",0.38]],sub:[["1080p","Full HD",1.5],["720p","HD",0.75],["480p","SD",0.35]]},
   nextSeason:{s:3,d:"۲۵ اردیبهشت ۱۴۰۶"},
   similar:["the-last-of-us","fallout","shogun","slow-horses","the-bear","the-white-lotus"]};
@@ -744,16 +744,19 @@ function SeriesDl({t,access,onSeason}){
       <span class="dfm"><span class="num">هر قسمت حدود ${gb(sz)}</span></span><span class="dfx"><span><bdi dir="ltr">${(DLX[qq]||[])[2]}</bdi></span><span>${(DLX[qq]||[])[1]}</span><span>${v==="dub"?"Dual Audio":"SoftSub"}</span></span>
       <span class="dqgw"><button class="dqg sdqb" aria-expanded=${on} aria-label=${"قسمت‌های فصل "+fa(s)+" با کیفیت "+qq} onClick=${()=>setQ(on?null:qq)}><span>قسمت‌ها</span><${I} n="chev"/></button></span>
       <${AnimatePresence} initial=${false}>${on&&html`<${motion.div} key="e" class="sdqe" initial=${{height:0,opacity:0}} animate=${{height:"auto",opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:.42,ease:EASE}}>
-        <ol class="sdqo">${eps.map((x,k)=>html`<${motion.li} key=${k} class=${cur===k+1?"cur":""} initial=${{opacity:0,y:-6}} animate=${{opacity:1,y:0}} transition=${{duration:.3,delay:.06+Math.min(k,10)*.03,ease:EASE}}><span class="num n">${fa(k+1)}</span><span class="ent"><b>${x[0]}</b><small class="num">${gb(sz*pn(x[2])/50)}</small></span><a href="#" class="sdqd" aria-label=${"دانلود قسمت "+fa(k+1)+" "+qq} aria-disabled=${lock} onClick=${e=>e.preventDefault()}><${I} n="dl"/></a></${motion.li}>`)}</ol>
+        <ol class="sdqo">${eps.map((x,k)=>html`<${motion.li} key=${k} class=${cur===k+1?"cur":""} initial=${{opacity:0,y:-6}} animate=${{opacity:1,y:0}} transition=${{duration:.3,delay:.06+Math.min(k,10)*.03,ease:EASE}}><span class="num n">${fa(k+1)}</span><span class="ent"><b>${x[0]}</b><small class="num">${gb(sz*pn(x[2])/50)}</small></span><${motion.button} class="dqg sdqd2" aria-label=${"دانلود قسمت "+fa(k+1)+" "+qq} disabled=${lock} whileTap=${{scale:.94}}><${I} n="dl"/><span>دانلود</span></${motion.button}></${motion.li}>`)}</ol>
         <button class="sdqa" disabled=${lock} onClick=${()=>onSeason(s,qq,v)}><${I} n="dl"/>لینک‌های کل فصل ${fa(s)} با همین کیفیت</button>
       </${motion.div}>`}</${AnimatePresence}>
     </li>`})}</${motion.ul}></${AnimatePresence}>
+    ${rows.some(([q])=>/10-bit/.test((DLSPEC[q]||[])[1]||""))&&html`<p class="dfn"><${I} n="info"/><span>نسخه‌های <bdi dir="ltr">10-bit</bdi> عمق رنگ بیشتر و تصویر شفاف‌تری دارند.</span></p>`}
     ${lock&&html`<div class="lock"><${I} n="lock"/><p>${access==="guest"?"برای دانلود اول وارد حساب‌تان شوید.":"دانلود با اشتراک فعال است."}</p><a href="#" class="cta">${access==="guest"?"ورود":"خرید اشتراک"}</a></div>`}
     </div>
   </section>`;
 }
 
 function Music({t}){
+  const ser=t.music.some(x=>x[4]);const [ms,setMs]=useState(t.progress?t.progress.s:1);const [dir,setDir]=useState(1);const [more,setMore]=useState(false);
+  const all=ser?t.music.filter(x=>x[4]===ms):t.music;const list=ser&&!more?all.slice(0,6):all;
   const [a,setA]=useState(0);const [got,setGot]=useState({});const en=x=>String(x).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
   const m=en(t.rt).match(/(\d+)\D+(\d+)/);const tot=t.kind==="film"&&m?(+m[1]*60+ +m[2])*60:0;
   const pos=at=>{const x=en(at).split(":").map(Number);return x.length===3&&tot?(x[0]*3600+x[1]*60+x[2])/tot*100:0};
@@ -761,9 +764,11 @@ function Music({t}){
     <div class="mu8h"><div class="mu8c"><i class="mu8d"></i><img src=${M("p5-"+t.s+".jpg")} alt=""/></div>
       <div class="mu8t"><small>موسیقی متن</small><b dir="ltr">${t.music[0][1]}</b><span class="num">${fa(t.music.length)} قطعه</span></div></div>
     ${tot>0&&html`<div class="mu8l" aria-hidden="true">${t.music.map((x,k)=>html`<i key=${k} class=${k===a?"on":""} style=${{insetInlineStart:pos(x[2])+"%"}}></i>`)}<span>شروع فیلم</span><span>پایان</span></div>`}
-    <ol class="mu8o">${t.music.map(([n,ar,at,sc],k)=>html`<li key=${k} class=${k===a?"on":""}>
-      <button class="mu8r" aria-pressed=${k===a} onClick=${()=>setA(k)}><span class="num mu8a">${at}</span><span class="mu8x"><b dir="ltr">${n}</b><small>${sc}</small></span></button>
-      <${motion.a} class=${"mu8g"+(got[k]?" got":"")} onClick=${e=>{e.preventDefault();setGot(g=>({...g,[k]:1}))}} href=${"https://dl.rollvana.com/music/"+encodeURIComponent(n)+".mp3"} download whileTap=${{scale:.92}} aria-label=${"دانلود "+n}><${I} n="dl"/></${motion.a}></li>`)}</ol>
+    ${ser&&html`<div class="mu8s"><${SeasonPick} val=${ms} set=${x=>{if(x===ms)return;setDir(x>ms?1:-1);setMs(x);setMore(false);setA(0)}}/></div>`}
+    <${AnimatePresence} mode="wait" initial=${false} custom=${dir}><${motion.ol} key=${ms} class="mu8o" custom=${dir} variants=${DLV} initial="in" animate="on" exit="out"><${AnimatePresence} initial=${false}>${list.map(([n,ar,at,sc],k)=>html`<${motion.li} key=${n} class=${k===a?"on":""} style=${{overflow:"hidden"}} initial=${{opacity:0,height:0}} animate=${{opacity:1,height:"auto",transition:{duration:.36,delay:Math.max(0,k-6)*.03,ease:EASE}}} exit=${{opacity:0,height:0,transition:{duration:.3,delay:Math.max(0,list.length-1-k)*.015,ease:EASE}}}>
+      <button class="mu8r" aria-pressed=${k===a} onClick=${()=>setA(k)}><span class="num mu8a">${at}</span><span class="mu8x"><b dir="ltr">${n}</b>${sc&&html`<small>${sc}</small>`}</span></button>
+      <${motion.a} class="mu8g" onClick=${e=>{e.preventDefault();setGot(g=>({...g,[ms+n]:1}))}} href=${"https://dl.rollvana.com/music/"+encodeURIComponent(n)+".mp3"} download whileTap=${{scale:.92}} aria-label=${"دانلود "+n}><${I} n="dl"/></${motion.a}></${motion.li}>`)}</${AnimatePresence}></${motion.ol}></${AnimatePresence}>
+    ${ser&&all.length>6&&html`<button class="mu8m" aria-expanded=${more} onClick=${()=>setMore(m=>!m)}><span>${more?"بستن":"همه‌ی "+fa(all.length)+" قطعه‌ی فصل "+fa(ms)}</span><${I} n="chev"/></button>`}
   </section>`;
 }
 
@@ -1002,9 +1007,7 @@ function SeasonSheet({t,s,access,onClose,q0,v0}){
   return html`<${Sheet} onClose=${onClose} label="دانلود کل فصل">
     <div class="in" style=${{paddingTop:8}}>
       <h3><em>${t.fa}</em>دانلود کل فصل ${fa(s)}</h3>
-      <div class="meta2">${fa(eps.length)} قسمت · مجموع حدود <${Size} v=${size}/></div>
-      <h4>زبان</h4><div class="svr">${[["sub","زبان اصلی + زیرنویس"],["dub","دوبله‌ی فارسی"]].map(([k,l])=>html`<button key=${k} aria-pressed=${ver===k} onClick=${()=>{setVer(k);if(!t.dl[k].some(r=>r[0]===q))setQ(t.dl[k][0][0])}}>${l}</button>`)}</div>
-      <h4>کیفیت</h4><div class="sqs">${t.dl[ver].map(([k,,sz])=>html`<button key=${k} aria-pressed=${q===k} onClick=${()=>setQ(k)}><span class="dfi" data-q=${k} aria-hidden="true"></span><span class="sqt"><b dir="ltr">${k}</b><small>${FIT[k]||""}</small></span><small class="num sqz"><${Size} v=${sz*eps.length}/></small></button>`)}</div>
+      <div class="meta2"><bdi dir="ltr">${q}</bdi> · ${ver==="dub"?"دوبله‌ی فارسی":"زبان اصلی + زیرنویس"} · ${fa(eps.length)} قسمت · حدود <${Size} v=${size}/></div>
       ${lock?html`<div class="guest" style=${{marginTop:22}}><span>${access==="guest"?"برای دانلود اول وارد شوید.":"دانلود با اشتراک فعال است."}</span><a href="#">${access==="guest"?"ورود":"خرید اشتراک"}</a></div>`
       :html`<h4>لینک‌ها برای IDM <small style=${{fontWeight:400,color:"var(--ink-3)"}}>· هر خط یک لینک</small></h4>
       <div class="links" tabIndex="0" aria-label="لیست لینک‌ها">${links}</div>
@@ -1069,12 +1072,12 @@ function App(){
   const SECS=[...(t.kind==="series"?[["s-eps","قسمت‌ها","cEps"]]:[]),["s-dl","دانلود","cDl"],...(t.trs.length?[["s-tr","تریلر","cTr"]]:[]),["s-info","مشخصات","info"],["s-about","بازیگران و عوامل","cAbout"],...(t.music.length?[["s-music","موسیقی","cMusic"]]:[]),["s-more","مشابه","cMore"],["s-cmt","نظرها","cCmt"]];
   const rep={open:id=>setSt(s=>({...s,report:"pick",repId:id})),done:st.done};
   const vote=useVote(t);
-  useEffect(()=>{RVM.accent(t.acc)},[t.acc]);
+  useEffect(()=>{RVM.accent(getComputedStyle(document.documentElement).getPropertyValue("--rv-light").trim()||"#F5C451")},[]);
   const sp={on:!!st.spoil,set:v=>setSt(s=>({...s,spoil:v?1:0})),rev,reveal:k=>setRev(r=>({...r,[k]:1}))};
   return html`<${Spoil.Provider} value=${sp}>
     <${Header} user=${st.access!=="guest"} desk=${desk} logo=${st.load?null:M("l-"+t.s+".png")} alt=${t.en}/>
     <${AnimatePresence} mode="wait" initial=${false}>
-      <${motion.div} key=${st.load?"sk":st.kind} class="tinted" style=${{"--acc":t.acc,position:"relative"}} initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} transition=${{duration:.3}}>
+      <${motion.div} key=${st.load?"sk":st.kind} class="tinted" style=${{"--acc":"var(--rv-light)",position:"relative"}} initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} transition=${{duration:.3}}>
       ${st.load?html`<${Skel} desk=${desk}/>`:html`
                 <${Top} vote=${vote} t=${t} access=${acc} free=${!!st.free} prog=${prog} desk=${desk} reduced=${reduced} toast=${say} onRate=${()=>dispatchEvent(new CustomEvent("rv-spy",{detail:"s-cmt"}))}/>
         <div class="amb3" aria-hidden="true" style=${{backgroundImage:"url("+M("b-"+t.s+".jpg")+")"}}></div>
@@ -1125,5 +1128,5 @@ ICON.cTr='<rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.2 9.4v
 ReactDOM.createRoot(document.getElementById("app")).render(html`<${App}/>`);
 
 </script>
-<script>addEventListener("click",e=>{const b=e.target.closest(".dqg,.edl1,.ep2mg,.mu8g,.dl7 .dqm button,.sheet a,.sheet button");if(b&&!b.disabled&&!b.classList.contains("sdqb"))b.classList.add("dlhit")},true)</script>
+<script>addEventListener("click",e=>{const b=e.target.closest(".dqg,.edl1,.ep2mg,.mu8g,.dl7 .dqm button,.sheet a,.sheet button");if(b&&!b.disabled&&!b.classList.contains("sdqb")){b.classList.add("dlhit");clearTimeout(b._h);b._h=setTimeout(()=>b.classList.remove("dlhit"),650)}},true)</script>
 </body></html>

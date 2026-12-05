@@ -1083,7 +1083,7 @@ html.gold body .posters .epc .epov .csyn.csyn{left: 16px; right: 16px; top: calc
 html.gold body .posters .epc .epov .csyn.csyn{max-height: calc(5.55em) !important;}
 html.gold body .posters .epc .csyn .w{display: inline-block; white-space: pre;}
 html.gold body .posters .epc:hover .epov .csyn.csyn,html.gold body .posters .epc:focus-visible .epov .csyn.csyn{visibility: visible; opacity: 1 !important; transition: none !important;}
-html.gold body .posters .epc:hover .csyn .w,html.gold body .posters .epc:focus-visible .csyn .w{animation-duration: ; animation-timing-function: ; animation-iteration-count: ; animation-direction: ; animation-fill-mode: ; animation-play-state: ; animation-name: ; animation-timeline: ; animation-range-start: ; animation-range-end: ; animation-delay: calc(90ms + var(--j) * 6ms);}
+html.gold body .posters .epc:hover .csyn .w,html.gold body .posters .epc:focus-visible .csyn .w{animation:rv-word .4s var(--e-out,cubic-bezier(.22,1,.36,1)) both;animation-delay:calc(90ms + var(--j) * 6ms)}
 @media (prefers-reduced-motion: reduce){html.gold body .posters .epc .csyn .w{animation: auto ease 0s 1 normal none running none !important;}}
 html.gold body .posters .epc .epi::before,html.gold body .posters .epc .epi::after{display: none;}
 html.gold body .posters .epc{user-select: none;}
@@ -1092,3 +1092,17 @@ html.gold body .posters .epc .cbdg.cbdg.cbdg{border-radius: var(--r-tag) !import
 html.gold body .posters .epc .ept.epg{height:auto;background:none}
 @media (min-width:1024px){html.gold body .posters:has(>.epc){display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}}
 html.gold body .dlf .sdlh4 .dlseg .seg2 button{padding:0 11px!important;font-size:12px!important;font-weight:500!important}
+html.gold body :is(.dqg,.edl1,.ep2mg,.mu8g){transition:background-color .35s,color .35s}
+html.gold body .sdqo .sdqd2{flex:none}
+html.gold body .mu8s{margin:16px 0 0}
+html.gold body .mu8s .sspb{height:32px;padding:0 11px;gap:6px;font-size:12px;font-weight:500}
+html.gold body .mu8s .sspb small{font-size:11px}
+html.gold body .mu8s .sspb .i{width:13px;height:13px}
+html.gold body .mu8m{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:40px;margin-top:4px;border:0;border-top:1px solid rgba(255,255,255,.07);background:none;color:var(--ink-2);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+html.gold body .mu8m .i{width:14px;height:14px;transition:transform .3s}
+html.gold body .mu8m[aria-expanded=true] .i{transform:rotate(180deg)}
+@media (min-width:1280px){html.gold body .mu8>.mu8h{grid-row:1 / span 4}html.gold body .mu8>.mu8s,html.gold body .mu8>.mu8m{grid-column:2}html.gold body .mu8>.mu8s{margin-top:0}}
+html.gold body .mu8 .mu8o{overflow:hidden}
+@keyframes rv-word{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html.gold body .sheet .copyall{border-radius:var(--rv-r-ctl);background:var(--rv-light);color:var(--rv-on-light);transition:background-color .2s}
+html.gold body .sheet .copyall:hover{background:var(--rv-light-hi)}
