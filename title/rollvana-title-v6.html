@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1205b3">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1205b4">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -136,7 +136,6 @@ const SERIES_T={kind:"series",acc:"#3C86B4",s:"severance",en:"Severance",fa:"ج�
     pos:["پایان غافلگیرکننده","بازی بریت لوئر در دو نقش هلی و هلنا","فضای برفی، متفاوت با دفتر همیشگی"],
     neg:["شروع کمی کند","چند شوخی که جا نمی‌افتد","سؤال‌هایی که باز هم بی‌جواب می‌ماند"]},lastWatched:{s:2,e:4},
   next:{s:2,e:8,in:2*86400+5*3600+38*60+12},
-  trailers:{"1-1":["تیزر قسمت ۱","۱:۰۸"],"1-5":["تیزر قسمت ۵","۰:۵۲"],"2-1":["تیزر قسمت ۱","۱:۰۴"],"2-3":["تیزر قسمت ۳","۰:۵۸"],"2-6":["تیزر قسمت ۶","۱:۰۱"],"2-7":["تیزر قسمت ۷","۰:۴۹"]},
   rating:{avg:8.8,n:2140},votes:{up:1985,down:155},
   trs:[["تریلر فصل ۲","۲:۲۱","b-severance.jpg"],["تیزر فصل ۲","۱:۰۴","e-sev-2-1.jpg"],["تریلر فصل ۱","۲:۱۰","e-sev-1-1.jpg"]],
   tag:"کار و زندگی، جدا از هم.",tagEn:"There's more to work than life.",tweet:{x:"Severance تنها سریالیه که بعد از هر قسمت ده دقیقه به دیوار نگاه می‌کنم. اون راهروهای سفید از هر هیولایی ترسناک‌ترن.",n:"آرش",d:"هفته‌ی پیش",l:1930,c:176},
@@ -462,28 +461,6 @@ function TrailerModal({t,onClose}){
         <ol class="tml">${t.trs.map(([n,d,img],k)=>html`<li key=${k}><button aria-current=${k===cur} onClick=${()=>setCur(k)}><span class="tmi"><img src=${M(img)} alt=""/>${k===cur?html`<i class="now">در حال پخش</i>`:html`<svg class="i" viewBox="0 0 24 24" dangerouslySetInnerHTML=${{__html:ICON.play}}></svg>`}</span><span class="tmt"><b>${n}</b><small class="num">${d}</small></span></button></li>`)}</ol></div>
     </${motion.div}></${React.Fragment}>`;
 }
-function EpTrailer({t,s,e,onClose}){
-  const v=useRef();const [muted,setMuted]=useState(false);const [paused,setPaused]=useState(false);const [pr,setPr]=useState(0);
-  const [nm,dur]=t.trailers[s+"-"+e];const name=SEV_EP[s][e-1][0];
-  useEffect(()=>{document.body.classList.add("tmopen");return()=>document.body.classList.remove("tmopen")},[]);
-  useEffect(()=>{const k=ev=>{if(ev.key==="Escape")onClose()};addEventListener("keydown",k);document.body.style.overflow="hidden";return()=>{removeEventListener("keydown",k);document.body.style.overflow=""}},[]);
-  useEffect(()=>{const el=v.current;if(!el)return;el.muted=false;el.play().catch(()=>{el.muted=true;setMuted(true);el.play().catch(()=>{})})},[]);
-  useEffect(()=>{const el=v.current;if(el)el.muted=muted},[muted]);
-  useEffect(()=>{const el=v.current;if(!el)return;if(paused)el.pause();else el.play().catch(()=>{})},[paused]);
-  return html`<${React.Fragment}><${motion.div} class="scrim tscrim" onClick=${onClose} initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}}/>
-    <${motion.div} class="tmodal eptm" role="dialog" aria-modal="true" aria-label=${nm+"، "+name} initial=${{opacity:0,scale:.94,y:20}} animate=${{opacity:1,scale:1,y:0}} exit=${{opacity:0,scale:.96}} transition=${{type:"spring",stiffness:300,damping:30}}>
-      <div class="tmh"><span class="epth"><b>${nm}</b><small>فصل ${fa(s)}، قسمت ${fa(e)}: ${name} · <span class="num">${dur}</span></small></span><button class="x" onClick=${onClose} aria-label="بستن"><${I} n="x"/></button></div>
-      <div class="eptv"><video ref=${v} src=${M("t-"+t.s+".mp4")} autoPlay playsInline loop poster=${M("e-sev-"+s+"-"+e+".jpg")} onTimeUpdate=${ev=>{const el=ev.target;if(el.duration)setPr(el.currentTime/el.duration)}} onClick=${()=>setPaused(p=>!p)}></video>
-        <div class="tctl eptc">
-          <${IconToggle} on=${!muted} onClick=${()=>setMuted(m=>!m)} label="پخش صدای تریلر" onLabel="قطع صدای تریلر"
-            paths=${[["M4 9.5h3.5L12 6v12l-4.5-3.5H4z","M4 9.5h3.5L12 6v12l-4.5-3.5H4z"],["M16 9.5l5 5","M16 9a4 4 0 0 1 0 6"],["M21 9.5l-5 5","M18.5 6.5a7.5 7.5 0 0 1 0 11"]]}/>
-          <${IconToggle} on=${paused} onClick=${()=>setPaused(p=>!p)} label="توقف تریلر" onLabel="پخش تریلر"
-            paths=${[["M7 5L10.5 5L10.5 19L7 19Z","M7.5 4.8L19 12L19 12L7.5 19.2Z"],["M13.5 5L17 5L17 19L13.5 19Z","M19 12L19 12L19 12L19 12Z",1]]}/>
-        </div>
-        <span class="eptp" aria-hidden="true"><i style=${{transform:"scaleX("+pr+")"}}></i></span>
-      </div>
-    </${motion.div}></${React.Fragment}>`;
-}
 function Trailers({t}){
   const [go,setGo]=useState(false);const tr=t.trs[0];const fr=M("tf-"+t.s+"-0.jpg");
   return html`<div class="tv9 tv1">
@@ -761,15 +738,15 @@ function SeriesDl({t,access,onSeason}){
     <div class="sdlh4"><${SeasonPick} val=${s} set=${x=>{setS(x);setQ(null)}}/>
       ${hasDub&&html`<div class="dlseg"><${Seg} items=${[["sub",html`<span>زیرنویس</span>`],["dub",html`<span>دوبله</span>`]]} val=${v} set=${x=>{setQ(null);setV(x)}} id="sdlv"/></div>`}</div>
     <div class="dq7w">
-    <ul class="dq7 sdq">${rows.map(([qq,,sz])=>{const [tag,codec]=DLSPEC[qq]||[qq,""];const on=q===qq;return html`<li key=${v+qq} class=${on?"on":""}>
+    <${AnimatePresence} mode="wait" initial=${false} custom=${v==="dub"?-1:1}><${motion.ul} key=${s+v} class="dq7 sdq" custom=${v==="dub"?-1:1} variants=${DLV} initial="in" animate="on" exit="out">${rows.map(([qq,,sz])=>{const [tag,codec]=DLSPEC[qq]||[qq,""];const on=q===qq;return html`<li key=${v+qq} class=${on?"on":""}>
       <span class="dft"><b dir="ltr">${[(DLX[qq]||[])[0],qq,/10-bit/.test(codec)?"10bit":""].filter(Boolean).join(" ")}</b></span>
       <span class="dfm"><span class="num">هر قسمت حدود ${gb(sz)}</span></span><span class="dfx"><span><bdi dir="ltr">${(DLX[qq]||[])[2]}</bdi></span><span>${(DLX[qq]||[])[1]}</span><span>${v==="dub"?"Dual Audio":"SoftSub"}</span></span>
       <span class="dqgw"><button class="dqg sdqb" aria-expanded=${on} aria-label=${"قسمت‌های فصل "+fa(s)+" با کیفیت "+qq} onClick=${()=>setQ(on?null:qq)}><span>قسمت‌ها</span><${I} n="chev"/></button></span>
-      <${AnimatePresence} initial=${false}>${on&&html`<${motion.div} key="e" class="sdqe" initial=${{height:0,opacity:0}} animate=${{height:"auto",opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:.25,ease:EASE}}>
-        <ol class="sdqo">${eps.map((x,k)=>html`<li key=${k} class=${cur===k+1?"cur":""}><span class="num n">${fa(k+1)}</span><span class="ent"><b>${x[0]}</b><small class="num">${gb(sz*pn(x[2])/50)}</small></span><a href="#" class="sdqd" aria-label=${"دانلود قسمت "+fa(k+1)+" "+qq} aria-disabled=${lock} onClick=${e=>e.preventDefault()}><${I} n="dl"/></a></li>`)}</ol>
+      <${AnimatePresence} initial=${false}>${on&&html`<${motion.div} key="e" class="sdqe" initial=${{height:0,opacity:0}} animate=${{height:"auto",opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:.42,ease:EASE}}>
+        <ol class="sdqo">${eps.map((x,k)=>html`<${motion.li} key=${k} class=${cur===k+1?"cur":""} initial=${{opacity:0,y:-6}} animate=${{opacity:1,y:0}} transition=${{duration:.3,delay:.06+Math.min(k,10)*.03,ease:EASE}}><span class="num n">${fa(k+1)}</span><span class="ent"><b>${x[0]}</b><small class="num">${gb(sz*pn(x[2])/50)}</small></span><a href="#" class="sdqd" aria-label=${"دانلود قسمت "+fa(k+1)+" "+qq} aria-disabled=${lock} onClick=${e=>e.preventDefault()}><${I} n="dl"/></a></${motion.li}>`)}</ol>
         <button class="sdqa" disabled=${lock} onClick=${()=>onSeason(s,qq,v)}><${I} n="dl"/>لینک‌های کل فصل ${fa(s)} با همین کیفیت</button>
       </${motion.div}>`}</${AnimatePresence}>
-    </li>`})}</ul>
+    </li>`})}</${motion.ul}></${AnimatePresence}>
     ${lock&&html`<div class="lock"><${I} n="lock"/><p>${access==="guest"?"برای دانلود اول وارد حساب‌تان شوید.":"دانلود با اشتراک فعال است."}</p><a href="#" class="cta">${access==="guest"?"ورود":"خرید اشتراک"}</a></div>`}
     </div>
   </section>`;
@@ -916,7 +893,7 @@ function epState(t,s,e,prog){
   const P=t.progress;const before=s<P.s||(s===P.s&&e<P.e);
   return{w:before,p:s===P.s&&e===P.e?P.p:0,cur:s===P.s&&e===P.e};
 }
-function Episodes({t,prog,onOpen,onSeason,onTrailer,access}){
+function Episodes({t,prog,onOpen,onSeason,access}){
   const sp=React.useContext(Spoil);const reduced=useReducedMotion();const desk=useDesk();
   const [s,setS]=useState(prog?t.progress.s:1);const eps=SEV_EP[s];
   const rail=useRef();const [edge,setEdge]=useState({s:true,e:false});
@@ -941,7 +918,7 @@ function Episodes({t,prog,onOpen,onSeason,onTrailer,access}){
     ${sp.on&&html`<div class="spochip"><${I} n="eyeoff"/>بدون اسپویل: قسمت‌های بعد از آخرین قسمتی که دیده‌اید پوشیده‌اند.</div>`}
     <${AnimatePresence} mode="wait" initial=${false}>
     <${motion.div} class="erail" key=${s} ref=${rail} onScroll=${upd} initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0,transition:{duration:.15}}}>
-      ${eps.map(([n,d,rt,syn],k)=>{const e=k+1,st=epState(t,s,e,prog),hide=after(e)&&!sp.rev[s+"-"+e],tr=t.trailers[s+"-"+e];
+      ${eps.map(([n,d,rt,syn],k)=>{const e=k+1,st=epState(t,s,e,prog),hide=after(e)&&!sp.rev[s+"-"+e];
         const show=ev=>{ev.stopPropagation();sp.reveal(s+"-"+e)};
         return html`<${motion.div} key=${e} class=${"epc"+(st.w?" watched":"")+(st.cur?" cur":"")} role="button" tabIndex="0" aria-label=${"قسمت "+fa(e)+": "+n}
             onClick=${()=>onOpen(s,e)} onKeyDown=${ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();onOpen(s,e)}}}
@@ -951,7 +928,6 @@ function Episodes({t,prog,onOpen,onSeason,onTrailer,access}){
             <${AnimatePresence} initial=${false}>${hide&&html`<${motion.button} key="g" class="sgv" onClick=${show} onKeyDown=${ev=>ev.stopPropagation()} aria-label=${"نمایش تصویر و خلاصه‌ی قسمت "+fa(e)} exit=${{opacity:0,scale:.96}} transition=${{duration:.3,ease:EASE}}><${I} n="eyeoff"/>نمایش</${motion.button}>`}</${AnimatePresence}>
             <span class="eno num">قسمت ${fa(e)}</span>
             ${st.w&&html`<span class="done" aria-label="دیده شده"><${I} n="check"/></span>`}
-            ${tr&&html`<button class="etr" aria-label=${"تریلر قسمت "+fa(e)} aria-haspopup="dialog" onClick=${ev=>{ev.stopPropagation();onTrailer(s,e)}} onKeyDown=${ev=>ev.stopPropagation()}><svg class="i" viewBox="0 0 24 24" dangerouslySetInnerHTML=${{__html:ICON.cTr}}></svg>تریلر</button>`}
             ${st.p>0&&html`<span class="epg"><i style=${{transform:"scaleX("+st.p+")"}}></i></span>`}
           </div>
           <div class="etx">
@@ -1042,8 +1018,8 @@ function Review2({st,set}){
     ["reviews","نقدها برای خلاصه",[["many","کافی"],["few","کمتر از ۱۰"]]],["trailer","تریلر",[[1,"دارد"],[0,"ندارد"]]],["imdb","امتیاز IMDb",[[1,"دارد"],[0,"ندارد"]]],["rt","امتیاز Rotten Tomatoes",[[1,"دارد"],[0,"ندارد"]]],["music","موسیقی",[[1,"دارد"],[0,"ندارد"]]],
     ["report","گزارش نظر",[["off","بسته"],["pick","انتخاب دلیل"],["done","فرستاده شد"]]],["cerr","خطای نظر",[["off","بدون خطا"],["empty","خالی"],["long","بیش از ۱٬۰۰۰ نویسه"]]]];
   return html`<section class="review" aria-label="حالت‌های طرح"><span>حالت‌های طرح (فقط برای بررسی)</span>
-    ${G.map(([k,l,o])=>html`<div class="grp"><span>${l}</span><div>${o.map(([v,ll])=>html`<button aria-pressed=${st[k]===v} onClick=${()=>{set({...st,[k]:v,...(k==="kind"?{ep:null,eptr:null}:{}),...(k==="report"?{repId:st.repId||1,done:v==="done"?{...st.done,[st.repId||1]:1}:st.done}:{})});if(k==="kind")scrollTo({top:0})}}>${ll}</button>`)}</div></div>`)}
-    ${st.kind==="series"&&html`<div class="grp"><span>باز کردن</span><div><button onClick=${()=>set({...st,ep:[2,7]})}>برگه‌ی فصل ۲، قسمت ۷</button><button onClick=${()=>set({...st,eptr:[2,6]})}>تریلر فصل ۲، قسمت ۶</button></div></div>`}
+    ${G.map(([k,l,o])=>html`<div class="grp"><span>${l}</span><div>${o.map(([v,ll])=>html`<button aria-pressed=${st[k]===v} onClick=${()=>{set({...st,[k]:v,...(k==="kind"?{ep:null}:{}),...(k==="report"?{repId:st.repId||1,done:v==="done"?{...st.done,[st.repId||1]:1}:st.done}:{})});if(k==="kind")scrollTo({top:0})}}>${ll}</button>`)}</div></div>`)}
+    ${st.kind==="series"&&html`<div class="grp"><span>باز کردن</span><div><button onClick=${()=>set({...st,ep:[2,7]})}>برگه‌ی فصل ۲، قسمت ۷</button></div></div>`}
     <div><button onClick=${()=>{set({...st,load:1});scrollTo({top:0});setTimeout(()=>set(s=>({...s,load:0})),1600)}}>بارگذاری</button></div>
     <a class="syslink" href="../home/home-v3.html">← صفحه‌ی خانه</a>
   </section>`;
@@ -1071,10 +1047,9 @@ function App(){
     return {kind,access:Q.get("access")||"sub",prog:Q.get("prog")==="0"?0:1,spoil:Q.get("spoil")==="1"?1:0,load:Q.get("load")==="0"?0:1,
       free:Q.get("free")==="1"?1:0,reviews:Q.get("reviews")==="few"?"few":"many",trailer:Q.get("trailer")==="0"?0:1,imdb:Q.get("imdb")==="0"?0:1,rt:Q.get("rt")==="0"?0:1,music:Q.get("music")==="0"?0:1,
       report,repId:+(Q.get("cmt")||1),done:report==="done"?{[+(Q.get("cmt")||1)]:1}:{},cerr:["empty","long"].includes(Q.get("cerr"))?Q.get("cerr"):"off",
-      ep:kind==="series"?qp("ep"):null,eptr:kind==="series"?qp("eptr"):null}});
+      ep:kind==="series"?qp("ep"):null}});
   useEffect(()=>{if(!st.load)return;Promise.all([T_READY,new Promise(r=>setTimeout(r,900))]).then(()=>setSt(s=>({...s,load:0})))},[]);
   const ep=st.ep,setEp=v=>setSt(s=>({...s,ep:v}));const [season,setSeason]=useState(null);const [rev,setRev]=useState({});
-  const eptr=st.eptr&&SERIES_T.trailers[st.eptr.join("-")]?st.eptr:null;
   const [msg,setMsg]=useState(null);const tm=useRef();const say=m=>{setMsg(m);clearTimeout(tm.current);tm.current=setTimeout(()=>setMsg(null),2000)};
   const T0=st.kind==="film"?FILM:SERIES_T;
   const t=React.useMemo(()=>({...T0,trs:st.trailer?T0.trs:[],imdb:st.imdb?T0.imdb:null,tomato:st.rt?T0.tomato:null,music:st.music?T0.music:[],few:st.reviews==="few"}),[T0,st.trailer,st.imdb,st.rt,st.music,st.reviews]);
@@ -1103,7 +1078,7 @@ function App(){
             ${t.kind==="series"&&t.next&&html`<div class="nextep"><span class="lbl">قسمت بعد<b>فصل ${fa(t.next.s)}، قسمت ${fa(t.next.e)}</b></span><${Countdown} sec=${t.next.in}/></div>`}
           </div>`}
           ${!t.few&&html`<${Audience} key=${t.s+prog} t=${t} prog=${prog}/>`}</div>`}
-          ${t.kind==="series"&&html`<${Chap} icon="cEps" id="s-eps" title="قسمت‌ها" sub="هر قسمت را آنلاین ببینید"><${Episodes} t=${t} prog=${prog} access=${acc} onOpen=${(s,e)=>setEp([s,e])} onTrailer=${(s,e)=>setSt(x=>({...x,eptr:[s,e]}))}/></${Chap}>`}
+          ${t.kind==="series"&&html`<${Chap} icon="cEps" id="s-eps" title="قسمت‌ها" sub="هر قسمت را آنلاین ببینید"><${Episodes} t=${t} prog=${prog} access=${acc} onOpen=${(s,e)=>setEp([s,e])}/></${Chap}>`}
           ${t.kind==="series"&&html`<${Chap} id="s-dl" title="دانلود" sub="فصل، بعد کیفیت، بعد قسمت" icon="cDl"><${SeriesDl} t=${t} access=${acc} onSeason=${(s,q,v)=>setSeason({s,q,v})}/></${Chap}>`}
           ${t.kind==="film"&&html`<${Chap} icon="cDl" id="s-dl" title="دانلود" sub="دوبله یا زیرنویس، در چهار کیفیت"><${Downloads} t=${t} access=${acc} title=""/></${Chap}>`}
           ${t.trs.length>0&&html`<${Chap} icon="cTr" id="s-tr" title="تریلر"><${Trailers} key=${t.s} t=${t}/></${Chap}>`}
@@ -1125,7 +1100,6 @@ function App(){
       ${st.report!=="off"&&!st.load&&html`<${ReportSheet} key=${"rp"+st.kind+st.repId} t=${t} id=${st.repId} step=${st.report} onClose=${()=>setSt(s=>({...s,report:"off"}))} onSend=${()=>setSt(s=>({...s,report:"done",done:{...s.done,[s.repId]:1}}))}/>`}
     </${AnimatePresence}>
     <${AnimatePresence}>
-      ${eptr&&!st.load&&t.kind==="series"&&html`<${EpTrailer} key="eptr" t=${t} s=${eptr[0]} e=${eptr[1]} onClose=${()=>setSt(s=>({...s,eptr:null}))}/>`}
     </${AnimatePresence}>
     <${Toast} msg=${msg}/>
     <${AuthBar} on=${acc==="guest"}/>
@@ -1139,5 +1113,5 @@ ICON.cTr='<rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.2 9.4v
 ReactDOM.createRoot(document.getElementById("app")).render(html`<${App}/>`);
 
 </script>
-<script>addEventListener("click",e=>{const b=e.target.closest(".dqg,.edl1,.ep2mg,.mu8g,.dl7 .dqm button,.sheet a,.sheet button");if(b&&!b.disabled)b.classList.add("dlhit")},true)</script>
+<script>addEventListener("click",e=>{const b=e.target.closest(".dqg,.edl1,.ep2mg,.mu8g,.dl7 .dqm button,.sheet a,.sheet button");if(b&&!b.disabled&&!b.classList.contains("sdqb"))b.classList.add("dlhit")},true)</script>
 </body></html>

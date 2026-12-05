@@ -966,3 +966,9 @@ html.gold body .posters .po>.cse{position:absolute!important;top:var(--cse-t,8px
 @media (max-width:1023px){html.gold body .top>.grade{background:linear-gradient(rgba(14,14,16,.78) 0,rgba(14,14,16,.42) 130px,rgba(14,14,16,0) 270px,rgba(14,14,16,0) 36%,rgba(14,14,16,.55) 52%,rgba(14,14,16,.88) 68%,rgb(14,14,16) 86%)!important}}
 @media (min-width:1024px){html.gold body .posters .po>.cse{--cse-t:10px;--cse-l:10px}}
 @media (max-width:339px){html.gold body .posters .po>.cse{--cse-t:34px}}
+html.gold body .ep2p,html.gold body .ep2d{border-radius:var(--rv-r-ctl)}
+html.gold body .split>.spy .line2{background:var(--acc)!important}
+html.gold body .sspm{display:grid;gap:4px}
+html.gold body .sspm button span{margin-inline-end:6px}
+@media (min-width:1024px){html.gold body .dlf .dq7.sdq li{grid-template-columns:240px max-content minmax(0,1fr) auto!important;column-gap:24px!important}}
+html.gold body .dlf .dq7 .sdqo li{margin-inline:0!important}
