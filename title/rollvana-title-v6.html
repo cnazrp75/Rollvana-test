@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1205b6">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1205b7">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -405,7 +405,7 @@ function Countdown({sec}){
 function MainBtn({t,access,prog,reduced}){
   let label,p=null,left=null;
   if(access==="nosub")label="خرید اشتراک برای تماشا";
-  else if(prog){label=t.kind==="film"?"ادامه تماشا":(innerWidth<1024?"ادامه‌ی قسمت "+fa(t.progress.e):"ادامه‌ی فصل "+fa(t.progress.s)+"، قسمت "+fa(t.progress.e));p=t.progress.p;left=t.progress.leftLong}
+  else if(prog){label=t.kind==="film"?"ادامه تماشا":"ادامه‌ی فصل "+fa(t.progress.s)+"، قسمت "+fa(t.progress.e);p=t.progress.p;left=t.progress.leftLong}
   else label=t.kind==="film"?"تماشا":"تماشای آنلاین";
   const toEps=t.kind==="series"&&!prog&&access!=="nosub";
   return html`<${motion.a} href="#" class=${"cta play2 csm"+(p!=null?" resume":"")} onClick=${toEps?(e=>{e.preventDefault();dispatchEvent(new CustomEvent("rv-spy",{detail:"s-eps"}))}):undefined} whileTap=${{scale:.97}} transition=${SPR} aria-label=${p!=null?label+"، "+left:label}>
