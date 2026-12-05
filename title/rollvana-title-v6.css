@@ -972,3 +972,11 @@ html.gold body .sspm{display:grid;gap:4px}
 html.gold body .sspm button span{margin-inline-end:6px}
 @media (min-width:1024px){html.gold body .dlf .dq7.sdq li{grid-template-columns:240px max-content minmax(0,1fr) auto!important;column-gap:24px!important}}
 html.gold body .dlf .dq7 .sdqo li{margin-inline:0!important}
+html.gold body .eplast{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:0;border-radius:var(--rv-r-ctl);background:var(--rv-light);color:var(--rv-on-light);font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;transition:transform .15s}
+html.gold body .eplast:active{transform:scale(.97)}
+html.gold body .eplast .i{width:15px;height:15px;fill:currentColor}
+@media (max-width:379px){html.gold body .eplast{padding:0 12px;font-size:13px;gap:6px}}
+@media (max-width:379px){html.gold body .eplast .elw{display:none}}
+html.gold body .epupd{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:14px;line-height:22px;color:rgba(242,239,248,.6)}
+html.gold body .epupd .i{flex:none;width:22px;height:22px;color:var(--acc)}
+html.gold body .epupd b{font-weight:600;color:rgba(242,239,248,.94)}

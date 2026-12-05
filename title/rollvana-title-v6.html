@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1205b4">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1205b5">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -406,8 +406,9 @@ function MainBtn({t,access,prog,reduced}){
   let label,p=null,left=null;
   if(access==="nosub")label="خرید اشتراک برای تماشا";
   else if(prog){label=t.kind==="film"?"ادامه تماشا":(innerWidth<1024?"ادامه‌ی قسمت "+fa(t.progress.e):"ادامه‌ی فصل "+fa(t.progress.s)+"، قسمت "+fa(t.progress.e));p=t.progress.p;left=t.progress.leftLong}
-  else label=t.kind==="film"?"تماشا":"تماشای فصل ۱، قسمت ۱";
-  return html`<${motion.a} href="#" class=${"cta play2 csm"+(p!=null?" resume":"")} whileTap=${{scale:.97}} transition=${SPR} aria-label=${p!=null?label+"، "+left:label}>
+  else label=t.kind==="film"?"تماشا":"تماشای آنلاین";
+  const toEps=t.kind==="series"&&!prog&&access!=="nosub";
+  return html`<${motion.a} href="#" class=${"cta play2 csm"+(p!=null?" resume":"")} onClick=${toEps?(e=>{e.preventDefault();dispatchEvent(new CustomEvent("rv-spy",{detail:"s-eps"}))}):undefined} whileTap=${{scale:.97}} transition=${SPR} aria-label=${p!=null?label+"، "+left:label}>
     ${p!=null&&html`<${motion.i} class="cfill" aria-hidden="true" initial=${{scaleX:0}} animate=${{scaleX:p}} transition=${{duration:reduced?0:.8,delay:.6,ease:EASE}}/>`}
     <${I} n="play"/><span class="pl">${label}</span>
   </${motion.a}>`;
@@ -694,9 +695,9 @@ function Crew({t}){
   return html`<section class="sec ccl crw"><h3 class="ccsh">عوامل</h3><div class="cclg">${P.map(({n,r},k)=>html`<a href="#" key=${k}>${CRI[n]?html`<img src=${M(CRI[n])} alt="" loading="lazy"/>`:html`<i class="ccm" aria-hidden="true">${n[0]}</i>`}<span><b>${n}</b><small>${r.join("، ")}</small></span><${I} n="chev"/></a>`)}</div></section>`;
 }
 const IMDBID={"dune-part-two":"tt15239678","severance":"tt11280740"};
-function Specs({t}){
+function Specs({t,sstat}){
   const f=(t.facts||[]).filter(([k])=>!CROLE[k]&&k!=="فیلم‌برداری");const lr=["دوبله و زیرنویس",(t.dub?"دوبله فارسی + ":"")+"زیرنویس "+(t.subs||["فارسی"]).join(" و ")];
-  const at=f.findIndex(x=>x[0]==="زبان اصلی");f.splice(at<0?f.length:at+1,0,lr);if(t.nextSeason){const ns=f.findIndex(x=>x[0]==="فصل‌ها");f.splice(ns<0?f.length:ns+1,0,["پخش فصل "+fa(t.nextSeason.s),t.nextSeason.d])}const WW=["بر اساس","جوایز"];f.sort((x,y)=>WW.includes(x[0])-WW.includes(y[0]));const im=IMDBID[t.s];if(im)f.push(["IMDb",html`<a class="spim" href=${"https://www.imdb.com/title/"+im+"/"} target="_blank" rel="noopener">صفحه‌ی اثر در IMDb</a>`]);
+  const at=f.findIndex(x=>x[0]==="زبان اصلی");f.splice(at<0?f.length:at+1,0,lr);if(t.kind==="series"){const ns=f.findIndex(x=>x[0]==="فصل‌ها");const LSN=Math.max(...Object.keys(SEV_EP).map(Number));f.splice(ns<0?f.length:ns+1,0,["وضعیت",sstat==="end"?"تمام شده":sstat==="break"?"پایان فصل "+fa(LSN):"در حال پخش"])}if(t.nextSeason&&sstat==="break"){const ns=f.findIndex(x=>x[0]==="وضعیت");f.splice(ns<0?f.length:ns+1,0,["پخش فصل "+fa(t.nextSeason.s),t.nextSeason.d])}const WW=["بر اساس","جوایز"];f.sort((x,y)=>WW.includes(x[0])-WW.includes(y[0]));const im=IMDBID[t.s];if(im)f.push(["IMDb",html`<a class="spim" href=${"https://www.imdb.com/title/"+im+"/"} target="_blank" rel="noopener">صفحه‌ی اثر در IMDb</a>`]);
   return html`<section class="sec spx"><dl>${f.map(([k,v])=>html`<div key=${k} class=${k==="جوایز"||k==="بر اساس"?"w":""}><dt>${k}</dt><dd>${v}</dd></div>`)}</dl></section>`;
 }
 
@@ -893,7 +894,8 @@ function epState(t,s,e,prog){
   const P=t.progress;const before=s<P.s||(s===P.s&&e<P.e);
   return{w:before,p:s===P.s&&e===P.e?P.p:0,cur:s===P.s&&e===P.e};
 }
-function Episodes({t,prog,onOpen,onSeason,access}){
+function Episodes({t,prog,onOpen,onSeason,access,sstat}){
+  const LS=Math.max(...Object.keys(SEV_EP).map(Number));const LE=sstat==="on"&&t.next&&t.next.s===LS?t.next.e-1:SEV_EP[LS].length;
   const sp=React.useContext(Spoil);const reduced=useReducedMotion();const desk=useDesk();
   const [s,setS]=useState(prog?t.progress.s:1);const eps=SEV_EP[s];
   const rail=useRef();const [edge,setEdge]=useState({s:true,e:false});
@@ -906,10 +908,12 @@ function Episodes({t,prog,onOpen,onSeason,access}){
     if(c){const r=c.getBoundingClientRect(),R=el.getBoundingClientRect(),pad=parseFloat(getComputedStyle(el).paddingRight)||0;el.scrollLeft+=r.right-(R.right-pad)}else el.scrollLeft=0;upd()},[s]);
   const by=d=>{const el=rail.current;el.scrollBy({left:-d*el.clientWidth*.8,behavior:reduced?"auto":"smooth"})};
   return html`<section class="sec epsr">
+    <p class="epupd"><${I} n="cEps"/><span><b class="num">فصل ${fa(LS)}، قسمت ${fa(LE)}${sstat!=="on"?" (آخر)":""}</b> اضافه شد</span></p>
     <div class="eph2">
       <${SeasonPick} val=${s} set=${setS}/>
       <span class="epact">
         ${desk&&html`<button class="rarr" aria-label="قبلی" disabled=${edge.s} onClick=${()=>by(-1)}><${I} n="right"/></button><button class="rarr" aria-label="بعدی" disabled=${edge.e} onClick=${()=>by(1)}><${I} n="left"/></button>`}
+        <button class="eplast" onClick=${()=>onOpen(LS,LE)} aria-label=${"تماشای آخرین قسمت، فصل "+fa(LS)+" قسمت "+fa(LE)}><${I} n="play"/><span><span class="elw">تماشای </span>آخرین قسمت</span></button>
       </span>
     </div>
     <div class="eprog">
@@ -1014,7 +1018,7 @@ function Skel({desk}){
 }
 
 function Review2({st,set}){
-  const G=[["kind","صفحه",[["film","فیلم"],["series","سریال"]]],["access","کاربر",[["guest","مهمان"],["nosub","بدون اشتراک"],["sub","با اشتراک"]]],["free","حالت رایگان",[[0,"خاموش"],[1,"روشن"]]],["prog","پیشرفت",[[1,"دیده تا وسط"],[0,"شروع نکرده"]]],["spoil","بدون اسپویل",[[0,"خاموش"],[1,"روشن"]]],
+  const G=[["kind","صفحه",[["film","فیلم"],["series","سریال"]]],["access","کاربر",[["guest","مهمان"],["nosub","بدون اشتراک"],["sub","با اشتراک"]]],["free","حالت رایگان",[[0,"خاموش"],[1,"روشن"]]],["prog","پیشرفت",[[1,"دیده تا وسط"],[0,"شروع نکرده"]]],["sstat","وضعیت سریال",[["on","در حال پخش"],["break","پایان فصل"],["end","تمام شده"]]],["spoil","بدون اسپویل",[[0,"خاموش"],[1,"روشن"]]],
     ["reviews","نقدها برای خلاصه",[["many","کافی"],["few","کمتر از ۱۰"]]],["trailer","تریلر",[[1,"دارد"],[0,"ندارد"]]],["imdb","امتیاز IMDb",[[1,"دارد"],[0,"ندارد"]]],["rt","امتیاز Rotten Tomatoes",[[1,"دارد"],[0,"ندارد"]]],["music","موسیقی",[[1,"دارد"],[0,"ندارد"]]],
     ["report","گزارش نظر",[["off","بسته"],["pick","انتخاب دلیل"],["done","فرستاده شد"]]],["cerr","خطای نظر",[["off","بدون خطا"],["empty","خالی"],["long","بیش از ۱٬۰۰۰ نویسه"]]]];
   return html`<section class="review" aria-label="حالت‌های طرح"><span>حالت‌های طرح (فقط برای بررسی)</span>
@@ -1044,7 +1048,7 @@ function App(){
   const desk=useDesk();const reduced=useReducedMotion();
   const qp=k=>{const v=Q.get(k);const m=v&&v.match(/^(\d+)-(\d+)$/);return m?[+m[1],+m[2]]:null};
   const [st,setSt]=useState(()=>{const kind=(Q.get("kind")||new URLSearchParams(location.hash.slice(1)).get("kind"))==="series"?"series":"film";const report=["pick","done"].includes(Q.get("report"))?Q.get("report"):"off";
-    return {kind,access:Q.get("access")||"sub",prog:Q.get("prog")==="0"?0:1,spoil:Q.get("spoil")==="1"?1:0,load:Q.get("load")==="0"?0:1,
+    return {kind,sstat:Q.get("sstat")||"on",access:Q.get("access")||"sub",prog:Q.get("prog")==="0"?0:1,spoil:Q.get("spoil")==="1"?1:0,load:Q.get("load")==="0"?0:1,
       free:Q.get("free")==="1"?1:0,reviews:Q.get("reviews")==="few"?"few":"many",trailer:Q.get("trailer")==="0"?0:1,imdb:Q.get("imdb")==="0"?0:1,rt:Q.get("rt")==="0"?0:1,music:Q.get("music")==="0"?0:1,
       report,repId:+(Q.get("cmt")||1),done:report==="done"?{[+(Q.get("cmt")||1)]:1}:{},cerr:["empty","long"].includes(Q.get("cerr"))?Q.get("cerr"):"off",
       ep:kind==="series"?qp("ep"):null}});
@@ -1078,11 +1082,11 @@ function App(){
             ${t.kind==="series"&&t.next&&html`<div class="nextep"><span class="lbl">قسمت بعد<b>فصل ${fa(t.next.s)}، قسمت ${fa(t.next.e)}</b></span><${Countdown} sec=${t.next.in}/></div>`}
           </div>`}
           ${!t.few&&html`<${Audience} key=${t.s+prog} t=${t} prog=${prog}/>`}</div>`}
-          ${t.kind==="series"&&html`<${Chap} icon="cEps" id="s-eps" title="قسمت‌ها" sub="هر قسمت را آنلاین ببینید"><${Episodes} t=${t} prog=${prog} access=${acc} onOpen=${(s,e)=>setEp([s,e])}/></${Chap}>`}
+          ${t.kind==="series"&&html`<${Chap} icon="cEps" id="s-eps" title="قسمت‌ها" sub="هر قسمت را آنلاین ببینید"><${Episodes} t=${t} prog=${prog} access=${acc} sstat=${st.sstat} onOpen=${(s,e)=>setEp([s,e])}/></${Chap}>`}
           ${t.kind==="series"&&html`<${Chap} id="s-dl" title="دانلود" sub="فصل، بعد کیفیت، بعد قسمت" icon="cDl"><${SeriesDl} t=${t} access=${acc} onSeason=${(s,q,v)=>setSeason({s,q,v})}/></${Chap}>`}
           ${t.kind==="film"&&html`<${Chap} icon="cDl" id="s-dl" title="دانلود" sub="دوبله یا زیرنویس، در چهار کیفیت"><${Downloads} t=${t} access=${acc} title=""/></${Chap}>`}
           ${t.trs.length>0&&html`<${Chap} icon="cTr" id="s-tr" title="تریلر"><${Trailers} key=${t.s} t=${t}/></${Chap}>`}
-          <${Chap} icon="info" id="s-info" title="مشخصات"><${Specs} t=${t}/></${Chap}>
+          <${Chap} icon="info" id="s-info" title="مشخصات"><${Specs} t=${t} sstat=${st.sstat}/></${Chap}>
           <${Chap} icon="cAbout" id="s-about" title="بازیگران و عوامل" sub=${t.music.length?"داستان، عوامل، بازیگران و موسیقی":"داستان، عوامل و بازیگران"} cls="about"><${Cast} t=${t}/><${Crew} t=${t}/></${Chap}>
           ${t.music.length>0&&html`<${Chap} icon="cMusic" id="s-music" title="موسیقی"><${Music} t=${t}/></${Chap}>`}
           ${(t.franchise||[]).some(x=>(Array.isArray(x)?x[0]:x)!==t.s)&&html`<${Chap} icon="cMore" id="s-col" title=${t.colName||"مجموعه‌ی تلماسه"}><${Posters} items=${t.franchise} cur=${t.s}/></${Chap}>`}
