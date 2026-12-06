@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1205c8">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1205c9">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -523,6 +523,10 @@ function Top({t,access,free,prog,desk,reduced,toast,onRate,vote}){
       <${IconToggle} on=${paused} onClick=${()=>setPaused(p=>!p)} label="توقف تریلر" onLabel="پخش تریلر"
         paths=${[["M7 5L10.5 5L10.5 19L7 19Z","M7.5 4.8L19 12L19 12L7.5 19.2Z"],["M13.5 5L17 5L17 19L13.5 19Z","M19 12L19 12L19 12L19 12Z",1]]}/>
     </div>`;
+  const usr=html`<div class="usr">
+          <div class="uscore"><span class="uval"><img class="rvm" src="../brand/rollvana-r-mark-ali-96.png" alt="" width="35" height="16"/><b class="en">${vote.pct}%</b><small class="vcnt">(<bdi class="en">${Number(vote.n).toLocaleString("en")}</bdi> رأی)</small></span></div>
+          <${URate} v=${vote} access=${access}/>
+        </div>`;
   return html`<section class="top">
     <${Trailer} t=${t} desk=${desk} muted=${muted} paused=${paused}/>
     ${!desk&&t.trs.length>0&&html`<button class="tpz" aria-label=${paused?"پخش تریلر":"توقف تریلر"} onClick=${()=>setPaused(p=>!p)}></button>`}
@@ -539,12 +543,9 @@ function Top({t,access,free,prog,desk,reduced,toast,onRate,vote}){
           ${t.tomato!=null&&html`<span class="sc2 rt2" aria-label=${"Rotten Tomatoes "+t.tomato+"%"}><svg class="bi" viewBox=${BRAND2["rotten-tomatoes-light"].vb} aria-hidden="true" dangerouslySetInnerHTML=${{__html:BRAND2["rotten-tomatoes-light"].body}}></svg><b class="num" dir="ltr">${t.tomato}%</b></span>`}<i class="sdot" aria-hidden="true"></i>
           ${t.meta!=null&&html`<span class="sc2 mc4" aria-label=${"Metascore "+t.meta}><svg class="bi mcl" viewBox="0 0 88 88" aria-hidden="true" dangerouslySetInnerHTML=${{__html:MC_MARK}}></svg><b class="num" dir="ltr">${t.meta}</b></span>`}
         </div>
-        <div class="usr">
-          <div class="uscore"><span class="uval"><img class="rvm" src="../brand/rollvana-r-mark-ali-96.png" alt="" width="35" height="16"/><b class="en">${vote.pct}%</b><small class="vcnt">(<bdi class="en">${Number(vote.n).toLocaleString("en")}</bdi> رأی)</small></span></div>
-          <${URate} v=${vote} access=${access}/>
-        </div>
+        ${!desk&&usr}
       </${motion.div}>
-      <${Acts} t=${t} access=${access} free=${free} prog=${prog} reduced=${reduced} toast=${toast}/>
+      <${Acts} t=${t} access=${access} free=${free} prog=${prog} reduced=${reduced} toast=${toast} side=${desk?usr:null}/>
     </${motion.div}>
   </section>`;
 }
@@ -557,7 +558,7 @@ function TLogo({src,desk}){
   if(ink){const A=(desk?14000:6400)*Math.min(1.3,Math.max(.6,Math.sqrt(.2/(ink.dn||.2)))),MW=desk?340:210,MH=desk?104:62,r=ink.w/ink.h;let w=Math.sqrt(A*r),h=w/r;if(w>MW){w=MW;h=w/r}if(h>MH){h=MH;w=h*r}const k=w/ink.w;box={width:Math.round(w)+"px",height:Math.round(h)+"px"};img={width:Math.round(ink.W*k)+"px",height:Math.round(ink.H*k)+"px",left:Math.round(-ink.x0*k)+"px",top:Math.round(-ink.y0*k)+"px"}}
   return html`<div class="tlogo2" aria-hidden="true"><span class=${"lgb"+(ink?" on":"")} style=${box||{}}><img src=${src} alt="" crossOrigin="anonymous" onLoad=${load} style=${img||{}}/></span></div>`;
 }
-function Acts({t,access,free,prog,reduced,toast,ctl}){
+function Acts({t,access,free,prog,reduced,toast,ctl,side}){
   const [inList,setInList]=useState(false);const [saved,setSaved]=useState(false);
   const why=free?null:access==="nosub"?"تماشا و دانلود با اشتراک فعال است.":null;
   const freeln=free?(access==="guest"?"تماشای رایگان؛ فقط وارد شوید":"تماشا و دانلود رایگان است، تا ۳۰ دی"):null;
@@ -572,6 +573,7 @@ function Acts({t,access,free,prog,reduced,toast,ctl}){
       <${motion.div} class="row1" initial=${{opacity:0,y:reduced?0:8}} whileInView=${{opacity:1,y:0}} viewport=${{once:true}} transition=${{duration:.4,ease:EASE}}>
         <${MainBtn} t=${t} access=${access} prog=${prog} reduced=${reduced}/>
         ${keep}
+        ${side&&html`<div class="rside rpanel rin">${side}</div>`}
       </${motion.div}>
       </div>
       ${why&&html`<${motion.p} class="why" initial=${{opacity:0,y:reduced?0:8}} whileInView=${{opacity:1,y:0}} viewport=${{once:true}} transition=${{duration:.4,ease:EASE}}>${why}</${motion.p}>`}
@@ -758,7 +760,7 @@ function SeriesDl({t,access,onSeason}){
 function Music({t}){
   const ser=t.music.some(x=>x[4]);const [ms,setMs]=useState(t.progress?t.progress.s:1);const [dir,setDir]=useState(1);const [more,setMore]=useState(false);
   const all=ser?t.music.filter(x=>x[4]===ms):t.music;const list=ser&&!more?all.slice(0,6):all;
-  const [a,setA]=useState(0);const [got,setGot]=useState({});const en=x=>String(x).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+  const [a,setA]=useState(-1);const [got,setGot]=useState({});const en=x=>String(x).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
   const m=en(t.rt).match(/(\d+)\D+(\d+)/);const tot=t.kind==="film"&&m?(+m[1]*60+ +m[2])*60:0;
   const pos=at=>{const x=en(at).split(":").map(Number);return x.length===3&&tot?(x[0]*3600+x[1]*60+x[2])/tot*100:0};
   return html`<section class="sec mu8">
@@ -767,7 +769,7 @@ function Music({t}){
     ${tot>0&&html`<div class="mu8l" aria-hidden="true">${t.music.map((x,k)=>html`<i key=${k} class=${k===a?"on":""} style=${{insetInlineStart:pos(x[2])+"%"}}></i>`)}<span>شروع فیلم</span><span>پایان</span></div>`}
     ${ser&&html`<div class="mu8s"><${SeasonPick} val=${ms} set=${x=>{if(x===ms)return;setDir(x>ms?1:-1);setMs(x);setMore(false);setA(0)}}/></div>`}
     <${AnimatePresence} mode="wait" initial=${false} custom=${dir}><${motion.ol} key=${ms} class="mu8o" custom=${dir} variants=${DLV} initial="in" animate="on" exit="out"><${AnimatePresence} initial=${false}>${list.map(([n,ar,at,sc],k)=>html`<${motion.li} key=${n} class=${k===a?"on":""} style=${{overflow:"hidden"}} initial=${{opacity:0,height:0}} animate=${{opacity:1,height:"auto",transition:{duration:.36,delay:Math.max(0,k-6)*.03,ease:EASE}}} exit=${{opacity:0,height:0,transition:{duration:.3,delay:Math.max(0,list.length-1-k)*.015,ease:EASE}}}>
-      <button class="mu8r" aria-pressed=${k===a} onClick=${()=>setA(k)}><span class="num mu8a">${at}</span><span class="mu8x"><b dir="ltr">${n}</b>${sc&&html`<small>${sc}</small>`}</span></button>
+      <button class="mu8r" tabindex="-1"><span class="num mu8a">${at}</span><span class="mu8x"><b dir="ltr">${n}</b>${sc&&html`<small>${sc}</small>`}</span></button>
       <${motion.a} class="mu8g" onClick=${e=>{e.preventDefault();setGot(g=>({...g,[ms+n]:1}))}} href=${"https://dl.rollvana.com/music/"+encodeURIComponent(n)+".mp3"} download whileTap=${{scale:.92}} aria-label=${"دانلود "+n}><${I} n="dl"/></${motion.a}></${motion.li}>`)}</${AnimatePresence}></${motion.ol}></${AnimatePresence}>
     ${ser&&all.length>6&&html`<button class="mu8m" aria-expanded=${more} onClick=${()=>setMore(m=>!m)}><span>${more?"بستن":"همه‌ی "+fa(all.length)+" قطعه‌ی فصل "+fa(ms)}</span><${I} n="chev"/></button>`}
   </section>`;

@@ -1239,3 +1239,14 @@ html.gold body .chaps .cclg a span{flex:1 1 auto!important}
 html.gold body .chaps .cclg a:hover{background:rgba(255,255,255,.07)}
 }
 @media (min-width:1024px){html.gold body .split .cm9a{top:145px!important}}
+html.gold body .mu8>.mu8h{min-height:0;overflow:hidden}
+html.gold body .mu8o .mu8r{cursor:default}
+@media (hover:hover){
+html.gold body .mu8o li:hover .mu8a{color:var(--hl,var(--acc))!important}
+html.gold body .mu8o .mu8g:hover{color:var(--ink-1)!important;background:rgba(255,255,255,.08);border-radius:10px}
+html.gold body .mu8o .mu8g:hover svg{transform:translateY(2px);transition:transform .25s cubic-bezier(.22,1,.36,1)}
+}
+@media (min-width:1024px){html.gold body section.top>.grade{background:linear-gradient(rgba(14,14,16,.32) 0,rgba(14,14,16,.12) 140px,rgba(14,14,16,0) 260px,rgba(14,14,16,0) 50%,rgba(14,14,16,.5) 74%,rgba(14,14,16,.85) 90%,rgb(14,14,16) 100%),linear-gradient(to left,rgba(14,14,16,.8) 0,rgba(14,14,16,.5) 30%,rgba(14,14,16,0) 58%)!important}}
+@media (min-width:1024px){
+html.gold body .top .row1 .rside.rpanel.rin{margin:0 auto 0 0!important;padding:0 20px 0 0!important;width:auto!important;flex:none!important;display:flex!important;align-items:center;border:0!important;background:none!important;box-shadow:none!important}
+}
