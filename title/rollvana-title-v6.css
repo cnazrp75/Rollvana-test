@@ -1123,3 +1123,9 @@ html.gold body section.chap .dq7w .dfn{margin-bottom:0!important}
 html.gold body .chaps section.chap{padding-top:32px!important}
 html.gold body .epupd>svg{display:none}
 html.gold body .story .tagh>span>.hl.hl{color:var(--rv-light)!important}
+html.gold body .chh{column-gap:10px}
+html.gold body .chh .chi{display:none!important}
+html.gold body .chh::after{display:none}
+html.gold body .chh::before{content:"";order:0;flex:none;width:4px;height:22px;border-radius:4px;background:var(--rv-light)}
+html.gold body .chh h2{order:1;font-size:22px!important;font-weight:800!important}
+@media (min-width:1000px){html.gold body .chh h2{font-size:26px!important}html.gold body .chh::before{height:26px}}
