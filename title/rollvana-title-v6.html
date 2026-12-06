@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1205c4">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1205c5">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -784,9 +784,10 @@ function Rating({t,access}){
   </div>`;
 }
 
+function SkCmt(){return html`<div class="cmt cmsk" aria-hidden="true"><span class="av2 sk"></span><div class="bd"><div class="sk" style=${{width:96,height:12}}></div><div class="sk" style=${{height:12,marginTop:14}}></div><div class="sk" style=${{height:12,marginTop:9,width:"72%"}}></div><div class="sk" style=${{width:120,height:12,marginTop:16}}></div></div></div>`}
 function Comment({c,reply,rep:rp,ld}){
-  const [shown,setShown]=useState(!c.spoiler);const [mine,setMine]=useState(0);const [rep,setRep]=useState(false);const [rtx,setRtx]=useState("");const [mr,setMr]=useState([]);const rsend=sp=>{const v=rtx.trim();if(!v)return;setMr(m=>[...m,{id:"r"+Date.now(),n:"\u0633\u06cc\u0646\u0627",t:"\u0647\u0645\u06cc\u0646 \u062d\u0627\u0644\u0627",likes:0,spoiler:sp,text:v}]);setRtx("");document.activeElement&&document.activeElement.blur();setRep(false)};const reps=[...(c.replies||[]),...mr];const dis=Math.round(c.likes*.12)+1;const nw=/^[mr]\d/.test(c.id);
-  return html`<${motion.div} class="cmt" layout="position" layoutDependency=${ld} transition=${SOFT} ...${nw?{initial:{opacity:0,height:0},animate:{opacity:1,height:"auto",transition:{duration:.3,ease:EASE}},style:{overflow:"hidden"}}:{}}>
+  const [shown,setShown]=useState(!c.spoiler);const [mine,setMine]=useState(0);const [rep,setRep]=useState(false);const [rtx,setRtx]=useState("");const [rsp,setRsp]=useState(false);const [mr,setMr]=useState([]);const rsend=()=>{const sp=rsp;const v=rtx.trim();if(!v)return;setMr(m=>[...m,{id:"r"+Date.now(),n:"\u0633\u06cc\u0646\u0627",t:"\u0647\u0645\u06cc\u0646 \u062d\u0627\u0644\u0627",likes:0,spoiler:sp,text:v}]);setRtx("");setRsp(false);document.activeElement&&document.activeElement.blur();setRep(false)};const reps=[...(c.replies||[]),...mr];const dis=Math.round(c.likes*.12)+1;const nw=/^[mr]\d/.test(c.id);const lm=!nw&&/x\d+$/.test(c.id);
+  return html`<${motion.div} class="cmt" layout="position" layoutDependency=${ld} transition=${SOFT} ...${nw?{initial:{opacity:0,height:0},animate:{opacity:1,height:"auto",transition:{duration:.3,ease:EASE}},style:{overflow:"hidden"}}:lm?{initial:{opacity:0,y:8},animate:{opacity:1,y:0,transition:{duration:.35,ease:EASE}}}:{}}>
     <span class="av2">${c.n[0]}</span>
     <div class="bd">
       <div class="hd"><b>${c.n}</b><small>${c.t}</small></div>
@@ -800,7 +801,7 @@ function Comment({c,reply,rep:rp,ld}){
         ${!reply&&html`<button onClick=${()=>setRep(r=>!r)} aria-expanded=${rep}><${I} n="reply"/>پاسخ</button>`}
         ${rp&&(rp.done[c.id]?html`<span class="rpd" role="status"><${I} n="flag"/>گزارش شد</span>`:html`<button aria-label="گزارش این نظر" aria-haspopup="dialog" onClick=${()=>rp.open(c.id)}><${I} n="flag"/></button>`)}
       </div>
-      <${AnimatePresence} initial=${false}>${rep&&html`<${motion.div} class="write" style=${{overflow:"hidden"}} initial=${{height:0,opacity:0}} animate=${{height:"auto",opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:.3,ease:EASE}}><textarea placeholder=${"پاسخ به "+c.n} aria-label="پاسخ" autoFocus value=${rtx} onInput=${e=>setRtx(e.target.value)}></textarea><div class="bar sb2"><button class="cnl" onClick=${()=>{document.activeElement&&document.activeElement.blur();setRep(false);setRtx("")}}>انصراف</button><span class="sendw"><${motion.button} class="send spx2" whileTap=${{scale:.96}} onClick=${()=>rsend(true)}>ارسال با اسپویل</${motion.button}><${motion.button} class="send" whileTap=${{scale:.96}} onClick=${()=>rsend(false)}>ارسال</${motion.button}></span></div></${motion.div}>`}</${AnimatePresence}>
+      <${AnimatePresence} initial=${false}>${rep&&html`<${motion.div} class="write" style=${{overflow:"hidden"}} initial=${{height:0,opacity:0,marginTop:0}} animate=${{height:"auto",opacity:1,marginTop:14}} exit=${{height:0,opacity:0,marginTop:0}} transition=${{duration:.3,ease:EASE}}><textarea placeholder=${"پاسخ به "+c.n} aria-label="پاسخ" autoFocus value=${rtx} onInput=${e=>setRtx(e.target.value)}></textarea><div class="bar sb2"><label class="rswl"><button type="button" role="switch" class="rsw" aria-checked=${rsp} onMouseDown=${e=>e.preventDefault()} onClick=${()=>setRsp(v=>!v)}><i><${I} n="eyeoff"/></i></button>داستان را لو می‌دهد</label><span class="sendw"><button class="cnl" onClick=${()=>{document.activeElement&&document.activeElement.blur();setRep(false);setRtx("")}}>انصراف</button><${motion.button} class="send" whileTap=${{scale:.96}} onClick=${rsend}>ارسال</${motion.button}></span></div></${motion.div}>`}</${AnimatePresence}>
       ${reps.length>0&&html`<div class="reply">${reps.map(r=>html`<${Comment} key=${r.id} c=${r} reply=${true} rep=${rp} ld=${ld}/>`)}</div>`}
     </div>
   </${motion.div}>`;
@@ -813,22 +814,25 @@ const LONGTXT=Array(12).fill("دو بار دیدمش و هر بار چیز تا�
 function Comments({t,access,vote,cerr,rep}){
   const [sort,setSort]=useState("new");const [txt,setTxt]=useState(cerr==="long"?LONGTXT:"");const [sp,setSp]=useState(false);const [fx,setFx]=useState(false);
   const [err,setErr]=useState(cerr==="empty"||cerr==="long"?cerr:null);const [mine,setMine]=useState([]);const [flt,setFlt]=useState(0);
+  const [more,setMore]=useState(0);const [lmo,setLmo]=useState(false);const [cl,setCl]=useState(true);const sref=useRef();
+  useEffect(()=>{const el=sref.current;if(!el)return;let tm;const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();tm=setTimeout(()=>setCl(false),900)}},{rootMargin:"150px 0px"});io.observe(el);return()=>{io.disconnect();clearTimeout(tm)}},[]);
+  const extra=Array.from({length:more},(_,k)=>cmtsOf(t).map(c=>({...c,id:c.id+"x"+k,replies:c.replies&&c.replies.map(r=>({...r,id:r.id+"x"+k}))}))).flat();
   useEffect(()=>{setErr(cerr==="empty"||cerr==="long"?cerr:null);setTxt(cerr==="long"?LONGTXT:"")},[cerr]);
-  const base=[...mine,...cmtsOf(t)];
+  const base=[...mine,...cmtsOf(t),...extra];
   const srt=sort==="new"?base:sort==="old"?[...base].reverse():[...base].sort((a,b)=>b.likes-a.likes);const list=flt?srt.filter(c=>c.v===flt):srt;
   const best=d=>[...base].filter(c=>c.v===d&&!c.spoiler).sort((a,b)=>b.likes-a.likes)[0];const cnt=d=>base.filter(c=>c.v===d).length;
   const Side=(d,pc)=>{const c=best(d);return html`<div class=${"cm9s "+(d>0?"p":"n")}><small><i></i><b class="num">${fa(pc)}٪</b>${d>0?"پسندیدند":"نپسندیدند"}</small>${c?html`<p>${c.text}</p><span>${c.n}<i class="num"><${I} n="thumbup"/>${fa(c.likes)}</i></span>`:html`<p class="none">هنوز کسی از این طرف چیزی ننوشته.</p>`}</div>`};
-  const total=base.reduce((n,c)=>n+1+(c.replies?c.replies.length:0),0);
+  const total=mine.length+3*cmtsOf(t).reduce((n,c)=>n+1+(c.replies?c.replies.length:0),0);
   const len=txt.trim().length,bad=len>CMAX;
-  const send=sp=>{if(!len){setErr("empty");return}if(bad){setErr("long");return}setErr(null);setMine(m=>[{id:"m"+Date.now(),n:"سینا",t:"همین حالا",likes:0,v:vote.mine||0,spoiler:sp,text:txt.trim()},...m]);setTxt("")};
-  return html`<section class="sec cmts cm9">
+  const send=()=>{if(!len){setErr("empty");return}if(bad){setErr("long");return}setErr(null);setMine(m=>[{id:"m"+Date.now(),n:"سینا",t:"همین حالا",likes:0,v:vote.mine||0,spoiler:sp,text:txt.trim()},...m]);setTxt("");setSp(false)};
+  return html`<section ref=${sref} class="sec cmts cm9">
     <div class="cm9a">
     ${html`<div class=${"write"+(fx||txt||err?" on":"")+(err?" err":"")}><textarea placeholder="نظرتان را بنویسید…" aria-label="نظر شما" aria-invalid=${!!err} aria-describedby=${err?"cerr":undefined} value=${txt} onFocus=${()=>setFx(true)} onBlur=${()=>setFx(false)} onInput=${e=>{setTxt(e.target.value);if(err)setErr(null)}}></textarea>
         <${AnimatePresence} initial=${false}>${err&&html`<${motion.p} key=${err} id="cerr" class="ferr" role="alert" initial=${{opacity:0,y:-4}} animate=${{opacity:1,y:0}} exit=${{opacity:0}} transition=${{duration:.25,ease:EASE}}><${I} n="info"/>${CERR[err]}</${motion.p}>`}</${AnimatePresence}>
-        <${AnimatePresence} initial=${false}>${(fx||txt||err)&&html`<${motion.div} class="bar sb2" style=${{overflow:"hidden"}} initial=${{height:0,opacity:0}} animate=${{height:"auto",opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:.3,ease:EASE}}><span>${len>800&&html`<span class=${"num ccount"+(bad?" over":"")}>${nf(len)} از ۱٬۰۰۰</span>`}</span><span class="sendw"><${motion.button} class="send spx2" whileTap=${{scale:.96}} onMouseDown=${e=>e.preventDefault()} onClick=${()=>send(true)}>ارسال با اسپویل</${motion.button}><${motion.button} class="send" whileTap=${{scale:.96}} onMouseDown=${e=>e.preventDefault()} onClick=${()=>send(false)}>ارسال</${motion.button}></span></${motion.div}>`}</${AnimatePresence}></div>`}</div>
+        <${AnimatePresence} initial=${false}>${(fx||txt||err)&&html`<${motion.div} class="sbw" style=${{overflow:"hidden"}} initial=${{height:0,opacity:0,marginTop:-8}} animate=${{height:"auto",opacity:1,marginTop:0}} exit=${{height:0,opacity:0,marginTop:-8}} transition=${{duration:.3,ease:EASE}}><div class="bar sb2"><label class="rswl"><button type="button" role="switch" class="rsw" aria-checked=${sp} onMouseDown=${e=>e.preventDefault()} onClick=${()=>setSp(v=>!v)}><i><${I} n="eyeoff"/></i></button>داستان را لو می‌دهد</label><span>${len>800&&html`<span class=${"num ccount"+(bad?" over":"")}>${nf(len)} از ۱٬۰۰۰</span>`}</span><span class="sendw"><${motion.button} class="send" whileTap=${{scale:.96}} onMouseDown=${e=>e.preventDefault()} onClick=${send}>ارسال</${motion.button}></span></div></${motion.div}>`}</${AnimatePresence}></div>`}</div>
     <div class="cm9m"><div class="sorts"><h3>تعداد نظرات: <span class="num">${fa(total)}</span></h3><span class="sort2" role="group" aria-label="مرتب‌سازی">${[["new","جدیدترین"],["old","قدیمی‌ترین"],["top","محبوب‌ترین"]].map(([k,l])=>html`<button key=${k} aria-pressed=${sort===k} onClick=${()=>setSort(k)}>${l}</button>`)}</span></div>
     
-    <${Motion.LayoutGroup}><div>${list.map(c=>html`<${Comment} key=${c.id} c=${c} rep=${access==="guest"?null:rep} ld=${sort+"|"+flt}/>`)}</div></${Motion.LayoutGroup}></div>
+    <${Motion.LayoutGroup}><div aria-busy=${cl||lmo}>${cl?[0,1,2].map(k=>html`<${SkCmt} key=${"k"+k}/>`):list.map(c=>html`<${Comment} key=${c.id} c=${c} rep=${access==="guest"?null:rep} ld=${sort+"|"+flt}/>`)}${!cl&&lmo&&[0,1].map(k=>html`<${SkCmt} key=${"m"+k}/>`)}</div></${Motion.LayoutGroup}>${!cl&&more<2&&!flt&&html`<div class="cmore"><button disabled=${lmo} onClick=${()=>{setLmo(true);setTimeout(()=>{setMore(m=>m+1);setLmo(false)},900)}}>نمایش دیدگاه‌های بیشتر</button></div>`}</div>
   </section>`;
 }
 const RREASONS=["اسپویل بدون علامت","توهین یا آزار","تبلیغ یا هرزنامه","بی‌ربط به این عنوان","دلیل دیگر"];
@@ -1020,14 +1024,14 @@ function SeasonSheet({t,s,access,onClose,q0,v0}){
 }
 
 function Skel({desk}){
+  const b=(w,h,x)=>html`<div class="sk" style=${{width:w,height:h,...x}}></div>`;const bh=desk?42:38;
+  const story=html`<div class="sec story">${b(70,14)}${b("100%",desk?30:20,{marginTop:12})}${b("62%",desk?30:20,{marginTop:10})}${b("100%",12,{marginTop:18})}${b("100%",12,{marginTop:10})}${b("78%",12,{marginTop:10})}</div>`;
   return html`<div aria-busy="true"><section class="top" style=${{background:"var(--bg)"}}><div class="tc">
-    <div class="sk" style=${{width:140,height:14,marginBottom:16}}></div><div class="sk" style=${{width:desk?380:240,height:desk?100:70}}></div>
-    <div class="sk" style=${{width:180,height:18,marginTop:16}}></div><div class="sk" style=${{width:220,height:14,marginTop:12}}></div>
-    <div class="sk" style=${{width:desk?220:"100%",height:52,marginTop:22,borderRadius:999}}></div>
-    <div style=${{display:"flex",gap:40,justifyContent:desk?"flex-start":"center",marginTop:20}}>${[0,1,2].map(k=>html`<div class="sk" key=${k} style=${{width:48,height:48,borderRadius:"50%"}}></div>`)}</div></div></section>
-    <div class="sec"><div class="sk" style=${{width:80,height:18}}></div><div class="sk" style=${{height:14,marginTop:16}}></div><div class="sk" style=${{height:14,marginTop:10,width:"80%"}}></div></div></div>`;
+    ${b(desk?150:120,desk?74:55)}${b(171,13,{marginTop:15})}
+    <div style=${{display:"flex",flexDirection:desk?"row":"column",justifyContent:"space-between",gap:desk?10:14,marginTop:desk?18:16}}>${b(desk?305:151,desk?17:16,desk?{alignSelf:"center"}:{})}<div style=${{display:"flex",justifyContent:"space-between",gap:12,flex:desk?"0 0 325px":"none"}}>${b(123,15,{alignSelf:"center"})}${b(173,30)}</div></div>
+    <div style=${{display:"flex",gap:desk?8:8,marginTop:desk?18:14}}>${b(desk?198:228,bh,{borderRadius:10})}${[0,1,2].map(k=>html`<div class="sk" key=${k} style=${{width:bh,height:bh,borderRadius:10}}></div>`)}</div></div></section>
+    ${desk?html`<div class="body"><div class="split"><div></div><div class="chaps"><div class="intro">${story}<section class="sec aud">${b("100%",226,{borderRadius:16})}</section></div></div></div></div>`:story}</div>`;
 }
-
 function Review2({st,set}){
   const G=[["kind","صفحه",[["film","فیلم"],["series","سریال"]]],["access","کاربر",[["guest","مهمان"],["nosub","بدون اشتراک"],["sub","با اشتراک"]]],["free","حالت رایگان",[[0,"خاموش"],[1,"روشن"]]],["prog","پیشرفت",[[1,"دیده تا وسط"],[0,"شروع نکرده"]]],["sstat","وضعیت سریال",[["on","در حال پخش"],["break","پایان فصل"],["end","تمام شده"]]],["spoil","بدون اسپویل",[[0,"خاموش"],[1,"روشن"]]],
     ["reviews","نقدها برای خلاصه",[["many","کافی"],["few","کمتر از ۱۰"]]],["trailer","تریلر",[[1,"دارد"],[0,"ندارد"]]],["imdb","امتیاز IMDb",[[1,"دارد"],[0,"ندارد"]]],["rt","امتیاز Rotten Tomatoes",[[1,"دارد"],[0,"ندارد"]]],["music","موسیقی",[[1,"دارد"],[0,"ندارد"]]],
