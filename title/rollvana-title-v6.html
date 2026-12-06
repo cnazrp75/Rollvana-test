@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1205c2">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1205c3">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -1077,7 +1077,7 @@ function App(){
   return html`<${Spoil.Provider} value=${sp}>
     <${Header} user=${st.access!=="guest"} desk=${desk} logo=${st.load?null:M("l-"+t.s+".png")} alt=${t.en}/>
     <${AnimatePresence} mode="wait" initial=${false}>
-      <${motion.div} key=${st.load?"sk":st.kind} class="tinted" style=${{"--acc":"var(--rv-light)",position:"relative"}} initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} transition=${{duration:.3}}>
+      <${motion.div} key=${st.load?"sk":st.kind} class="tinted" style=${{"--acc":"var(--rv-light)","--pst":t.acc,position:"relative"}} initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} transition=${{duration:.3}}>
       ${st.load?html`<${Skel} desk=${desk}/>`:html`
                 <${Top} vote=${vote} t=${t} access=${acc} free=${!!st.free} prog=${prog} desk=${desk} reduced=${reduced} toast=${say} onRate=${()=>dispatchEvent(new CustomEvent("rv-spy",{detail:"s-cmt"}))}/>
         <div class="amb3" aria-hidden="true" style=${{backgroundImage:"url("+M("b-"+t.s+".jpg")+")"}}></div>
