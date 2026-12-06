@@ -1186,7 +1186,11 @@ html.gold body .cm9 .cmore{padding:22px 0 4px}
 html.gold body .cm9 .cmore button{height:36px;padding:0 18px;font-size:12.5px;font-weight:500;color:rgba(242,239,248,.78);box-shadow:inset 0 0 0 1px rgba(242,239,248,.12);background:none}
 @media (hover:hover){html.gold body .cm9 .cmore button:hover{box-shadow:inset 0 0 0 1px rgba(242,239,248,.26);color:var(--ink-1,#F2EFF8)}}
 @media (min-width:1024px){
-html.gold body .split{display:block!important;margin-top:0!important}
+html.gold body .split{display:flex!important;flex-direction:column;align-items:stretch!important;margin-top:0!important}
+html.gold body .split>.chaps{display:contents!important}
+html.gold body .split>.chaps>.intro.intro{order:-1;margin-top:56px!important}
+html.gold body .split>.spy{order:0}
+html.gold body .split>.chaps>*{order:1}
 html.gold body .split>.spy{position:sticky!important;top:76px!important;z-index:15!important;display:block!important;margin:36px calc(var(--pad)*-1) 0!important;padding:0!important;width:auto!important;background:color-mix(in srgb,var(--night-1) 90%,transparent)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;border-bottom:1px solid var(--line-1)!important;box-shadow:none!important;border-radius:0!important}
 html.gold body .split>.spy ol{flex-direction:row!important;gap:30px!important;padding:0 var(--pad)!important;overflow-x:auto!important;scrollbar-width:none}
 html.gold body .split>.spy ol::before{display:none!important}
@@ -1199,5 +1203,39 @@ html.gold body .split>.spy .spi{display:grid!important;width:17px;height:17px;op
 html.gold body .split>.spy .spi svg{width:17px;height:17px}
 html.gold body .split>.spy a[aria-current=location] .spi{opacity:1}
 html.gold body .split>.spy .line2{display:block!important;position:absolute!important;inset:auto 0 0 0!important;width:auto!important;height:2px!important;margin:0!important;border-radius:var(--r-2)!important;background:var(--acc)!important}
-html.gold body .split>.spy+.chaps>.chap:first-child,html.gold body .split>.spy+.chaps>.intro{margin-top:28px!important}
+html.gold body .split>.chaps>.intro+.chap{margin-top:28px!important}
 }
+@media (min-width:1024px){
+html.gold body .chaps .mu8>.mu8h{position:static!important}
+html.gold body .chaps .kcs{display:flex!important;gap:20px!important;overflow-x:auto!important;scroll-snap-type:x mandatory;scrollbar-width:none}
+html.gold body .chaps .kcs>.card,html.gold body .chaps .kcs>.epc{flex:0 0 auto;width:208px!important;scroll-snap-align:start}
+html.gold body .chaps .kcs>.epc{width:365px!important}
+}
+@media (hover:hover){
+html.gold body .cclg a{margin-inline:-10px;padding-inline:10px!important;border-radius:14px;transition:background-color .2s}
+html.gold body .cclg a img,html.gold body .cclg a .ccm{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+html.gold body .cclg a svg{transition:transform .3s cubic-bezier(.22,1,.36,1),color .2s,opacity .2s}
+html.gold body .cclg a:hover{background:rgba(255,255,255,.05)}
+html.gold body .cclg a:hover img,html.gold body .cclg a:hover .ccm{transform:scale(1.05)}
+html.gold body .cclg a:hover b{color:#fff}
+html.gold body .cclg a:hover svg{opacity:1;color:var(--ink-1);transform:rotate(90deg) translateY(3px)}
+html.gold body .mu8o li{margin-inline:-16px;padding-inline:16px;border-radius:12px;transition:background-color .2s}
+html.gold body .mu8o li:hover{background:rgba(255,255,255,.05)!important}
+html.gold body .mu8o li:hover .mu8x b{color:#fff}
+html.gold body .mu8o li:hover .mu8a{color:var(--ink-1)}
+html.gold body .mu8o li.on:hover .mu8a{color:var(--hl,var(--acc))}
+}
+html.gold body .chaps .sec.wide{position:relative}
+html.gold body .chaps .kcsa{position:absolute;top:-52px;left:0;display:flex;gap:8px;z-index:2}
+@media (min-width:1024px){
+html.gold body .chaps .tv9.tv1{display:block!important;max-width:none!important}
+html.gold body .chaps .tv1 .tv9s{max-width:none!important;width:100%;aspect-ratio:auto!important;height:clamp(320px,46vh,440px)}
+html.gold body .chaps .tv1 .tv9s video{object-fit:contain}
+html.gold body .chaps .tv1 .tv9p,html.gold body .chaps .tv1 .tv9p img{width:100%;height:100%}
+html.gold body .chaps .tv1 .tv9p img{object-fit:cover}
+html.gold body .chaps .cclg{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+html.gold body .chaps .cclg a{margin:0!important;padding:10px 14px 10px 16px!important;border-radius:14px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);justify-content:flex-start!important}
+html.gold body .chaps .cclg a span{flex:1 1 auto!important}
+html.gold body .chaps .cclg a:hover{background:rgba(255,255,255,.07)}
+}
+@media (min-width:1024px){html.gold body .split .cm9a{top:145px!important}}
