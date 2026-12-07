@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
-<link rel="stylesheet" href="rollvana-title-v6.css?v=1205c9">
+<link rel="stylesheet" href="rollvana-title-v6.css?v=1205ca">
 </head><body>
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -20,7 +20,7 @@ const {useState,useEffect,useRef,useCallback,useLayoutEffect}=React;
 const {motion,AnimatePresence,useReducedMotion,useMotionValue,useTransform,useScroll,useSpring}=Motion;
 const html=htm.bind(React.createElement);
 const Q=new URLSearchParams(location.search);
-const M=s=>"../home/media/"+s;
+const M=s=>"../home/media/"+s;const TAR={"dune-part-two":"1920/1004","severance":"1920/800"};
 const {EASE,ITEM,SPR,SOFT,Slot,AnimChars,Words,Fade,Cross,Count,Flip,GenreMorph,Runtime,Fill,Drift}=RVM;
 const INFO={hide:{},show:r=>({transition:{staggerChildren:r?0:.07,delayChildren:r?0:.1}}),out:r=>({opacity:0,transition:{duration:r?.1:.16,ease:"easeIn"}})};
 
@@ -466,7 +466,7 @@ function TrailerModal({t,onClose}){
 function Trailers({t}){
   const [go,setGo]=useState(false);const tr=t.trs[0];const fr=M("tf-"+t.s+"-0.jpg");
   return html`<div class="tv9 tv1">
-    <div class="tv9s">${go?html`<video src=${M("t-"+t.s+".mp4")} controls autoPlay playsInline poster=${fr} onEnded=${()=>setGo(false)}></video>`
+    <div class="tv9s" style=${{"--ar":TAR[t.s]||"16/9"}}>${go?html`<video src=${M("t-"+t.s+".mp4")} controls autoPlay playsInline poster=${fr} onEnded=${()=>setGo(false)}></video>`
       :html`<button class="tv9p" onClick=${()=>setGo(true)} aria-label=${"پخش "+tr[0]}><img src=${fr} alt=""/><span class="tv9g"><svg viewBox="0 0 24 24" dangerouslySetInnerHTML=${{__html:ICON.play}}></svg></span></button>`}</div>
   </div>`;
 }
@@ -524,7 +524,7 @@ function Top({t,access,free,prog,desk,reduced,toast,onRate,vote}){
         paths=${[["M7 5L10.5 5L10.5 19L7 19Z","M7.5 4.8L19 12L19 12L7.5 19.2Z"],["M13.5 5L17 5L17 19L13.5 19Z","M19 12L19 12L19 12L19 12Z",1]]}/>
     </div>`;
   const usr=html`<div class="usr">
-          <div class="uscore"><span class="uval"><img class="rvm" src="../brand/rollvana-r-mark-ali-96.png" alt="" width="35" height="16"/><b class="en">${vote.pct}%</b><small class="vcnt">(<bdi class="en">${Number(vote.n).toLocaleString("en")}</bdi> رأی)</small></span></div>
+          <div class="uscore"><span class="uval"><svg class="rvm rvf" viewBox="10 10 80 80" width="16" height="16" aria-hidden="true"><path d="M10,10H46V26H26V46H10Z" fill="#F5C451"/><path d="M90,90H54V74H74V54H90Z" fill="#F5C451"/></svg><b class="en">${vote.pct}%</b><small class="vcnt">(<bdi class="en">${Number(vote.n).toLocaleString("en")}</bdi> رأی)</small></span></div>
           <${URate} v=${vote} access=${access}/>
         </div>`;
   return html`<section class="top">
@@ -533,7 +533,7 @@ function Top({t,access,free,prog,desk,reduced,toast,onRate,vote}){
     <div class="grade"></div>
     <${TLogo} src=${M("l-"+t.s+".png")} desk=${desk}/>
       <${motion.div} class="tc" variants=${INFO} initial="hide" animate="show" custom=${reduced}>
-      <${motion.div} class="thead" variants=${ITEM} custom=${reduced}><h1 class="tl"><span class="vh">${t.en}</span><span class="tn tnk3"><span class="kk3"><span class="mk">${t.kind==="film"?"فیلم":"سریال"}</span><i class="ksep" aria-hidden="true"></i><span class="ky num">${fa(t.y)}</span></span><b>${t.fa}</b></span></h1>${ctl}</${motion.div}>
+      ${desk&&ctl}<${motion.div} class="thead" variants=${ITEM} custom=${reduced}><h1 class="tl"><span class="vh">${t.en}</span><span class="tn tnk3"><span class="kk3"><span class="mk">${t.kind==="film"?"فیلم":"سریال"}</span><i class="ksep" aria-hidden="true"></i><span class="ky num">${fa(t.y)}</span></span><b>${t.fa}</b></span></h1>${!desk&&ctl}</${motion.div}>
       <${motion.div} class="minfo" variants=${ITEM} custom=${reduced}>
         <div class="tmeta mline"><span class="mg"><span class="mgg">${t.g.map((g,k)=>html`${k?"، ":""}<a class="gl" href=${genreHref(g,t.kind)}>${g}</a>`)}</span></span><i class="sep" aria-hidden="true"></i><span>${t.rt}</span></div>
       </${motion.div}>
@@ -571,8 +571,9 @@ function Acts({t,access,free,prog,reduced,toast,ctl,side}){
   return html`<section class="sec actsec">
       <div class="acts">
       <${motion.div} class="row1" initial=${{opacity:0,y:reduced?0:8}} whileInView=${{opacity:1,y:0}} viewport=${{once:true}} transition=${{duration:.4,ease:EASE}}>
-        <${MainBtn} t=${t} access=${access} prog=${prog} reduced=${reduced}/>
-        ${keep}
+        ${side?html`<div class="rmain"><${MainBtn} t=${t} access=${access} prog=${prog} reduced=${reduced}/>
+        ${keep}</div>`:html`<${MainBtn} t=${t} access=${access} prog=${prog} reduced=${reduced}/>
+        ${keep}`}
         ${side&&html`<div class="rside rpanel rin">${side}</div>`}
       </${motion.div}>
       </div>
@@ -1033,9 +1034,13 @@ function Skel({desk}){
   const b=(w,h,x)=>html`<div class="sk" style=${{width:w,height:h,...x}}></div>`;const bh=desk?42:38;
   const story=html`<div class="sec story">${b(70,14)}${b("100%",desk?30:20,{marginTop:12})}${b("62%",desk?30:20,{marginTop:10})}${b("100%",12,{marginTop:18})}${b("100%",12,{marginTop:10})}${b("78%",12,{marginTop:10})}</div>`;
   return html`<div aria-busy="true"><section class="top" style=${{background:"var(--bg)"}}><div class="tc">
+    ${desk?html`<div style=${{display:"flex",alignItems:"center",minHeight:74}}>${b(150,74)}<div style=${{position:"absolute",left:40,alignSelf:"flex-start",marginTop:-14,display:"flex"}}>${b(42,42,{borderRadius:10})}${b(42,42,{borderRadius:10})}</div></div>${b(171,13,{marginTop:19})}
+    <div style=${{display:"flex",alignItems:"center",height:32,marginTop:18}}>${b(305,17)}</div>
+    <div style=${{display:"flex",alignItems:"center",gap:13,height:32,marginTop:18}}>${b(131,15)}${b(180,32,{borderRadius:10})}</div>
+    <div style=${{position:"absolute",left:40,bottom:28,display:"flex",gap:8}}>${b(198,42,{borderRadius:10})}${[0,1,2].map(k=>html`<div class="sk" key=${k} style=${{width:42,height:42,borderRadius:10}}></div>`)}</div>`:html`
     ${b(desk?150:120,desk?74:55)}${b(171,13,{marginTop:15})}
     <div style=${{display:"flex",flexDirection:desk?"row":"column",justifyContent:"space-between",gap:desk?10:14,marginTop:desk?18:16}}>${b(desk?305:151,desk?17:16,desk?{alignSelf:"center"}:{})}<div style=${{display:"flex",justifyContent:"space-between",gap:12,flex:desk?"0 0 325px":"none"}}>${b(123,15,{alignSelf:"center"})}${b(173,30)}</div></div>
-    <div style=${{display:"flex",gap:desk?8:8,marginTop:desk?18:14}}>${b(desk?198:228,bh,{borderRadius:10})}${[0,1,2].map(k=>html`<div class="sk" key=${k} style=${{width:bh,height:bh,borderRadius:10}}></div>`)}</div></div></section>
+    <div style=${{display:"flex",gap:desk?8:8,marginTop:desk?18:14}}>${b(desk?198:228,bh,{borderRadius:10})}${[0,1,2].map(k=>html`<div class="sk" key=${k} style=${{width:bh,height:bh,borderRadius:10}}></div>`)}</div>`}</div></section>
     ${desk?html`<div class="body"><div class="split"><div></div><div class="chaps"><div class="intro">${story}<section class="sec aud">${b("100%",226,{borderRadius:16})}</section></div></div></div></div>`:story}</div>`;
 }
 function Review2({st,set}){
