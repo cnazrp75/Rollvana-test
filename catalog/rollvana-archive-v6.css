@@ -141,3 +141,22 @@ html.gold body .av6 .gc[aria-pressed=false]:hover{background:rgba(255,255,255,.1
 html.gold body .av6 .axbtn:hover,html.gold body .fsheet .cta:hover{background:var(--rv-light-hi,#F8D57A)}
 }
 html.gold body .hdr .login{height:44px!important;border-radius:10px!important;padding:0 16px!important;font-size:14px!important;background:rgba(255,255,255,.06)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html{scrollbar-gutter:stable}
+html.gold body .sheet.fsheet{overflow:hidden!important;display:flex!important;flex-direction:column}
+html.gold body .sheet.fsheet>.grab,html.gold body .sheet.fsheet>.x{flex:none}
+html.gold body .sheet.fsheet>.fsh{flex:1 1 auto;min-height:0!important;display:flex;flex-direction:column;overflow:hidden}
+html.gold body .sheet.fsheet .fsh-h,html.gold body .sheet.fsheet .fsh-f{flex:none}
+html.gold body .sheet.fsheet .fsh-f{position:relative!important;bottom:auto;margin-top:0!important}
+html.gold body .sheet.fsheet .fsh-b{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+html.gold body .sheet.fsheet .fsh-b::-webkit-scrollbar{width:12px}
+html.gold body .sheet.fsheet .fsh-b::-webkit-scrollbar-track{background:transparent;margin:22px 0}
+html.gold body .sheet.fsheet .fsh-b::-webkit-scrollbar-thumb{background:rgba(242,239,248,.16);border:4px solid transparent;background-clip:padding-box;border-radius:10px}
+html.gold body .sheet.fsheet .fsh-b::-webkit-scrollbar-thumb:hover{background-color:rgba(242,239,248,.28)}
+@supports not selector(::-webkit-scrollbar){html.gold body .sheet.fsheet .fsh-b{scrollbar-width:thin;scrollbar-color:rgba(242,239,248,.2) transparent}}
+@media (min-width:1024px){html.gold body .sheet.fsheet.modal{position:fixed!important;inset:0!important;margin:auto!important;width:min(640px,90vw)!important;height:fit-content!important;max-height:88vh!important;border-radius:24px!important;box-shadow:0 0 0 1px var(--line-2),0 40px 120px rgba(0,0,0,.7)!important}
+html.gold body .sheet.fsheet.modal .x{top:18px!important;left:18px!important}
+html.gold body .sheet.fsheet.modal .fsh-h{padding:22px 26px 6px 72px}
+html.gold body .sheet.fsheet.modal .fsh-b{padding:16px 26px 24px}
+html.gold body .sheet.fsheet.modal .fsh-f{padding:16px 26px 24px}}
+html.gold body .av6 .axsf:focus-within{background:rgba(255,255,255,.09)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.32)!important}
+html.gold body .av6 .axsf input:focus,html.gold body .av6 .axsf input:focus-visible{outline:none!important;box-shadow:none!important}

@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
 <link rel="stylesheet" href="rollvana-archive-v6-chrome.css?v=1">
-<link rel="stylesheet" href="rollvana-archive-v6.css?v=1">
+<link rel="stylesheet" href="rollvana-archive-v6.css?v=3">
 </head><body class="axpage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -593,16 +593,16 @@ function Applied({f,setF,clear}){
 function FilterSheet({open,close,draft,setDraft,apply,desk,back}){
   const reduced=useReducedMotion();const xRef=useRef();const dc=useDragControls();const grab=e=>{if(!desk&&!reduced)dc.start(e)};
   useEffect(()=>{if(!open)return;const k=e=>{if(e.key==="Escape")close()};addEventListener("keydown",k);
-    if(!desk)document.body.style.overflow="hidden";const t=setTimeout(()=>xRef.current&&xRef.current.focus({preventScroll:true}),60);
+    document.body.style.overflow="hidden";const t=setTimeout(()=>xRef.current&&xRef.current.focus({preventScroll:true}),60);
     return()=>{removeEventListener("keydown",k);document.body.style.overflow="";clearTimeout(t);back()}},[open,desk]);
   const d=draft||blank();const n=count(d);
   const tog=(key,v)=>setDraft({...d,[key]:d[key].includes(v)?d[key].filter(x=>x!==v):[...d[key],v]});
   const imdbO=[[0,"همه"],...[6,7,8,9].map(v=>[v,html`<bdi class="sx" dir="ltr">${v}+</bdi>`,"حداقل "+v])];
   return html`<${AnimatePresence}>${open&&html`<${React.Fragment} key="fs">
     <${motion.div} class="scrim" onClick=${close} initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} transition=${{duration:.25}}/>
-    <${motion.div} class="sheet fsheet" role="dialog" aria-modal="true" aria-labelledby="fsh-t"
-        initial=${reduced?{opacity:0}:desk?{x:"100%"}:{y:"100%"}} animate=${desk?{x:0,opacity:1}:{y:0,opacity:1}} exit=${reduced?{opacity:0}:desk?{x:"100%"}:{y:"100%"}}
-        transition=${reduced?{duration:.15}:desk?PANEL:SHEET}
+    <${motion.div} class=${"sheet fsheet"+(desk?" modal":"")} role="dialog" aria-modal="true" aria-labelledby="fsh-t"
+        initial=${reduced?{opacity:0}:desk?{opacity:0,scale:.96}:{y:"100%"}} animate=${desk?{opacity:1,scale:1}:{y:0,opacity:1}} exit=${reduced?{opacity:0}:desk?{opacity:0,scale:.96}:{y:"100%"}}
+        transition=${reduced?{duration:.15}:{type:"spring",stiffness:300,damping:34}}
         drag=${desk||reduced?false:"y"} dragControls=${dc} dragListener=${false} dragConstraints=${{top:0,bottom:0}} dragElastic=${{top:0,bottom:.6}} onDragEnd=${(e,i)=>{if(i.offset.y>120||i.velocity.y>600)close()}}>
       <div class="grab" onPointerDown=${grab} style=${{touchAction:"none"}}><i></i></div>
       <button class="x" ref=${xRef} onClick=${close} aria-label="بستن فیلترها"><${I} n="x2"/></button>
