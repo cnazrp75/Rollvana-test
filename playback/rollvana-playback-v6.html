@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../system/rollvana-tokens.css"><link rel="stylesheet" href="../system/rollvana-base.css"><link rel="stylesheet" href="../system/rollvana-title.css"><link rel="stylesheet" href="../system/rollvana-player.css">
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
-<link rel="stylesheet" href="rollvana-playback-v6.css?v=1208d">
+<link rel="stylesheet" href="rollvana-playback-v6.css?v=1209h">
 <style>
 html{scrollbar-width:none;background:var(--film)}
 html::-webkit-scrollbar{display:none}
@@ -65,8 +65,8 @@ const PARTNAME={recap:"خلاصه‌ی هوشمند",intro:"تیتراژ آغا�
 const PARTS0=S==="noparts"?[["main",0,T.dur]]:S==="short"?[["recap",0,10],["intro",10,95],["main",95,3440],["outro",3440,3600]]:T.parts;
 const RCW=.16,RCH=1.5;
 const RCS=(()=>{let t=1;return RCT.split(/(?<=[.!؟؛])\s+/).filter(Boolean).flatMap(x=>{if(x.split(" ").length<=11)return [x];const o=[];x.split(/(?<=،)\s+/).forEach(c=>{const l=o[o.length-1];if(l&&(l+" "+c).split(" ").length<=11)o[o.length-1]=l+" "+c;else o.push(c)});return o}).flatMap(function f(x){const w=x.split(" ");if(w.length<=11)return [x];const m=w.length/2;let k=-1;w.forEach((q,i)=>{if(i>=4&&i<=w.length-4&&["و","که","تا","ولی","اما"].includes(q)&&(k<0||Math.abs(i-m)<Math.abs(k-m)))k=i});if(k<0)k=Math.round(m);return [...f(w.slice(0,k).join(" ")),...f(w.slice(k).join(" "))]}).map(x=>{const w=x.split(" ");const o={w,s:t,e:t+.4+w.length*RCW+(/[.!؟]$/.test(x)?RCH:.7)};t=o.e;return o})})();
-const RCLEN=Math.ceil(RCS[RCS.length-1].e)+1;
-const RCWORDS=RCS.flatMap(x=>x.w.map((w,i)=>({w,t:x.s+.4+i*RCW})));
+const RCWORDS=RCS.flatMap(x=>x.w).map((w,i)=>({w,t:1.4+i*RCW}));
+const RCLEN=Math.ceil(RCWORDS[RCWORDS.length-1].t+RCH)+1;
 const RCFILM=PARTS0===T.parts;
 const RCMID=KIND==="film"||Q.has("mid");
 const RC0=RCMID?T.resume:0;
@@ -184,6 +184,17 @@ function Countdown({left,run,r}){
   </div>`;
 }
 
+function SeasonPick({val,set}){
+  const [open,setOpen]=useState(false);const ref=useRef();const ks=Object.keys(EPN).map(Number);
+  useEffect(()=>{if(!open)return;const c=e=>{if(ref.current&&!ref.current.contains(e.target))setOpen(false)};const k=e=>{if(e.key==="Escape"){e.stopPropagation();setOpen(false)}};addEventListener("pointerdown",c);addEventListener("keydown",k,true);return()=>{removeEventListener("pointerdown",c);removeEventListener("keydown",k,true)}},[open]);
+  const chev=html`<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`;
+  return html`<div class="ssp" ref=${ref}>
+    <button class="sspb" aria-haspopup="listbox" aria-expanded=${open} onClick=${()=>setOpen(o=>!o)}><span>فصل ${fa(val)}</span><small>${fa(EPN[val].length)} قسمت</small>${chev}</button>
+    <${AnimatePresence}>${open&&html`<${motion.ul} class="sspm" role="listbox" initial=${{opacity:0,y:-4}} animate=${{opacity:1,y:0}} exit=${{opacity:0,y:-4}} transition=${{duration:.16}}>
+      ${ks.map(k=>html`<li key=${k}><button role="option" aria-selected=${k===val} onClick=${()=>{set(k);setOpen(false)}}><span>فصل ${fa(k)}</span><small>${fa(EPN[k].length)} قسمت</small>${k===val&&html`<${I} n="check"/>`}</button></li>`)}
+    </${motion.ul}>`}</${AnimatePresence}>
+  </div>`;
+}
 function Eps({st,set,close}){
   const [sn,setSn]=useState(S==="eps-s2"?2:T.season||1);
   const list=useRef(null);
@@ -193,7 +204,7 @@ function Eps({st,set,close}){
   const wheel=e=>{const el=list.current;if(el&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){el.scrollLeft-=e.deltaY}};
   useEffect(()=>{const t=setTimeout(mark,80);return()=>clearTimeout(t)},[sn]);
   useEffect(()=>{const el=list.current&&list.current.querySelector("[aria-current=true]");if(el)el.scrollIntoView({block:"nearest",inline:"center"})},[sn]);
-  return html`<div class="epx-h"><div class="vp-eps-tabs" role="tablist" aria-label="فصل‌ها">${[1,2].map(n=>html`<button key=${n} role="tab" aria-selected=${sn===n} onClick=${()=>setSn(n)}>${sn===n&&html`<${motion.i} layoutId="snth" class="sg" transition=${{duration:.3,ease:EASE}}/>`}<span>فصل ${fa(n)}</span></button>`)}</div><span class="epx-n"></span><button class="ib" onClick=${close} aria-label="بستن"><${I} n="x"/></button></div>
+  return html`<div class="epx-h"><${SeasonPick} val=${sn} set=${setSn}/><span class="epx-n"></span><button class="ib" onClick=${close} aria-label="بستن"><${I} n="x"/></button></div>
     <div class="epwrap" data-a=${edge.a} data-b=${edge.b}><${motion.div} key=${sn} class="vp-eps ep2" role="list" ref=${list} onScroll=${mark} onWheel=${wheel} initial=${{opacity:0,x:sn===1?28:-28}} animate=${{opacity:1,x:0}} transition=${{duration:.32,ease:EASE}}>${EPN[sn].map((nm,i)=>{const e=i+1;const cur=sn===(T.season||1)&&e===st.ep;const done=sn<(T.season||1)||(sn===(T.season||1)&&e<st.ep);const name=LONG&&sn===1&&e===5?EPLONG:nm;
       return html`<button key=${sn+"-"+e} role="listitem" class="vp-ep-i" data-done=${done&&!cur} aria-current=${cur} aria-label=${"فصل "+fa(sn)+"، قسمت "+fa(e)+"، "+name+(cur?"، در حال پخش":"")} onClick=${()=>{set({ep:e,epS:sn});close()}}>
         <span class="th"><img src=${"../home/media/e-sev-"+sn+"-"+e+".jpg"} alt="" loading="lazy"/>${cur&&html`<span class="pg"><i style=${{width:"49%"}}></i></span>`}</span>
@@ -244,9 +255,9 @@ function Menu({id,go,close,st,set,mode,r,maxH}){
       <div class="vp-sep"></div>
       <${Row} drill onClick=${()=>go("subs-style")} label="ظاهر" val=${SIZES.find(x=>x[0]===st.size)[1]+" · "+SUBC[st.color][0]+" · "+SUBBG.find(x=>x[0]===st.bg)[1]}/>
       <${Row} drill onClick=${()=>go("subs-sync")} label="هماهنگی زمان" val=${st.sync===0?"هم‌زمان":syncNum(st.sync)+" "+syncWord(st.sync)}/>`,
-    "subs-style":()=>html`<div class="vp-set col2"><span>اندازه</span>
+    "subs-style":()=>html`<div class="vp-set col2"><span>اندازه <i>${SIZES.find(x=>x[0]===st.size)[1]}</i></span>
         <div class="seg5 sz" role="radiogroup" aria-label="اندازه‌ی زیرنویس">${SIZES.map(([k,l],i)=>html`<button key=${k} role="radio" aria-checked=${st.size===k} aria-label=${l} onClick=${()=>set({size:k})}>${st.size===k&&html`<${motion.span} class="ind" layoutId="subsize" transition=${r?{duration:0}:SPR}/>`}<span class="aa" style=${{fontSize:[12,14.5,17,20,23][i]+"px"}}>آ</span></button>`)}</div></div>
-      <div class="vp-set swr"><span>رنگ</span>
+      <div class="vp-set swr"><span>رنگ <i>${SUBC[st.color][0]}</i></span>
         <div class="vp-sws" role="radiogroup" aria-label="رنگ زیرنویس">${Object.entries(SUBC).map(([k,[l,c]])=>html`<button key=${k} role="radio" aria-checked=${st.color===k} aria-label=${l} onClick=${()=>set({color:k})} style=${{"--c":c}}><i></i></button>`)}</div></div>
       <div class="vp-set col2"><span>پس‌زمینه</span>
         <div class="seg5 three bgs" role="radiogroup" aria-label="پس‌زمینه‌ی زیرنویس">${SUBBG.map(([k,l])=>html`<button key=${k} role="radio" aria-checked=${st.bg===k} onClick=${()=>set({bg:k})}>${st.bg===k&&html`<${motion.span} class="ind" layoutId="subbg" transition=${r?{duration:0}:SPR}/>`}${l}</button>`)}</div></div>`,
@@ -289,7 +300,7 @@ function Menu({id,go,close,st,set,mode,r,maxH}){
           <button class="ib" onClick=${close} aria-label="بستن"><${I} n="x"/></button>
         </div>
         <${AnimatePresence} initial=${false} mode="popLayout" custom=${dir}>
-          <${motion.div} key=${id} class="vp-menu-l" custom=${dir} variants=${{in:d=>r?{opacity:0}:{opacity:0,x:-28*d},on:{opacity:1,x:0},out:d=>r?{opacity:0}:{opacity:0,x:28*d}}} initial="in" animate="on" exit="out" transition=${{duration:.22,ease:EASE,opacity:{duration:.15,ease:EASE}}}>${body[id]()}</${motion.div}>
+          <${motion.div} key=${id} class="vp-menu-l" custom=${dir} variants=${{in:d=>r?{opacity:0}:{opacity:0,x:-28*d},on:{opacity:1,x:0,pointerEvents:"auto"},out:d=>r?{opacity:0,pointerEvents:"none"}:{opacity:0,x:28*d,pointerEvents:"none"}}} initial="in" animate="on" exit="out" transition=${{duration:.22,ease:EASE,opacity:{duration:.15,ease:EASE}}}>${body[id]()}</${motion.div}>
         </${AnimatePresence}>
       </div>
     </${motion.div}>
@@ -304,16 +315,16 @@ function Share({time,close,mode,r,ep,sn}){
   const url=base+(from?"?t="+Math.round(t0):"");
   const whole=KIND==="film"?"کل فیلم":"کل قسمت";
   useEffect(()=>{if(!ok)return;const t=setTimeout(()=>setOk(false),2400);return()=>clearTimeout(t)},[ok]);
-  const send=()=>{const u="https://"+url,tx=ENAME+" · "+SUBLINE(ep||T.ep,sn);if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:tx,url:u}).catch(()=>{})}else{window.open("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(tx),"_blank","noopener")}};
   const port=mode==="port";
   const off=r?{opacity:0}:port?{y:"100%"}:{opacity:0,scale:.96,y:10};
   return html`<${React.Fragment}>
     <${motion.div} class="scrim" onClick=${close} initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} transition=${{duration:.2}}/>
     <div class="shr-w">
-    <${motion.div} class="shr" role="dialog" aria-modal="true" aria-label="هم‌رسانی"
+    <${motion.div} class="shr" role="dialog" aria-modal="true" aria-label="اشتراک‌گذاری"
       initial=${off} animate=${{opacity:1,scale:1,y:0}} exit=${{...off,transition:{duration:.18,ease:EASE}}} transition=${{duration:.28,ease:EASE}}
       drag=${port?"y":false} dragConstraints=${{top:0,bottom:0}} dragElastic=${{top:0,bottom:.6}} onDragEnd=${(e,i)=>{if(i.offset.y>120||i.velocity.y>600)close()}}>
-      <button class="x" onClick=${close} aria-label="بستن"><${I} n="x"/></button>
+      <div class="vp-menu-h"><h2>اشتراک‌گذاری</h2><button class="ib" onClick=${close} aria-label="بستن"><${I} n="x"/></button></div>
+      <div class="shr-in">
       <div class="shr-pic"><img src=${T.poster} alt=""/><${AnimatePresence} initial=${false}>${from&&html`<${motion.b} key="t" initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} transition=${{duration:.15}}><${I} n="play"/>از ${fmt(t0)}</${motion.b}>`}</${AnimatePresence}></div>
       <div class="shr-b">
         <div class="shr-t"><h2><bdi dir="ltr" lang="en">${ENAME}</bdi></h2><p>${SUBLINE(ep||T.ep,sn)}</p></div>
@@ -321,7 +332,7 @@ function Share({time,close,mode,r,ep,sn}){
         <button class="shr-copy" onClick=${()=>{try{navigator.clipboard.writeText("https://"+url)}catch(e){}setOk(true)}}>
           <bdi dir="ltr">${url}</bdi>
           <span class="go"><${I} n=${ok?"check":"link"}/><${Swap} k=${ok} r=${r} cls="w">${ok?"کپی شد":"کپی لینک"}</${Swap}></span></button>
-        <button class="shr-tg" onClick=${send}><span class="tgi"><${I} n="tg"/></span>فرستادن در تلگرام</button>
+      </div>
       </div>
     </${motion.div}>
     </div>
@@ -499,8 +510,8 @@ function Player(){
           <${motion.button} class="vp-play" data-state=${playing?"playing":"paused"} data-load=${buffering} whileTap=${r?undefined:PRESS} onClick=${toggle} aria-label=${buffering?"در حال بارگذاری":playing?"توقف":"پخش"} title=${playing?"توقف (Space)":"پخش (Space)"}>
             <${motion.span} class="vp-glyph" initial=${false} animate=${buffering?{opacity:0,scale:r?1:.55}:{opacity:1,scale:1}} transition=${{duration:r?.15:.28,ease:EASE}}><${PlayGlyph} playing=${playing} r=${r}/></${motion.span}>
             ${!r&&pulse>0&&html`<${motion.span} key=${String(playing)} class="vp-ring" initial=${{opacity:.8,scale:1}} animate=${{opacity:0,scale:1.6}} transition=${{duration:.5,ease:"easeOut"}}/>`}
-            <${AnimatePresence}>${buffering&&html`<${motion.span} key="cm" class="vp-comet" initial=${r?{opacity:0}:{opacity:0,scale:.6}} animate=${{opacity:1,scale:1}} exit=${r?{opacity:0}:{opacity:0,scale:.6}} transition=${{duration:r?.15:.28,ease:EASE}}><span class="g">${[0,1,2,3,4,5].map(i=>html`<span key=${i} style=${{"--i":i}}><i></i></span>`)}</span></${motion.span}>`}</${AnimatePresence}>
-            ${buffering&&html`<span class="vp-wait" role="status" style=${{transform:"translateX(-50%)"}}>در حال بارگذاری…</span>`}
+            <${AnimatePresence}>${buffering&&html`<${motion.span} key="cm" class="vp-comet" initial=${r?{opacity:0}:{opacity:0,scale:.6}} animate=${{opacity:1,scale:1}} exit=${r?{opacity:0}:{opacity:0,scale:.6}} transition=${{duration:r?.15:.28,ease:EASE}}><svg class="g" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-opacity=".18" stroke-width="3"/><circle class="arc" cx="24" cy="24" r="20" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="32 126"/></svg></${motion.span}>`}</${AnimatePresence}>
+            
           </${motion.button}>
           <${motion.button} class="vp-jump" whileTap=${r?undefined:PRESS} disabled=${!started} onClick=${()=>jump(8)} aria-label="۸ ثانیه جلو" title="۸ ثانیه جلو (→)">
             <${motion.span} class="arc" key=${flash&&flash.d>0?flash.id:"a"} initial=${r||!flash||flash.d<0?false:{rotate:38}} animate=${{rotate:0}} transition=${SNAP}><${I} n="cw"/></${motion.span}><b>${fa(8)}</b>
@@ -516,7 +527,8 @@ function Player(){
         ${cue==="intro"&&html`<${motion.button} key="intro" class="vp-skip" ...${cueM} whileTap=${r?undefined:PRESS} onClick=${()=>seek(part[2])}>رد کردن تیتراژ<${I} n="skip"/></${motion.button}>`}
         ${cue==="next"&&html`<${motion.div} key="nextb" class="nxc" role="region" aria-label="قسمت بعد" ...${cueM}>
           <button class="nxb-x" onClick=${()=>cancelled?setTime(DUR):setCancelled(true)} aria-label=${cancelled?"بستن":"لغو پخش خودکار"}><${I} n="x"/></button>
-          <button class="nxc-go" onClick=${()=>setLeft(0)}><img src=${T.next} alt=""/><span class="tx"><small>قسمت بعد${!cancelled&&html` · <b>${fa(left)}</b> ثانیه`}</small><b class="t">${fa(ep+1)} · ${LONG?"تویی که هستی؛ کتابی که نباید به طبقه‌ی جداشده‌ها می‌رسید و حالا دست‌به‌دست می‌چرخد":T.nextName}</b></span><span class="pl">${!cancelled&&html`<svg class="rg" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><${motion.circle} class="pg" cx="24" cy="24" r="22" initial=${{pathLength:1-left/10}} animate=${{pathLength:counting&&!r?1:1-left/10}} transition=${counting&&!r?{duration:left,ease:"linear"}:{duration:0}}/></svg>`}<${I} n="play"/></span></button>
+          <button class="nxc-go" onClick=${()=>setLeft(0)}><img src=${T.next} alt=""/><span class="tx"><small>قسمت بعد${!cancelled&&html` · <b>${fa(left)}</b> ثانیه`}</small><b class="t">${fa(ep+1)} · ${LONG?"تویی که هستی؛ کتابی که نباید به طبقه‌ی جداشده‌ها می‌رسید و حالا دست‌به‌دست می‌چرخد":T.nextName}</b></span></button>
+          ${!cancelled&&html`<span class="nxp" aria-hidden="true"><${motion.i} style=${{originX:1}} initial=${{scaleX:1-left/10}} animate=${{scaleX:counting&&!r?1:1-left/10}} transition=${counting&&!r?{duration:left,ease:"linear"}:{duration:0}}/></span>`}
         </${motion.div}>`}
         </${AnimatePresence}>
     </${motion.div}>
