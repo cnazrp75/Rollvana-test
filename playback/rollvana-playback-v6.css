@@ -10,3 +10,7 @@ html.gold body main.vp :is(.vp-sws button i,.vp-swatch i){border-radius:var(--rv
 html.gold body .vp-dlg-a .cta{background:var(--rv-light)!important;color:var(--rv-on-light)!important;box-shadow:none!important}
 html.gold body .vp-dlg-a .cta:hover{background:var(--rv-light-hi)!important}
 html.gold body .vp-dlg-a .cta svg{color:var(--rv-on-light)}
+html.gold body main.vp .shr-seg{grid-template-columns:repeat(2,1fr);border-radius:var(--rv-r-ctl)}
+html.gold body main.vp .shr-seg button{min-height:42px;font-size:13px;font-weight:600;border-radius:var(--rv-r-small);font-variant-numeric:tabular-nums}
+html.gold body main.vp .shr-seg button .ind{border-radius:var(--rv-r-small)}
+html.gold body main.vp .vp-name bdi,html.gold body main.vp .shr-t h2 bdi{letter-spacing:0}

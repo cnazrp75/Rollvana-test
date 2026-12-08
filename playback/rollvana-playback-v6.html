@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../system/rollvana-tokens.css"><link rel="stylesheet" href="../system/rollvana-base.css"><link rel="stylesheet" href="../system/rollvana-title.css"><link rel="stylesheet" href="../system/rollvana-player.css">
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
-<link rel="stylesheet" href="rollvana-playback-v6.css?v=1208a">
+<link rel="stylesheet" href="rollvana-playback-v6.css?v=1208b">
 <style>
 html{scrollbar-width:none;background:var(--film)}
 html::-webkit-scrollbar{display:none}
@@ -44,12 +44,12 @@ const KIND=(Q.get("k")==="film"||S==="end"||S==="credits")?"film":"series";
 const LONG=Q.has("long")||S==="eps-long",RM=Q.has("rm");
 const MD="media/standin-";
 const TITLES={
-series:{name:"جدایی",longName:"جدایی: روایت کارمندانی که خاطره‌ی کار و زندگی‌شان را از هم جدا کرده‌اند",ep:3,epName:"تا ابد",nextName:"تویی که هستی",season:1,dur:2952,parts:[["recap",0,88],["intro",88,176],["main",176,2800],["outro",2800,2952]],video:"../home/media/t-severance.mp4",loop:21,at:5.5,poster:MD+"sev-frame.jpg",ar:1920/800,scrub:MD+"sev-scrub-",frames:12,next:MD+"sev-next.jpg",dub:!Q.has("nodub"),resume:1450,home:"صفحه‌ی سریال",link:"rollvana.tv/watch/severance/s1e3",
+series:{name:"جدایی",en:"Severance",enLong:"Severance: The Workers Who Split Their Memories in Two",longName:"جدایی: روایت کارمندانی که خاطره‌ی کار و زندگی‌شان را از هم جدا کرده‌اند",ep:3,epName:"تا ابد",nextName:"تویی که هستی",season:1,dur:2952,parts:[["recap",0,88],["intro",88,176],["main",176,2800],["outro",2800,2952]],video:"../home/media/t-severance.mp4",loop:21,at:5.5,poster:MD+"sev-frame.jpg",ar:1920/800,scrub:MD+"sev-scrub-",frames:12,next:MD+"sev-next.jpg",dub:!Q.has("nodub"),resume:1450,home:"صفحه‌ی سریال",link:"rollvana.tv/watch/severance/s1e3",
 subs:[["مارک، امروز در Lumon چه گذشت؟","Mark, how was your day at Lumon?"],["هیچ‌چیز یادم نیست؛ قرار هم همین بود.","I don't remember a thing. That was the deal."],["پس چرا این‌قدر خسته‌ای؟","Then why are you so tired?"]],
 recapOf:"فصل ۱، قسمت‌های ۱ و ۲",
 recap:"مارک در شرکت لومن کار می‌کند؛ جایی که کارمندانش با یک جراحی، حافظه‌ی کار و زندگی‌شان را از هم جدا کرده‌اند. او پس از رفتن ناگهانی دوستش پیتی، سرپرست بخش پالایش داده‌های کلان شده و باید هلی، کارمند تازه‌وارد، را آموزش بدهد؛ هلی اما از همان روز اول می‌خواهد استعفا بدهد و هر بار با مانعی تازه روبه‌رو می‌شود. بیرون از شرکت، مارکِ سوگوار چیزی از روزهای کاری‌اش به یاد ندارد، تا اینکه مردی ناشناس سر راهش سبز می‌شود و می‌گوید همان پیتی است. پیتی نشانی‌ای به او می‌دهد و هشدار می‌دهد که لومن آن چیزی نیست که نشان می‌دهد.",
 recapMore:" مارک هنوز تصمیم نگرفته که به آن نشانی برود یا همه‌چیز را فراموش کند."},
-film:{name:"تلماسه: بخش دوم",longName:"تلماسه: بخش دوم؛ سفر پل آتریدیس در کنار فرمن‌ها برای بازپس‌گیری آراکیس",dur:9960,parts:[["intro",0,70],["main",70,9200],["outro",9200,9960]],video:"../home/media/t-dune-part-two.mp4",loop:21,at:10,poster:MD+"dune-frame.jpg",ar:1920/1004,scrub:MD+"dune-scrub-",frames:15,dub:true,resume:4335,home:"صفحه‌ی فیلم",link:"rollvana.tv/watch/dune-part-two",
+film:{name:"تلماسه: بخش دوم",en:"Dune: Part Two",enLong:"Dune: Part Two, Paul Atreides Unites with the Fremen to Take Back Arrakis",longName:"تلماسه: بخش دوم؛ سفر پل آتریدیس در کنار فرمن‌ها برای بازپس‌گیری آراکیس",dur:9960,parts:[["intro",0,70],["main",70,9200],["outro",9200,9960]],video:"../home/media/t-dune-part-two.mp4",loop:21,at:10,poster:MD+"dune-frame.jpg",ar:1920/1004,scrub:MD+"dune-scrub-",frames:15,dub:true,resume:4335,home:"صفحه‌ی فیلم",link:"rollvana.tv/watch/dune-part-two",
 subs:[["صحرا آدم‌ها را عوض می‌کند، Usul.","The desert changes people, Usul."],["راهت را از میان شن پیدا کن.","Find your way through the sand."],["همه منتظر یک نشانه‌اند.","Everyone is waiting for a sign."]],
 recapOf:"از آغاز فیلم تا ۱:۱۲:۱۵",
 recap:"پل آتریدیس و مادرش جسیکا پس از نابودی خاندانشان به فرمن‌های صحرانشین پناه برده‌اند. پل زیر نظر استیلگار راه و رسم صحرا را یاد می‌گیرد، به چانی نزدیک می‌شود و در حمله به دروگرهای ادویه‌ی هارکونن‌ها کنار فرمن‌ها می‌جنگد. جسیکا با نوشیدن آب حیات مادر روحانی قبیله می‌شود و باور به آمدن یک منجی را میان مردم جنوب دامن می‌زند؛ باوری که پل از آن می‌ترسد، چون در رؤیاهایش جنگی بزرگ را می‌بیند که به نام او آغاز می‌شود.",
@@ -57,7 +57,9 @@ recapMore:" او تازه نخستین کرم شنی‌اش را رام کرده
 const T=TITLES[KIND];
 const RCT=T.recap+(LONG?T.recapMore||"":"");
 const NAME=LONG?T.longName:T.name;
-const SUBLINE=ep=>KIND==="film"?"۲۰۲۴ · ۲ ساعت و ۴۶ دقیقه":`فصل ${fa(T.season)} · قسمت ${fa(ep)} · ${ep===T.ep?T.epName:T.nextName}`;
+const ENAME=LONG?T.enLong:T.en;
+const SUBLINE=(ep,sn)=>{sn=sn||T.season;return KIND==="film"?"۲۰۲۴":`فصل ${fa(sn)} · قسمت ${fa(ep)} · ${sn===T.season&&ep===T.ep?T.epName:sn===T.season&&ep===T.ep+1?T.nextName:EPN[sn][ep-1]}`};
+const NEXTOF=(ep,sn)=>ep<EPN[sn].length?{ep:ep+1,epS:sn}:EPN[sn+1]?{ep:1,epS:sn+1}:null;
 const PARTNAME={recap:"خلاصه‌ی هوشمند",intro:"تیتراژ آغاز",outro:"تیتراژ پایانی",main:KIND==="film"?"فیلم":"قسمت "+fa(T.ep)};
 const PARTS0=S==="noparts"?[["main",0,T.dur]]:S==="short"?[["recap",0,10],["intro",10,95],["main",95,3440],["outro",3440,3600]]:T.parts;
 const RCW=.16,RCH=1.5;
@@ -78,7 +80,7 @@ const QUAL=[["1080","1080p","حدود ۲٫۷ گیگ در ساعت"],["720","720p
 const SUBC={white:["سفید","var(--sub-white)"],yellow:["زرد","var(--sub-yellow)"],cyan:["فیروزه‌ای","var(--sub-cyan)"],green:["سبز","var(--sub-green)"],red:["قرمز","var(--sub-red)"]};
 const SIZES=[["xs","خیلی کوچک"],["s","کوچک"],["m","متوسط"],["l","بزرگ"],["xl","خیلی بزرگ"]];
 const SUBBG=[["none","بی‌رنگ"],["dim","تیره‌ی کم‌رنگ"],["black","مشکی"]];
-const SPEEDS=[.5,.75,1,1.25,1.5];
+const SPEEDS=[.5,1,1.5,2,3];
 const spd=v=>fa(String(v)).replace(".","٫");
 const EPN={1:["خبر خوش درباره‌ی جهنم","نیم‌حلقه","تا ابد","تویی که هستی","ددمنشی هولناک نمایش و طراحی","قایم‌باشک","جاز سرکش","شام چی داریم؟","مایی که هستیم"],2:["سلام، خانم کوبل","خداحافظ، خانم سلویگ","چه کسی زنده است؟","دره‌ی اندوه","اسب تروا","آتیلا","چیخای باردو","ویتریول شیرین","ساعت‌های بعد از کار","بندر سرد"]};
 const EPD={1:[57,53,52,55,51,47,52,44,40],2:[59,49,52,57,47,55,40,46,50,76]};
@@ -293,10 +295,15 @@ function Menu({id,go,close,st,set,mode,r,maxH}){
   </${React.Fragment}>`;
 }
 
-function Share({time,close,mode,r}){
+function Share({time,close,mode,r,ep,sn}){
   const [ok,setOk]=useState(false);const [t0]=useState(time);
-  const url=T.link+"?t="+Math.round(t0);
+  const [from,setFrom]=useState(Q.get("from")!=="0");
+  const ep0=KIND==="series"&&ep&&(ep!==T.ep||(sn&&sn!==T.season));
+  const base=ep0?T.link.replace(/s\d+e\d+$/,"s"+(sn||T.season)+"e"+ep):T.link;
+  const url=base+(from?"?t="+Math.round(t0):"");
+  const whole=KIND==="film"?"کل فیلم":"کل قسمت";
   useEffect(()=>{if(!ok)return;const t=setTimeout(()=>setOk(false),2400);return()=>clearTimeout(t)},[ok]);
+  const send=()=>{const u="https://"+url,tx=ENAME+" · "+SUBLINE(ep||T.ep,sn);if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:tx,url:u}).catch(()=>{})}else{window.open("https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(tx),"_blank","noopener")}};
   const port=mode==="port";
   const off=r?{opacity:0}:port?{y:"100%"}:{opacity:0,scale:.96,y:10};
   return html`<${React.Fragment}>
@@ -306,18 +313,20 @@ function Share({time,close,mode,r}){
       initial=${off} animate=${{opacity:1,scale:1,y:0}} exit=${{...off,transition:{duration:.18,ease:EASE}}} transition=${{duration:.28,ease:EASE}}
       drag=${port?"y":false} dragConstraints=${{top:0,bottom:0}} dragElastic=${{top:0,bottom:.6}} onDragEnd=${(e,i)=>{if(i.offset.y>120||i.velocity.y>600)close()}}>
       <button class="x" onClick=${close} aria-label="بستن"><${I} n="x"/></button>
-      <div class="shr-pic"><img src=${T.poster} alt=""/><b><${I} n="play"/>از ${fmt(t0)}</b></div>
+      <div class="shr-pic"><img src=${T.poster} alt=""/><${AnimatePresence} initial=${false}>${from&&html`<${motion.b} key="t" initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} transition=${{duration:.15}}><${I} n="play"/>از ${fmt(t0)}</${motion.b}>`}</${AnimatePresence}></div>
       <div class="shr-b">
-        <div class="shr-t"><h2>${NAME}</h2><p>${SUBLINE(T.ep)}</p></div>
+        <div class="shr-t"><h2><bdi dir="ltr" lang="en">${ENAME}</bdi></h2><p>${SUBLINE(ep||T.ep,sn)}</p></div>
+        <div class="seg5 shr-seg" role="radiogroup" aria-label="شروع لینک">${[[false,whole],[true,"از "+fmt(t0)]].map(([v,l])=>html`<button key=${String(v)} role="radio" aria-checked=${from===v} onClick=${()=>setFrom(v)}>${from===v&&html`<${motion.span} class="ind" layoutId="shrfrom" transition=${r?{duration:0}:SPR}/>`}<span>${l}</span></button>`)}</div>
         <button class="shr-copy" onClick=${()=>{try{navigator.clipboard.writeText("https://"+url)}catch(e){}setOk(true)}}>
           <bdi dir="ltr">${url}</bdi>
           <span class="go"><${I} n=${ok?"check":"link"}/><${Swap} k=${ok} r=${r} cls="w">${ok?"کپی شد":"کپی لینک"}</${Swap}></span></button>
-        <button class="shr-tg"><span class="tgi"><${I} n="tg"/></span>فرستادن در تلگرام</button>
+        <button class="shr-tg" onClick=${send}><span class="tgi"><${I} n="tg"/></span>فرستادن در تلگرام</button>
       </div>
     </${motion.div}>
     </div>
   </${React.Fragment}>`;
 }
+
 
 const PLAY0=[...(RCFILM?["recap"]:[]),"playing","parts","noparts","hidden","resume","skip-recap","skip-intro","next","credits","eps","eps-long","eps-s2","speed","dub","fs","quality","subs","subs-style","subs-sync","audio","keys","buffer","switch","hover","hover-noimg","drag","short","share"];
 const TIME0={first:0,recap:RC0,"skip-recap":RC0+12,"skip-intro":(pt("intro")||[0,0])[1]+24,next:(pt("outro")||[0,DUR-20])[1]+4,still:(pt("outro")||[0,DUR-20])[1]+4,end:DUR,credits:(pt("outro")||[0,DUR-20])[1]+40,guest:0,nosub:0};
@@ -349,7 +358,7 @@ function Player(){
   const [full,setFull]=useState(S==="fs");
   const [flash,setFlash]=useState(null);
   const [pulse,setPulse]=useState(0);
-  const [st,setSt]=useState({q:"auto",failed:S==="switch",lang:S.startsWith("subs")||LONG?"dual":"fa",size:SIZES.some(x=>x[0]===Q.get("sz"))?Q.get("sz"):"m",color:SUBC[Q.get("c")]?Q.get("c"):S==="subs-style"?"yellow":"white",bg:SUBBG.some(x=>x[0]===Q.get("bg"))?Q.get("bg"):"none",sync:S==="subs-sync"?1.5:0,audio:S==="dub"?"dub":"orig",speed:S==="speed"?1.25:1,ep:T.ep});
+  const [st,setSt]=useState({q:"auto",failed:S==="switch",lang:S.startsWith("subs")||LONG?"dual":"fa",size:SIZES.some(x=>x[0]===Q.get("sz"))?Q.get("sz"):"m",color:SUBC[Q.get("c")]?Q.get("c"):S==="subs-style"?"yellow":"white",bg:SUBBG.some(x=>x[0]===Q.get("bg"))?Q.get("bg"):"none",sync:S==="subs-sync"?1.5:0,audio:S==="dub"?"dub":"orig",speed:S==="speed"?1.5:1,ep:S==="last"?EPN[2].length:T.ep,epS:S==="last"?2:T.season});
   const set=p=>setSt(s=>({...s,...p}));
   const [line,setLine]=useState(0);
   const [scrubT,setScrubT]=useState(null);
@@ -457,7 +466,8 @@ function Player(){
     <${AnimatePresence}>
       ${(chrome||!!over)&&html`<${motion.header} key="top" class="vp-top" ...${bar(-1)}>
         <a class="ib" href="../title/rollvana-title.html?kind=${KIND}" aria-label=${home} title=${home}><${I} n="back"/></a>
-        <div class="vp-ttl"><h1 class="vp-name">${NAME}</h1><p class="vp-ep">${SUBLINE(KIND==="film"?ep:st.ep)}</p></div>
+        <div class="vp-ttl"><h1 class="vp-name"><bdi dir="ltr" lang="en">${ENAME}</bdi></h1><p class="vp-ep">${SUBLINE(KIND==="film"?ep:st.ep,st.epS)}</p></div>
+        ${!blocked&&KIND==="series"&&NEXTOF(st.ep,st.epS||T.season)&&html`<button class="ib vp-nexttop" onClick=${()=>{const n=NEXTOF(st.ep,st.epS||T.season);setMenu(null);setSt(s=>({...s,...n}));setEp(n.ep);setTime(0)}} aria-label="قسمت بعد" title="قسمت بعد"><${I} n="skip"/></button>`}
         ${!blocked&&html`<button class="ib" onClick=${()=>{setMenu(null);setOver("share")}} aria-label="هم‌رسانی" title="هم‌رسانی"><${I} n="share"/></button>`}
       </${motion.header}>`}
     </${AnimatePresence}>
@@ -519,14 +529,14 @@ function Player(){
     </${AnimatePresence}>
     <${AnimatePresence}>${menu==="eps"&&html`<${EpStrip} key="epx" st=${st} set=${set} close=${()=>setMenu(null)} r=${r}/>`}</${AnimatePresence}>
     <${AnimatePresence}>${menu&&menu!=="eps"&&html`<${Menu} key="menu" id=${menu} go=${setMenu} close=${()=>setMenu(null)} st=${st} set=${set} mode=${mode} r=${r} maxH=${mode==="port"?box.h*.74:mode==="land"?box.h:Math.min(540,box.h-200)}/>`}</${AnimatePresence}>
-    <${AnimatePresence}>${over==="share"&&html`<${Share} key="share" time=${time} close=${()=>setOver(null)} mode=${mode} r=${r}/>`}</${AnimatePresence}>
+    <${AnimatePresence}>${over==="share"&&html`<${Share} ep=${st.ep} sn=${st.epS} key="share" time=${time} close=${()=>setOver(null)} mode=${mode} r=${r}/>`}</${AnimatePresence}>
     <div class="vp-toasts"><${AnimatePresence}>${toast&&html`<${motion.div} key="t" class="toast" role="status" initial=${r?{opacity:0}:{opacity:0,y:-12,scale:.98}} animate=${{opacity:1,y:0,scale:1}} exit=${r?{opacity:0}:{opacity:0,y:-8}} transition=${{duration:.28,ease:EASE}}><${I} n="hd"/><span>کیفیت <bdi dir="ltr">1080p</bdi> بار نشد؛ ادامه با <bdi dir="ltr">720p</bdi></span></${motion.div}>`}</${AnimatePresence}></div>
   </main>`;
 }
 
 const GROUPS=[
 ["شروع",[["first","اولین پخش"],["resume","ادامه با «از اول»"],["recap","آنچه دیدید"]]],
-["پخش",[["playing","در حال پخش با کنترل‌ها"],["hidden","کنترل‌ها پنهان"],["buffer","بارگذاری"],["switch","تغییر خودکار کیفیت"],["error","خطا و تلاش دوباره"]]],
+["پخش",[["playing","در حال پخش با کنترل‌ها"],["hidden","کنترل‌ها پنهان"],["buffer","بارگذاری"],["switch","تغییر خودکار کیفیت"],["error","خطا و تلاش دوباره"],["last","قسمت آخر سریال"]]],
 ["نوار زمان",[["parts","با همه‌ی بخش‌ها"],["noparts","بدون بخش"],["hover","نشانگر روی بخش، با تصویر"],["hover-noimg","نشانگر روی بخش، بی‌تصویر"],["drag","کشیدن"],["short","بخش خیلی کوتاه"]]],
 ["بخش‌ها",[["skip-recap","رد کردن آنچه گذشت"],["skip-intro","رد کردن تیتراژ"],["next","شمارش قسمت بعد"],["still","هنوز تماشا می‌کنید؟"],["credits","تیتراژ پایانی فیلم، بدون کارت"],["end","پایان فیلم، آخرین فریم"],["fs","تمام‌صفحه، گوشی افقی"]]],
 ["منوها",[["eps","قسمت‌ها"],["eps-long","قسمت‌ها، نام بلند"],["eps-s2","قسمت‌ها، فصل ۲"],["speed","سرعت پخش"],["quality","کیفیت"],["subs","زیرنویس"],["subs-style","ظاهر زیرنویس"],["subs-sync","هماهنگی زیرنویس"],["audio","زبان صدا"],["dub","دوبله‌ی فارسی روشن"],["keys","میان‌برها"],["share","هم‌رسانی"]]],
