@@ -160,3 +160,5 @@ html.gold body .sheet.fsheet.modal .fsh-b{padding:16px 26px 24px}
 html.gold body .sheet.fsheet.modal .fsh-f{padding:16px 26px 24px}}
 html.gold body .av6 .axsf:focus-within{background:rgba(255,255,255,.09)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.32)!important}
 html.gold body .av6 .axsf input:focus,html.gold body .av6 .axsf input:focus-visible{outline:none!important;box-shadow:none!important}
+html.gold body .av6 .axrb .axn-en{direction:ltr;text-align:right;unicode-bidi:plaintext}
+html.gold body .av6 .axrb .axe-fa{direction:rtl;text-align:right}

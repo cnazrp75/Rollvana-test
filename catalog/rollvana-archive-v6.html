@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
 <link rel="stylesheet" href="rollvana-archive-v6-chrome.css?v=1">
-<link rel="stylesheet" href="rollvana-archive-v6.css?v=3">
+<link rel="stylesheet" href="rollvana-archive-v6.css?v=4">
 </head><body class="axpage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -532,8 +532,8 @@ function Item({t,view,i}){
   return html`<${motion.a} href=${K.title} class="axr" title=${t.en} layout=${reduced?false:"position"} initial=${enter} animate=${show} exit=${exit} transition=${{layout:SPR}}>
     <div class="axrp"><div class="axp"><${Poster} t=${t}/>${score&&html`<span class="axs">${score}</span>`}</div></div>
     <div class="axrb">
-      <span class="axn">${t.fa}</span>
-      <span class="axe" dir="ltr">${t.en}</span>
+      <span class="axn axn-en" dir="ltr">${t.en}</span>
+      <span class="axe axe-fa" dir="rtl">${t.fa}</span>
       <span class="axm">${metaOf(t)}${b.length>0?" · "+b.join(" و "):""}</span>
       ${t.sum&&html`<p class="axsum">${t.sum}</p>`}
       <span class="axgo">جزئیات و تماشا<${I} n="left"/></span>
