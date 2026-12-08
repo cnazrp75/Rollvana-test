@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../system/rollvana-tokens.css"><link rel="stylesheet" href="../system/rollvana-base.css"><link rel="stylesheet" href="../system/rollvana-title.css"><link rel="stylesheet" href="../system/rollvana-player.css">
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
-<link rel="stylesheet" href="rollvana-playback-v6.css?v=1208b">
+<link rel="stylesheet" href="rollvana-playback-v6.css?v=1208d">
 <style>
 html{scrollbar-width:none;background:var(--film)}
 html::-webkit-scrollbar{display:none}
@@ -42,6 +42,7 @@ if(Q.get("c")!=="purple"){
 const S=Q.get("s")||"playing";
 const KIND=(Q.get("k")==="film"||S==="end"||S==="credits")?"film":"series";
 const LONG=Q.has("long")||S==="eps-long",RM=Q.has("rm");
+if(RM)document.documentElement.classList.add("rm");
 const MD="media/standin-";
 const TITLES={
 series:{name:"جدایی",en:"Severance",enLong:"Severance: The Workers Who Split Their Memories in Two",longName:"جدایی: روایت کارمندانی که خاطره‌ی کار و زندگی‌شان را از هم جدا کرده‌اند",ep:3,epName:"تا ابد",nextName:"تویی که هستی",season:1,dur:2952,parts:[["recap",0,88],["intro",88,176],["main",176,2800],["outro",2800,2952]],video:"../home/media/t-severance.mp4",loop:21,at:5.5,poster:MD+"sev-frame.jpg",ar:1920/800,scrub:MD+"sev-scrub-",frames:12,next:MD+"sev-next.jpg",dub:!Q.has("nodub"),resume:1450,home:"صفحه‌ی سریال",link:"rollvana.tv/watch/severance/s1e3",
@@ -65,6 +66,7 @@ const PARTS0=S==="noparts"?[["main",0,T.dur]]:S==="short"?[["recap",0,10],["intr
 const RCW=.16,RCH=1.5;
 const RCS=(()=>{let t=1;return RCT.split(/(?<=[.!؟؛])\s+/).filter(Boolean).flatMap(x=>{if(x.split(" ").length<=11)return [x];const o=[];x.split(/(?<=،)\s+/).forEach(c=>{const l=o[o.length-1];if(l&&(l+" "+c).split(" ").length<=11)o[o.length-1]=l+" "+c;else o.push(c)});return o}).flatMap(function f(x){const w=x.split(" ");if(w.length<=11)return [x];const m=w.length/2;let k=-1;w.forEach((q,i)=>{if(i>=4&&i<=w.length-4&&["و","که","تا","ولی","اما"].includes(q)&&(k<0||Math.abs(i-m)<Math.abs(k-m)))k=i});if(k<0)k=Math.round(m);return [...f(w.slice(0,k).join(" ")),...f(w.slice(k).join(" "))]}).map(x=>{const w=x.split(" ");const o={w,s:t,e:t+.4+w.length*RCW+(/[.!؟]$/.test(x)?RCH:.7)};t=o.e;return o})})();
 const RCLEN=Math.ceil(RCS[RCS.length-1].e)+1;
+const RCWORDS=RCS.flatMap(x=>x.w.map((w,i)=>({w,t:x.s+.4+i*RCW})));
 const RCFILM=PARTS0===T.parts;
 const RCMID=KIND==="film"||Q.has("mid");
 const RC0=RCMID?T.resume:0;
@@ -209,21 +211,24 @@ function RecapFilm({time,running,speed,r,chrome}){
   const [t,setT]=useState(time);const c=useRef(time);
   useEffect(()=>{if(Math.abs(c.current-time)>1.5){c.current=time;setT(time)}},[time]);
   useEffect(()=>{if(!running)return;let last=performance.now(),id;const f=n=>{c.current+=(n-last)/1000*speed;last=n;setT(Math.round(c.current*20)/20);id=requestAnimationFrame(f)};id=requestAnimationFrame(f);return()=>cancelAnimationFrame(id)},[running,speed]);
-  const u=t-RC0;let n=0;RCS.forEach((x,i)=>{if(u>=x.s)n=i});const cur=RCS[n];
+  const u=t-RC0;
   return html`<div class="rcf" data-chrome=${chrome} aria-label="خلاصه‌ی هوشمند، آنچه دیدید">
     <div class="rcf-in">
-      <${AnimatePresence} mode="wait" initial=${false}><${motion.p} key=${n} aria-live="polite" exit=${{opacity:0,y:-12,filter:"blur(8px)"}} transition=${{duration:.4,ease:EASE}}>${cur.w.map((w,i)=>html`<span key=${i} class=${r||u>=cur.s+.4+i*RCW?"on":""}>${w}</span>`)}</${motion.p}></${AnimatePresence}>
+      <p class="all" aria-label=${RCT}>${RCWORDS.map((x,i)=>html`<span key=${i} aria-hidden="true" class=${r||u>=x.t?"on":""}>${x.w}</span>`)}</p>
     </div>
   </div>`;
 }
 function RecapText({text,r}){
-  const parts=text.split(/(?<=[.!؟؛])\s+/).filter(Boolean);
-  const [n,setN]=useState(0);
-  const words=parts[n].split(" ");
-  useEffect(()=>{if(r||n>=parts.length-1)return;const t=setTimeout(()=>setN(n+1),(words.length*.17+2.4)*1000);return()=>clearTimeout(t)},[n,r]);
+  const words=text.split(" ");
   if(r)return html`<div class="rc-t all"><p>${text}</p></div>`;
-  return html`<div class="rc-t" aria-live="polite"><${AnimatePresence} mode="wait" initial=${false}><${motion.p} key=${n} exit=${{opacity:0,y:-14,filter:"blur(8px)"}} transition=${{duration:.45,ease:EASE}}>${words.map((w,i)=>html`<span key=${i} style=${{animationDelay:(.12+i*.17)+"s"}}>${w}</span>`)}</${motion.p}></${AnimatePresence}></div>
-    <div class="rc-seg" role="tablist" aria-label="بخش‌های خلاصه">${parts.map((_,i)=>html`<button key=${i} role="tab" aria-selected=${i===n} data-done=${i<n} aria-label=${"جمله‌ی "+fa(i+1)} onClick=${()=>setN(i)}></button>`)}</div>`;
+  return html`<div class="rc-t full" aria-label=${text}><p>${words.map((w,i)=>html`<span key=${i} aria-hidden="true" style=${{animationDelay:(.12+i*.17)+"s"}}>${w}</span>`)}</p></div>`;
+}
+function Row({on,onClick,label,hint,val,drill}){
+  const r=useRM();
+  return html`<button class="vp-row" role=${drill?"menuitem":"menuitemradio"} aria-checked=${drill?undefined:!!on} onClick=${onClick}>
+    <span class="ck"><${AnimatePresence} initial=${false}>${on&&!drill&&html`<${motion.span} key="c" initial=${r?{opacity:0}:{scale:.4,opacity:0}} animate=${{scale:1,opacity:1}} exit=${{opacity:0,transition:{duration:.1}}} transition=${SNAP}><${I} n="check"/></${motion.span}>`}</${AnimatePresence}></span>
+    <span class="l"><span>${label}</span>${hint&&html`<span class="h">${hint}</span>`}</span>
+    ${val&&html`<span class="v">${val}</span>`}${drill&&html`<${I} n="left" c="go"/>`}</button>`;
 }
 function Menu({id,go,close,st,set,mode,r,maxH}){
   const inner=useRef(null);const [h,setH]=useState("auto");
@@ -231,10 +236,6 @@ function Menu({id,go,close,st,set,mode,r,maxH}){
   const dir=depth(id)>=depth(prev.current)?1:-1;
   useEffect(()=>{prev.current=id},[id]);
   useLayoutEffect(()=>{const el=inner.current;if(!el)return;const f=()=>setH(el.offsetHeight);const ro=new ResizeObserver(f);ro.observe(el);f();return()=>ro.disconnect()},[id]);
-  const Row=({on,onClick,label,hint,val,drill})=>html`<button class="vp-row" role=${drill?"menuitem":"menuitemradio"} aria-checked=${drill?undefined:!!on} onClick=${onClick}>
-    <span class="ck"><${AnimatePresence} initial=${false}>${on&&!drill&&html`<${motion.span} key="c" initial=${r?{opacity:0}:{scale:.4,opacity:0}} animate=${{scale:1,opacity:1}} exit=${{opacity:0,transition:{duration:.1}}} transition=${SNAP}><${I} n="check"/></${motion.span}>`}</${AnimatePresence}></span>
-    <span class="l"><span>${label}</span>${hint&&html`<span class="h">${hint}</span>`}</span>
-    ${val&&html`<span class="v">${val}</span>`}${drill&&html`<${I} n="left" c="go"/>`}</button>`;
   const autoNow=st.failed?"720p":"1080p";
   const body={
     quality:()=>html`<${Row} on=${st.q==="auto"} onClick=${()=>set({q:"auto"})} label="خودکار" hint=${html`با سرعت اینترنت شما · الان <bdi dir="ltr">${autoNow}</bdi>`}/>
@@ -243,9 +244,9 @@ function Menu({id,go,close,st,set,mode,r,maxH}){
       <div class="vp-sep"></div>
       <${Row} drill onClick=${()=>go("subs-style")} label="ظاهر" val=${SIZES.find(x=>x[0]===st.size)[1]+" · "+SUBC[st.color][0]+" · "+SUBBG.find(x=>x[0]===st.bg)[1]}/>
       <${Row} drill onClick=${()=>go("subs-sync")} label="هماهنگی زمان" val=${st.sync===0?"هم‌زمان":syncNum(st.sync)+" "+syncWord(st.sync)}/>`,
-    "subs-style":()=>html`<div class="vp-set col2"><span>اندازه<i>${SIZES.find(x=>x[0]===st.size)[1]}</i></span>
+    "subs-style":()=>html`<div class="vp-set col2"><span>اندازه</span>
         <div class="seg5 sz" role="radiogroup" aria-label="اندازه‌ی زیرنویس">${SIZES.map(([k,l],i)=>html`<button key=${k} role="radio" aria-checked=${st.size===k} aria-label=${l} onClick=${()=>set({size:k})}>${st.size===k&&html`<${motion.span} class="ind" layoutId="subsize" transition=${r?{duration:0}:SPR}/>`}<span class="aa" style=${{fontSize:[12,14.5,17,20,23][i]+"px"}}>آ</span></button>`)}</div></div>
-      <div class="vp-set swr"><span>رنگ<i>${SUBC[st.color][0]}</i></span>
+      <div class="vp-set swr"><span>رنگ</span>
         <div class="vp-sws" role="radiogroup" aria-label="رنگ زیرنویس">${Object.entries(SUBC).map(([k,[l,c]])=>html`<button key=${k} role="radio" aria-checked=${st.color===k} aria-label=${l} onClick=${()=>set({color:k})} style=${{"--c":c}}><i></i></button>`)}</div></div>
       <div class="vp-set col2"><span>پس‌زمینه</span>
         <div class="seg5 three bgs" role="radiogroup" aria-label="پس‌زمینه‌ی زیرنویس">${SUBBG.map(([k,l])=>html`<button key=${k} role="radio" aria-checked=${st.bg===k} onClick=${()=>set({bg:k})}>${st.bg===k&&html`<${motion.span} class="ind" layoutId="subbg" transition=${r?{duration:0}:SPR}/>`}${l}</button>`)}</div></div>`,
@@ -328,7 +329,7 @@ function Share({time,close,mode,r,ep,sn}){
 }
 
 
-const PLAY0=[...(RCFILM?["recap"]:[]),"playing","parts","noparts","hidden","resume","skip-recap","skip-intro","next","credits","eps","eps-long","eps-s2","speed","dub","fs","quality","subs","subs-style","subs-sync","audio","keys","buffer","switch","hover","hover-noimg","drag","short","share"];
+const PLAY0=[...(RCFILM?["recap"]:[]),"playing","parts","noparts","hidden","resume","skip-recap","skip-intro","next","credits","eps","eps-long","eps-s2","speed","dub","fs","quality","subs","subs-style","subs-sync","audio","keys","buffer","loading","bright","vol","switch","hover","hover-noimg","drag","short","share"];
 const TIME0={first:0,recap:RC0,"skip-recap":RC0+12,"skip-intro":(pt("intro")||[0,0])[1]+24,next:(pt("outro")||[0,DUR-20])[1]+4,still:(pt("outro")||[0,DUR-20])[1]+4,end:DUR,credits:(pt("outro")||[0,DUR-20])[1]+40,guest:0,nosub:0};
 const T0=TIME0[S]??T.resume;
 if(RCFILM&&!(RCMID?["recap","skip-recap"].includes(S):PARTS.some(p=>p[0]==="recap"&&T0>=p[1]&&T0<p[2])))PARTS=PAFTER;
@@ -347,7 +348,7 @@ function Player(){
   const [busy,setBusy]=useState(false);
   const [menu,setMenu]=useState(MENU0);
   const [over,setOver]=useState(OVER0);
-  const [buffering,setBuffering]=useState(S==="buffer");
+  const [buffering,setBuffering]=useState(S==="buffer"||S==="loading");
   const [toast,setToast]=useState(S==="switch");
   const [resumeCue,setResumeCue]=useState(S==="resume");
   const [cancelled,setCancelled]=useState(false);
@@ -394,6 +395,18 @@ function Player(){
   const fs=()=>{try{if(document.fullscreenElement){document.exitFullscreen();if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}else{const p=root.current.requestFullscreen();const lock=()=>{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(()=>{})};if(p&&p.then)p.then(lock).catch(()=>{});else lock()}}catch(e){}};
   const openMenu=m=>{wake();setMenu(x=>x&&x.split("-")[0]===m?null:m)};
   const stepSpeed=d=>{wake();setSt(s=>{const i=SPEEDS.indexOf(s.speed);return {...s,speed:SPEEDS[clamp(i+d,0,SPEEDS.length-1)]}})};
+  const goNext=()=>{const n=NEXTOF(st.ep,st.epS||T.season);if(!n)return;wake();setMenu(null);setSt(s=>({...s,...n}));setEp(n.ep);setTime(0)};
+  const [bright,setBright]=useState(S==="bright"?.64:1);
+  const [hud,setHud]=useState(S==="bright"?"b":S==="vol"?"v":null);
+  const hudT=useRef(0);const gest=useRef(null);const swallow=useRef(false);
+  const showHud=k=>{clearTimeout(hudT.current);setHud(k)};
+  const hideHud=()=>{clearTimeout(hudT.current);hudT.current=setTimeout(()=>setHud(null),1000)};
+  const gDown=e=>{if(e.pointerType!=="touch")return;const b=e.currentTarget.getBoundingClientRect();gest.current={id:e.pointerId,x:e.clientX,y:e.clientY,h:b.height,side:e.clientX-b.left<b.width/2?"b":"v",on:false,v0:0}};
+  const gMove=e=>{const g=gest.current;if(!g||g.id!==e.pointerId)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;
+    if(!g.on){if(Math.abs(dy)<12||Math.abs(dy)<Math.abs(dx)*1.3)return;g.on=true;g.y=e.clientY;g.v0=g.side==="b"?bright:(muted?0:vol);try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}showHud(g.side);return}
+    const d=-(e.clientY-g.y)/Math.max(160,g.h*.55);
+    if(g.side==="b")setBright(clamp(g.v0+d*.8,.2,1));else{setVol(clamp(g.v0+d));setMuted(false)}};
+  const gUp=e=>{const g=gest.current;if(!g||g.id!==e.pointerId)return;if(g.on){swallow.current=true;setTimeout(()=>{swallow.current=false},400);hideHud()}gest.current=null};
   const k=useRef({});k.current={toggle,jump,fs,menu,over,vol,muted,stepSpeed};
   useEffect(()=>{const f=e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const c=k.current;const key=e.key.length===1?e.key.toLowerCase():e.key;
     const map={" ":()=>c.toggle(),k:()=>c.toggle(),ArrowLeft:()=>c.jump(-13),j:()=>c.jump(-13),ArrowRight:()=>c.jump(8),l:()=>c.jump(8),ArrowUp:()=>{setMuted(false);setVol(v=>clamp(v+.1))},ArrowDown:()=>setVol(v=>clamp(v-.1)),m:()=>setMuted(m=>!m),f:()=>c.fs(),"<":()=>c.stepSpeed(-1),">":()=>c.stepSpeed(1),c:()=>setSt(s=>({...s,lang:s.lang==="off"?"fa":"off"})),Escape:()=>{if(c.menu)setMenu(null);else if(c.over==="share")setOver(null)}};
@@ -444,6 +457,7 @@ function Player(){
           ${mode!=="desk"&&html`<button class="vp-opt" aria-haspopup="menu" aria-expanded=${!!menu&&menu.startsWith("more")} onClick=${()=>openMenu("more")}><${I} n="gear"/><span>تنظیمات</span></button>`}
           <span class="sp"></span>
           <button class="ib vp-keys" aria-haspopup="menu" aria-expanded=${menu==="keys"} onClick=${()=>openMenu("keys")} aria-label="میان‌برهای صفحه‌کلید" title="میان‌برهای صفحه‌کلید"><${I} n="keys"/></button>
+          ${KIND==="series"&&NEXTOF(st.ep,st.epS||T.season)&&html`<button class="vp-opt vp-nextbtn" onClick=${goNext} aria-label="قسمت بعد" title="قسمت بعد"><svg class="vi nxi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 5.4c0-1 1.1-1.6 1.9-1.1l9.4 6.6c.7.5.7 1.6 0 2.1l-9.4 6.6c-.8.6-1.9 0-1.9-1.1z"/><rect x="18" y="4.6" width="2.5" height="14.8" rx="1.25"/></svg><span>قسمت بعد</span></button>`}
           <${Volume} vol=${vol} muted=${muted} setVol=${v=>{setVol(v);setMuted(false)}} toggle=${()=>setMuted(m=>!m)} r=${r}/>
           <button class="ib" onClick=${fs} aria-label=${full?"خروج از تمام‌صفحه":"تمام‌صفحه"} title=${full?"خروج از تمام‌صفحه (F)":"تمام‌صفحه (F)"}><${I} n=${full?"unfull":"full"}/></button>
         </div>
@@ -451,9 +465,14 @@ function Player(){
     </${AnimatePresence}>`;
   return html`<main class="vp" id="player" ref=${root} data-mode=${mode} data-idle=${!shown&&running&&!menu} style=${{"--sh":stageH+"px","--ar":T.ar,"--sub-fs":subFs+"px","--sub-c":SUBC[st.color][1]}} onPointerMove=${e=>{if(e.pointerType==="mouse")wake()}}>
     <div class="vp-stage">
-    <video class="vp-pic" ref=${vid} src=${T.video} poster=${T.poster} muted playsInline preload="auto" aria-label=${NAME}></video>
+    <video class="vp-pic" ref=${vid} src=${T.video} poster=${T.poster} muted playsInline preload="auto" aria-label=${NAME} style=${bright<1?{filter:"brightness("+bright+")"}:undefined}></video>
     ${inRecap&&html`<${RecapFilm} time=${time} running=${running} speed=${st.speed} r=${r} chrome=${chrome}/>`}
-    <div class="vp-tap" onClick=${e=>{if(e.nativeEvent.pointerType==="touch"){setHold(false);setShown(s=>!s)}else toggle()}}></div>
+    <div class="vp-tap" onPointerDown=${gDown} onPointerMove=${gMove} onPointerUp=${gUp} onPointerCancel=${gUp} onClick=${e=>{if(swallow.current)return;if(e.nativeEvent.pointerType==="touch"){setHold(false);setShown(s=>!s)}else toggle()}}></div>
+    <${AnimatePresence}>${hud&&html`<${motion.div} key=${hud} class="vp-hud" data-side=${hud==="b"?"l":"r"} role="status" aria-label=${hud==="b"?"روشنایی "+fa(Math.round((bright-.2)/.8*100)):"بلندی صدا "+fa(Math.round((muted?0:vol)*100))} initial=${r?{opacity:0}:{opacity:0,scale:.94}} animate=${{opacity:1,scale:1}} exit=${{opacity:0,transition:{duration:.25}}} transition=${{duration:.18,ease:EASE}}>
+      <b>${fa(Math.round(hud==="b"?(bright-.2)/.8*100:(muted?0:vol)*100))}</b>
+      <span class="tr"><i style=${{transform:"scaleY("+(hud==="b"?(bright-.2)/.8:(muted?0:vol))+")"}}></i></span>
+      ${hud==="b"?html`<svg class="vi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.6a4.4 4.4 0 0 1 0 8.8z"/><path d="M12 2.6v1.8M12 19.6v1.8M2.6 12h1.8M19.6 12h1.8M5.4 5.4l1.3 1.3M17.3 17.3l1.3 1.3M5.4 18.6l1.3-1.3M17.3 6.7l1.3-1.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`:html`<${I} n=${(muted||vol===0)?"mute":vol<.5?"volLow":"vol"}/>`}
+    </${motion.div}>`}</${AnimatePresence}>
     ${showSubs&&html`<${motion.div} class="vp-subs" data-bg=${st.bg} style=${{...subPos,paddingRight:subPad?subPad+16:undefined}} initial=${false} animate=${{y:-subLift,opacity:busy?0:1}} transition=${r?{duration:0}:{...SPR,opacity:{duration:.15}}} aria-live="off">
       ${(st.lang==="en"||st.lang==="dual")&&html`<span class="en" lang="en">${en_}</span>`}
       ${(st.lang==="fa"||st.lang==="dual")&&html`<span>${fa_}</span>`}
@@ -467,7 +486,6 @@ function Player(){
       ${(chrome||!!over)&&html`<${motion.header} key="top" class="vp-top" ...${bar(-1)}>
         <a class="ib" href="../title/rollvana-title.html?kind=${KIND}" aria-label=${home} title=${home}><${I} n="back"/></a>
         <div class="vp-ttl"><h1 class="vp-name"><bdi dir="ltr" lang="en">${ENAME}</bdi></h1><p class="vp-ep">${SUBLINE(KIND==="film"?ep:st.ep,st.epS)}</p></div>
-        ${!blocked&&KIND==="series"&&NEXTOF(st.ep,st.epS||T.season)&&html`<button class="ib vp-nexttop" onClick=${()=>{const n=NEXTOF(st.ep,st.epS||T.season);setMenu(null);setSt(s=>({...s,...n}));setEp(n.ep);setTime(0)}} aria-label="قسمت بعد" title="قسمت بعد"><${I} n="skip"/></button>`}
         ${!blocked&&html`<button class="ib" onClick=${()=>{setMenu(null);setOver("share")}} aria-label="هم‌رسانی" title="هم‌رسانی"><${I} n="share"/></button>`}
       </${motion.header}>`}
     </${AnimatePresence}>
@@ -478,10 +496,10 @@ function Player(){
             <${motion.span} class="arc" key=${flash&&flash.d<0?flash.id:"a"} initial=${r||!flash||flash.d>0?false:{rotate:-38}} animate=${{rotate:0}} transition=${SNAP}><${I} n="ccw"/></${motion.span}><b>${fa(13)}</b>
             <${AnimatePresence}>${flash&&flash.d<0&&html`<${motion.span} key="f" class="vp-flash" style=${{x:"-50%"}} initial=${r?{opacity:0}:{opacity:0,y:8}} animate=${{opacity:1,y:0}} exit=${r?{opacity:0}:{opacity:0,y:-8}} transition=${{duration:.25,ease:EASE}}><${AnimChars} text=${fa(-flash.d)} dur=${300} blur=${4}/> ثانیه عقب</${motion.span}>`}</${AnimatePresence}>
           </${motion.button}>
-          <${motion.button} class="vp-play" data-state=${playing?"playing":"paused"} whileTap=${r?undefined:PRESS} onClick=${toggle} aria-label=${playing?"توقف":"پخش"} title=${playing?"توقف (Space)":"پخش (Space)"}>
-            <${PlayGlyph} playing=${playing} r=${r}/>
+          <${motion.button} class="vp-play" data-state=${playing?"playing":"paused"} data-load=${buffering} whileTap=${r?undefined:PRESS} onClick=${toggle} aria-label=${buffering?"در حال بارگذاری":playing?"توقف":"پخش"} title=${playing?"توقف (Space)":"پخش (Space)"}>
+            <${motion.span} class="vp-glyph" initial=${false} animate=${buffering?{opacity:0,scale:r?1:.55}:{opacity:1,scale:1}} transition=${{duration:r?.15:.28,ease:EASE}}><${PlayGlyph} playing=${playing} r=${r}/></${motion.span}>
             ${!r&&pulse>0&&html`<${motion.span} key=${String(playing)} class="vp-ring" initial=${{opacity:.8,scale:1}} animate=${{opacity:0,scale:1.6}} transition=${{duration:.5,ease:"easeOut"}}/>`}
-            <${AnimatePresence}>${buffering&&html`<${motion.span} key="sp" class="vp-spin" initial=${{opacity:0}} animate=${{opacity:1,rotate:r?0:360}} exit=${{opacity:0}} transition=${{opacity:{duration:.2},rotate:{repeat:Infinity,ease:"linear",duration:.9}}}><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M23 12a11 11 0 0 0-11-11"/></svg></${motion.span}>`}</${AnimatePresence}>
+            <${AnimatePresence}>${buffering&&html`<${motion.span} key="cm" class="vp-comet" initial=${r?{opacity:0}:{opacity:0,scale:.6}} animate=${{opacity:1,scale:1}} exit=${r?{opacity:0}:{opacity:0,scale:.6}} transition=${{duration:r?.15:.28,ease:EASE}}><span class="g">${[0,1,2,3,4,5].map(i=>html`<span key=${i} style=${{"--i":i}}><i></i></span>`)}</span></${motion.span}>`}</${AnimatePresence}>
             ${buffering&&html`<span class="vp-wait" role="status" style=${{transform:"translateX(-50%)"}}>در حال بارگذاری…</span>`}
           </${motion.button}>
           <${motion.button} class="vp-jump" whileTap=${r?undefined:PRESS} disabled=${!started} onClick=${()=>jump(8)} aria-label="۸ ثانیه جلو" title="۸ ثانیه جلو (→)">
@@ -536,7 +554,7 @@ function Player(){
 
 const GROUPS=[
 ["شروع",[["first","اولین پخش"],["resume","ادامه با «از اول»"],["recap","آنچه دیدید"]]],
-["پخش",[["playing","در حال پخش با کنترل‌ها"],["hidden","کنترل‌ها پنهان"],["buffer","بارگذاری"],["switch","تغییر خودکار کیفیت"],["error","خطا و تلاش دوباره"],["last","قسمت آخر سریال"]]],
+["پخش",[["playing","در حال پخش با کنترل‌ها"],["hidden","کنترل‌ها پنهان"],["loading","بارگذاری"],["bright","روشنایی با کشیدن"],["vol","صدا با کشیدن"],["switch","تغییر خودکار کیفیت"],["error","خطا و تلاش دوباره"],["last","قسمت آخر سریال"]]],
 ["نوار زمان",[["parts","با همه‌ی بخش‌ها"],["noparts","بدون بخش"],["hover","نشانگر روی بخش، با تصویر"],["hover-noimg","نشانگر روی بخش، بی‌تصویر"],["drag","کشیدن"],["short","بخش خیلی کوتاه"]]],
 ["بخش‌ها",[["skip-recap","رد کردن آنچه گذشت"],["skip-intro","رد کردن تیتراژ"],["next","شمارش قسمت بعد"],["still","هنوز تماشا می‌کنید؟"],["credits","تیتراژ پایانی فیلم، بدون کارت"],["end","پایان فیلم، آخرین فریم"],["fs","تمام‌صفحه، گوشی افقی"]]],
 ["منوها",[["eps","قسمت‌ها"],["eps-long","قسمت‌ها، نام بلند"],["eps-s2","قسمت‌ها، فصل ۲"],["speed","سرعت پخش"],["quality","کیفیت"],["subs","زیرنویس"],["subs-style","ظاهر زیرنویس"],["subs-sync","هماهنگی زیرنویس"],["audio","زبان صدا"],["dub","دوبله‌ی فارسی روشن"],["keys","میان‌برها"],["share","هم‌رسانی"]]],
