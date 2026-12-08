@@ -1,0 +1,107 @@
+.hl{display: flex; align-items: center; gap: 2px; font-size: var(--fs-13); font-weight: var(--w-medium);}
+.av{color: var(--ink-1); box-shadow: inset 0 0 0 1px var(--line-2); width: 32px; height: 32px; display: grid; place-items: center; font-size: var(--fs-14-5); font-weight: var(--w-semibold); margin-inline: 6px 4px; background: var(--night-3) !important;}
+.menu .who b{display: block; font-size: var(--fs-14-5); font-weight: var(--w-bold);}
+.menu .who small{font-size: var(--fs-11-5); color: var(--ink-3);}
+.menu a{display: flex; align-items: center; gap: 12px; height: 44px; padding: 0px 12px; border-radius: var(--r-10); font-size: var(--fs-14-5); color: var(--ink-2); --motion: background ink,color ink;}
+.menu a:hover,.menu a:focus-visible{background: var(--fill-070); color: var(--ink-1);}
+.menu a svg{width: 19px; height: 19px;}
+.menu hr{border-right: 0px; border-bottom: 0px; border-left: 0px; border-image: none; border-top: 1px solid var(--line-1); margin: 6px 0px;}
+.tabs{position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 30; display: flex; height: 52px; padding: 0px 6px; border-radius: var(--r-pill); background: color-mix(in oklab,var(--night-1) 78%,transparent); backdrop-filter: blur(24px) saturate(1.4); box-shadow: inset 0 0 0 1px var(--line-1),0 14px 34px -14px rgba(0,0,0,.85);}
+.tab{width: 52px; display: grid; place-items: center; color: var(--ink-3); position: relative; --motion: color fill;}
+.tab[aria-current="page"]{color: var(--ink-1);}
+.tab .mark{position: absolute; bottom: 6px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--light);}
+@media (min-width: 1024px){.hdr{height: 76px; padding: 0 var(--pad); gap: 36px;}}
+@media (min-width: 1024px){.wm svg{height: 26px;}}
+@media (min-width: 1024px){.nav{display: flex; gap: 2px; margin-inline-end: auto; font-size: var(--fs-14-5); font-weight: var(--w-medium); position: relative;}}
+@media (min-width: 1024px){.nav a{height: 40px; display: flex; align-items: center; padding: 0px 16px; color: var(--ink2); position: relative; border-radius: var(--r-pill); --motion: color ink;}}
+@media (min-width: 1024px){.nav a[aria-current="page"],.nav a:hover{color: var(--ink);}}
+@media (min-width: 1024px){.nav .sel{position: absolute; bottom: 3px; right: 50%; width: 4px; height: 4px; margin-right: -2px; border-radius: 50%; background: var(--light);}}
+@media (min-width: 1024px){.search{display: flex; align-items: center; gap: 10px; height: 42px; padding: 0px 16px; border-radius: var(--r-pill); background: rgba(243, 239, 232, 0.08); box-shadow: inset 0 0 0 1px var(--line); color: var(--mute); font-size: var(--fs-13); --motion: box-shadow fill,background fill;}}
+@media (min-width: 1024px){.search:focus-within{box-shadow: inset 0 0 0 1px var(--light); background: rgba(243, 239, 232, 0.12);}}
+@media (min-width: 1024px){.search input{color-scheme: unset; forced-color-adjust: unset; math-depth: unset; position: unset; position-anchor: unset; text-size-adjust: unset; appearance: unset; font-family: unset; font-feature-settings: unset; font-kerning: unset; font-language-override: unset; font-optical-sizing: unset; font-palette: unset; font-size-adjust: unset; font-stretch: unset; font-style: unset; font-synthesis: unset; font-variant: unset; font-variation-settings: unset; font-weight: unset; position-area: unset; text-orientation: unset; text-rendering: unset; text-spacing-trim: unset; -webkit-font-smoothing: unset; -webkit-locale: unset; -webkit-text-orientation: unset; -webkit-writing-mode: unset; writing-mode: unset; zoom: unset; accent-color: unset; place-content: unset; place-items: unset; place-self: unset; alignment-baseline: unset; anchor-name: unset; anchor-scope: unset; animation-composition: unset; animation: unset; animation-trigger: unset; app-region: unset; aspect-ratio: unset; backdrop-filter: unset; backface-visibility: unset; background: unset; background-blend-mode: unset; baseline-shift: unset; baseline-source: unset; block-size: unset; border-block: unset; border: unset; border-radius: unset; border-collapse: unset; border-end-end-radius: unset; border-end-start-radius: unset; border-inline: unset; border-shape: unset; border-start-end-radius: unset; border-start-start-radius: unset; inset: unset; box-decoration-break: unset; box-shadow: unset; box-sizing: unset; break-after: unset; break-before: unset; break-inside: unset; buffered-rendering: unset; caption-side: unset; caret-animation: unset; caret-color: unset; caret-shape: unset; clear: unset; clip: unset; clip-path: unset; clip-rule: unset; color-interpolation: unset; color-interpolation-filters: unset; color-rendering: unset; columns: unset; column-fill: unset; gap: unset; rule-break: unset; rule: unset; rule-inset: unset; rule-visibility-items: unset; column-span: unset; contain: unset; contain-intrinsic-block-size: unset; contain-intrinsic-size: unset; contain-intrinsic-inline-size: unset; container: unset; content: unset; content-visibility: unset; corner-shape: unset; corner-block-end-shape: unset; corner-block-start-shape: unset; counter-increment: unset; counter-reset: unset; counter-set: unset; cursor: unset; cx: unset; cy: unset; d: unset; dominant-baseline: unset; dynamic-range-limit: unset; empty-cells: unset; field-sizing: unset; fill: unset; fill-opacity: unset; fill-rule: unset; filter: unset; flex-flow: unset; flex-line-count: unset; float: unset; flood-color: unset; flood-opacity: unset; frame-sizing: unset; grid: unset; grid-area: unset; hyphenate-character: unset; hyphenate-limit-chars: unset; hyphens: unset; image-orientation: unset; image-rendering: unset; initial-letter: unset; inline-size: unset; inset-block: unset; inset-inline: unset; interactivity: unset; interest-delay: unset; interpolate-size: unset; isolation: unset; letter-spacing: unset; lighting-color: unset; line-break: unset; list-style: unset; margin-block: unset; margin: unset; margin-inline: unset; margin-trim: unset; marker: unset; mask: unset; mask-type: unset; math-shift: unset; math-style: unset; max-block-size: unset; max-height: unset; max-inline-size: unset; max-width: unset; min-block-size: unset; min-height: unset; min-inline-size: unset; mix-blend-mode: unset; object-fit: unset; object-position: unset; object-view-box: unset; offset: unset; opacity: unset; order: unset; orphans: unset; outline: unset; outline-offset: unset; overflow-anchor: unset; overflow-block: unset; overflow-clip-margin: unset; overflow-inline: unset; overflow-wrap: unset; overlay: unset; overscroll-behavior-block: unset; overscroll-behavior-inline: unset; overscroll-behavior: unset; padding-block: unset; padding: unset; padding-inline: unset; page: unset; page-margin-safety: unset; page-orientation: unset; paint-order: unset; perspective: unset; perspective-origin: unset; pointer-events: unset; position-try: unset; position-visibility: unset; print-color-adjust: unset; quotes: unset; r: unset; reading-flow: unset; reading-order: unset; resize: unset; rotate: unset; ruby-align: unset; ruby-overhang: unset; ruby-position: unset; rule-overlap: unset; rx: unset; ry: unset; scale: unset; scroll-axis-lock: unset; scroll-behavior: unset; scroll-initial-target: unset; scroll-margin-block: unset; scroll-margin: unset; scroll-margin-inline: unset; scroll-marker-group: unset; scroll-padding-block: unset; scroll-padding: unset; scroll-padding-inline: unset; scroll-snap-align: unset; scroll-snap-stop: unset; scroll-snap-type: unset; scroll-target-group: unset; scroll-timeline: unset; scrollbar-color: unset; scrollbar-gutter: unset; scrollbar-width: unset; shape-image-threshold: unset; shape-margin: unset; shape-outside: unset; shape-rendering: unset; size: unset; speak: unset; stop-color: unset; stop-opacity: unset; stroke: unset; stroke-dasharray: unset; stroke-dashoffset: unset; stroke-linecap: unset; stroke-linejoin: unset; stroke-miterlimit: unset; stroke-opacity: unset; stroke-width: unset; tab-size: unset; table-layout: unset; text-align-last: unset; text-anchor: unset; text-autospace: unset; text-box: unset; text-combine-upright: unset; text-decoration: unset; text-decoration-skip-ink: unset; text-emphasis: unset; text-emphasis-position: unset; text-fit: unset; text-indent: unset; text-justify: unset; text-shadow: unset; text-transform: unset; text-underline-offset: unset; text-underline-position: unset; text-wrap-style: unset; timeline-scope: unset; timeline-trigger: unset; touch-action: unset; transform: unset; transform-box: unset; transform-origin: unset; transform-style: unset; transition: unset; translate: unset; trigger-scope: unset; user-select: unset; vector-effect: unset; vertical-align: unset; view-timeline: unset; view-transition-class: unset; view-transition-group: unset; view-transition-name: unset; view-transition-scope: unset; visibility: unset; border-spacing: unset; -webkit-box-align: unset; -webkit-box-decoration-break: unset; -webkit-box-direction: unset; -webkit-box-flex: unset; -webkit-box-ordinal-group: unset; -webkit-box-orient: unset; -webkit-box-pack: unset; -webkit-box-reflect: unset; -webkit-line-break: unset; -webkit-line-clamp: unset; -webkit-mask-box-image: unset; -webkit-rtl-ordering: unset; -webkit-ruby-position: unset; -webkit-tap-highlight-color: unset; -webkit-text-combine: unset; -webkit-text-decorations-in-effect: unset; -webkit-text-fill-color: unset; -webkit-text-security: unset; -webkit-text-stroke: unset; -webkit-user-drag: unset; widows: unset; width: unset; will-change: unset; window-drag: unset; word-break: unset; word-spacing: unset; x: unset; y: unset; z-index: unset; flex: 1 1 0%; color: var(--ink); font-size: var(--fs-13); min-width: 0px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: right; display: block; height: 42px; line-height: 42px;}}
+@media (min-width: 1024px){.search input::placeholder{color: var(--mute);}}
+@media (min-width: 1024px){.search kbd{font: var(--w-medium) 12px/1 var(--f); color: var(--mute); width: 22px; height: 22px; display: grid; place-items: center; border-radius: var(--r-6); box-shadow: inset 0 0 0 1px var(--line2); --motion: opacity ink;}}
+@media (min-width: 1024px){.search:focus-within kbd{opacity: 0;}}
+@media (min-width: 1024px){.search svg{width: 18px; height: 18px;}}
+@media (min-width: 1024px){.hl{font-size: var(--fs-14-5); gap: 6px;}}
+@media (min-width: 1024px){.tabs{display: none;}}
+.avg{display: flex; align-items: baseline; gap: 4px;}
+.sheet:not(.fsheet) .grab i{width: 40px; height: 4px; border-radius: var(--r-4); background: var(--line-2);}
+.sheet:not(.fsheet) h3{font-size: var(--fs-16); font-weight: var(--w-bold); margin-top: 16px;}
+@media (min-width: 1024px){.sheet:not(.fsheet){inset: 0px 0px 0px auto; width: 480px; max-height: none; border-radius: 0px; box-shadow: inset 1px 0 0 var(--line-2),-30px 0 80px -20px rgba(0,0,0,.8);}}
+@media (min-width: 1024px){.sheet:not(.fsheet) .grab{display: none;}}
+@media (min-width: 1024px){.sheet:not(.fsheet) .x{top: 16px; left: 16px;}}
+.hlogo{position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 30px; display: flex; align-items: center; pointer-events: none; z-index: 2;}
+.hlogo img{max-height: 30px; max-width: 42vw; object-fit: contain; filter: drop-shadow(rgba(0, 0, 0, 0.7) 0px 1px 2px) drop-shadow(rgba(0, 0, 0, 0.5) 0px 0px 14px);}
+@media (min-width: 1024px){.hlogo{height: 38px;}}
+@media (min-width: 1024px){.hlogo img{max-height: 38px; max-width: 200px;}}
+.hlogo{height: 40px;}
+.hlogo img{max-height: 36px; max-width: 140px;}
+@media (min-width: 1024px){.hlogo{height: 48px;}}
+@media (min-width: 1024px){.hlogo img{max-height: 44px; max-width: 240px;}}
+@media (max-width: 1023px){.hlogo img{max-width: 118px; max-height: 30px;}}
+.hdr .sub{backdrop-filter: blur(16px) saturate(1.4); background: var(--fill-100) !important; box-shadow: inset 0 0 0 1px var(--fill-160) !important; color: var(--ink-1) !important; font-weight: var(--w-semibold) !important; border-radius: var(--r-pill) !important;}
+@media (max-width: 479px){.hl .sub{display: none !important;}}
+.sheet:not(.fsheet) .x{z-index: 5;}
+.tabs{position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30; display: flex; height: 62px; padding: 0px 4px; border-radius: var(--r-24); background: color-mix(in oklab,var(--night-1) 62%,transparent); backdrop-filter: blur(28px) saturate(1.6); box-shadow: inset 0 0 0 1px var(--line-1),0 14px 34px -14px rgba(0,0,0,.85);}
+.tab{width: 66px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding-bottom: 4px; color: var(--ink-3); position: relative; --motion: color fill;}
+.tab .tl{font-size: var(--fs-11); font-weight: var(--w-medium); line-height: 1;}
+.tab[aria-current="page"],.tab[aria-expanded="true"]{color: var(--ink-1);}
+.tab .mark{position: absolute; bottom: 5px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--light);}
+.mb h3{font-size: var(--fs-12-5); font-weight: var(--w-semibold); color: var(--ink-3); margin: 4px 0px 10px;}
+.mu b{display: block; font-size: var(--fs-15); font-weight: var(--w-bold);}
+.mu small{display: block; font-size: var(--fs-12); color: var(--ink-3);}
+.mu > svg{width: 18px; height: 18px; margin-inline-start: auto; color: var(--ink-3);}
+.mlib a{height: 48px; border-radius: var(--r-14); background: var(--fill-040); display: flex; align-items: center; gap: 10px; padding: 0px 14px; font-size: var(--fs-13-5); color: var(--ink-1);}
+.mlib svg{width: 18px; height: 18px; color: var(--ink-2);}
+.msec a{height: 46px; display: flex; align-items: center; gap: 12px; padding: 0px 10px; border-radius: var(--r-12); font-size: var(--fs-14); color: var(--ink-1); --motion: background ink;}
+.msec a:hover{background: var(--fill-060);}
+.msec svg{width: 19px; height: 19px; color: var(--ink-3);}
+.mood2 a{height: 36px; padding: 0px 14px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--line-2); font-size: var(--fs-13); display: inline-flex; align-items: center; color: var(--ink-1); --motion: background ink;}
+.mood2 a:hover{background: var(--fill-080);}
+.mood2 + h3{margin-top: 22px;}
+.mgen button{width: 100%; height: 48px; display: flex; align-items: center; justify-content: space-between; font-size: var(--fs-14); color: var(--ink-1);}
+.mgen button svg{width: 18px; height: 18px; color: var(--ink-3); --motion: transform swing;}
+.mtg a{display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: var(--r-14); --motion: background ink;}
+.mtg a:hover{background: var(--fill-060);}
+.tgi svg{width: 19px; height: 19px;}
+.mtg b{display: block; font-size: var(--fs-14); font-weight: var(--w-semibold);}
+.mtg small{display: block; font-size: var(--fs-12); color: var(--ink-3); direction: rtl;}
+.more3:hover,.more3.on{color: var(--ink); background: var(--fill-070);}
+.more3 svg{width: 16px; height: 16px; --motion: transform swing;}
+.scrim{position: fixed; inset: 0px; z-index: 60; background: rgba(3, 2, 7, 0.6); backdrop-filter: blur(4px);}
+.sheet:not(.fsheet){position: fixed; inset: auto 0px 0px; z-index: 61; max-height: 90svh; overflow: auto; border-radius: var(--r-24) var(--r-24) 0 0; background: var(--night-1); box-shadow: inset 0 1px 0 var(--line-2),0 -30px 80px -20px rgba(0,0,0,.8); padding: 0 0 calc(20px + env(safe-area-inset-bottom)); overscroll-behavior: contain;}
+.sheet:not(.fsheet) .grab{position: sticky; top: 0px; z-index: 2; height: 28px; display: grid; place-items: center; background: linear-gradient(var(--night-1) 60%,transparent);}
+.sheet:not(.fsheet) .grab i{width: 40px; height: 4px; border-radius: var(--r-4); background: var(--line-2);}
+.sheet:not(.fsheet) .x{position: absolute; top: 10px; left: 12px; z-index: 3; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb,var(--night-1) 60%,transparent); color: var(--ink-1);}
+.sheet:not(.fsheet) .x{position: absolute; top: 10px; left: 12px; z-index: 3; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb,var(--night-1) 60%,transparent); color: var(--ink-1);}
+@media (min-width: 1024px){.sheet:not(.fsheet){inset: 0px 0px 0px auto; width: 480px; max-height: none; border-radius: 0px;}}
+@media (min-width: 1024px){.sheet:not(.fsheet) .grab{display: none;}}
+.hdr .sub{backdrop-filter: var(--glass-fx) !important; text-shadow: none !important; font-weight: var(--w-bold) !important; color: rgb(255, 255, 255) !important;}
+.hdr .sub{background: rgba(150, 118, 255, 0.44) !important; box-shadow: rgba(205, 187, 255, 0.55) 0px 0px 0px 1px inset !important; font-weight: var(--w-heavy) !important;}
+.hdr .sub:hover{background: rgba(150, 118, 255, 0.56) !important;}
+.sheet:not(.fsheet) .x{top: 12px; left: 12px; width: 40px; height: 40px; background: var(--fill-080); box-shadow: none;}
+@keyframes rv-word { 
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: none; }
+}
+html body .wmf{display: flex; align-items: center; gap: 10px; direction: ltr;}
+html body .wmf svg{flex: 0 0 auto; display: block; width: 26px !important; height: 26px !important;}
+html body .wmf b{font-family: RvBigShoulders, sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.05em; line-height: 1; color: var(--ink-1,#F2EFF8);}
+html body .hdr .wm.wm2[data-v="frame"]{height: auto;}
+html body .ftb .ftlg{display: inline-flex;}
+html body .ftb .ftlg .wmf b{font-size: 24px;}
+html body .ftb .ftlg .wmf svg{width: 24px !important; height: 24px !important;}
+@media (max-width: 1023px){html body .hdr .wmf{gap: 8px;}}
+@media (max-width: 1023px){html body .hdr .wmf svg{width: 20px !important; height: 20px !important;}}
+@media (max-width: 1023px){html body .hdr .wmf b{font-size: 21px;}}
+@media (min-width: 1024px){html.gold body .hdr::before{background: none !important;}}
+html.gold body .hdr .hlogo{display: none !important;}
+html.gold body .sheet:not(.fsheet){flex-direction: column; overflow: hidden !important; display: flex !important;}
+html.gold body .sheet:not(.fsheet) > .grab,html.gold body .sheet:not(.fsheet) > .x{flex: 0 0 auto;}
+html.gold body .sheet:not(.fsheet) > :last-child{flex: 1 1 auto; min-height: 0px; overflow-y: auto; overscroll-behavior: contain;}
+html.gold body .sheet:not(.fsheet) > :last-child::-webkit-scrollbar{width: 12px;}
+html.gold body .sheet:not(.fsheet) > :last-child::-webkit-scrollbar-track{background: transparent; margin: 22px 0px;}
+html.gold body .sheet:not(.fsheet) > :last-child::-webkit-scrollbar-thumb{background: padding-box rgba(242, 239, 248, 0.16); border: 4px solid transparent; border-radius: 10px;}
+html.gold body .sheet:not(.fsheet) > :last-child::-webkit-scrollbar-thumb:hover{background-color: rgba(242, 239, 248, 0.28);}
+@supports not selector(::-webkit-scrollbar){html.gold body .sheet:not(.fsheet) > :last-child{scrollbar-width: thin; scrollbar-color: rgba(242, 239, 248, 0.2) transparent;}}
