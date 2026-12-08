@@ -340,7 +340,7 @@ function Share({time,close,mode,r,ep,sn}){
 }
 
 
-const PLAY0=[...(RCFILM?["recap"]:[]),"playing","parts","noparts","hidden","resume","skip-recap","skip-intro","next","credits","eps","eps-long","eps-s2","speed","dub","fs","quality","subs","subs-style","subs-sync","audio","keys","buffer","loading","vol","switch","hover","hover-noimg","drag","short","share"];
+const PLAY0=[...(RCFILM?["recap"]:[]),"playing","parts","noparts","hidden","resume","skip-recap","skip-intro","next","credits","eps","eps-long","eps-s2","speed","dub","fs","quality","subs","subs-style","subs-sync","audio","keys","buffer","loading","switch","hover","hover-noimg","drag","short","share"];
 const TIME0={first:0,recap:RC0,"skip-recap":RC0+12,"skip-intro":(pt("intro")||[0,0])[1]+24,next:(pt("outro")||[0,DUR-20])[1]+4,still:(pt("outro")||[0,DUR-20])[1]+4,end:DUR,credits:(pt("outro")||[0,DUR-20])[1]+40,guest:0,nosub:0};
 const T0=TIME0[S]??T.resume;
 if(RCFILM&&!(RCMID?["recap","skip-recap"].includes(S):PARTS.some(p=>p[0]==="recap"&&T0>=p[1]&&T0<p[2])))PARTS=PAFTER;
@@ -407,16 +407,6 @@ function Player(){
   const openMenu=m=>{wake();setMenu(x=>x&&x.split("-")[0]===m?null:m)};
   const stepSpeed=d=>{wake();setSt(s=>{const i=SPEEDS.indexOf(s.speed);return {...s,speed:SPEEDS[clamp(i+d,0,SPEEDS.length-1)]}})};
   const goNext=()=>{const n=NEXTOF(st.ep,st.epS||T.season);if(!n)return;wake();setMenu(null);setSt(s=>({...s,...n}));setEp(n.ep);setTime(0)};
-  const [hud,setHud]=useState(S==="vol"?"v":null);
-  const hudT=useRef(0);const gest=useRef(null);const swallow=useRef(false);
-  const showHud=k=>{clearTimeout(hudT.current);setHud(k)};
-  const hideHud=()=>{clearTimeout(hudT.current);hudT.current=setTimeout(()=>setHud(null),1000)};
-  const gDown=e=>{if(e.pointerType!=="touch")return;const b=e.currentTarget.getBoundingClientRect();if(e.clientX-b.left<b.width/2)return;gest.current={id:e.pointerId,x:e.clientX,y:e.clientY,h:b.height,side:"v",on:false,v0:0}};
-  const gMove=e=>{const g=gest.current;if(!g||g.id!==e.pointerId)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;
-    if(!g.on){if(Math.abs(dy)<12||Math.abs(dy)<Math.abs(dx)*1.3)return;g.on=true;g.y=e.clientY;g.v0=muted?0:vol;try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}showHud(g.side);return}
-    const d=-(e.clientY-g.y)/Math.max(160,g.h*.55);
-    setVol(clamp(g.v0+d));setMuted(false)};
-  const gUp=e=>{const g=gest.current;if(!g||g.id!==e.pointerId)return;if(g.on){swallow.current=true;setTimeout(()=>{swallow.current=false},400);hideHud()}gest.current=null};
   const k=useRef({});k.current={toggle,jump,fs,menu,over,vol,muted,stepSpeed};
   useEffect(()=>{const f=e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const c=k.current;const key=e.key.length===1?e.key.toLowerCase():e.key;
     const map={" ":()=>c.toggle(),k:()=>c.toggle(),ArrowLeft:()=>c.jump(-13),j:()=>c.jump(-13),ArrowRight:()=>c.jump(8),l:()=>c.jump(8),ArrowUp:()=>{setMuted(false);setVol(v=>clamp(v+.1))},ArrowDown:()=>setVol(v=>clamp(v-.1)),m:()=>setMuted(m=>!m),f:()=>c.fs(),"<":()=>c.stepSpeed(-1),">":()=>c.stepSpeed(1),c:()=>setSt(s=>({...s,lang:s.lang==="off"?"fa":"off"})),Escape:()=>{if(c.menu)setMenu(null);else if(c.over==="share")setOver(null)}};
@@ -477,12 +467,7 @@ function Player(){
     <div class="vp-stage">
     <video class="vp-pic" ref=${vid} src=${T.video} poster=${T.poster} muted playsInline preload="auto" aria-label=${NAME}></video>
     ${inRecap&&html`<${RecapFilm} time=${time} running=${running} speed=${st.speed} r=${r} chrome=${chrome}/>`}
-    <div class="vp-tap" onPointerDown=${gDown} onPointerMove=${gMove} onPointerUp=${gUp} onPointerCancel=${gUp} onClick=${e=>{if(swallow.current)return;if(e.nativeEvent.pointerType==="touch"){setHold(false);setShown(s=>!s)}else toggle()}}></div>
-    <${AnimatePresence}>${hud&&html`<${motion.div} key=${hud} class="vp-hud" data-side="r" role="status" aria-label=${"بلندی صدا "+fa(Math.round((muted?0:vol)*100))} initial=${r?{opacity:0}:{opacity:0,scale:.94}} animate=${{opacity:1,scale:1}} exit=${{opacity:0,transition:{duration:.25}}} transition=${{duration:.18,ease:EASE}}>
-      <b>${fa(Math.round((muted?0:vol)*100))}</b>
-      <span class="tr"><i style=${{transform:"scaleY("+(muted?0:vol)+")"}}></i></span>
-      ${html`<${I} n=${(muted||vol===0)?"mute":vol<.5?"volLow":"vol"}/>`}
-    </${motion.div}>`}</${AnimatePresence}>
+    <div class="vp-tap" onClick=${e=>{if(e.nativeEvent.pointerType==="touch"){setHold(false);setShown(s=>!s)}else toggle()}}></div>
     ${showSubs&&html`<${motion.div} class="vp-subs" data-bg=${st.bg} style=${{...subPos,paddingRight:subPad?subPad+16:undefined}} initial=${false} animate=${{y:-subLift,opacity:busy?0:1}} transition=${r?{duration:0}:{...SPR,opacity:{duration:.15}}} aria-live="off">
       ${(st.lang==="en"||st.lang==="dual")&&html`<span class="en" lang="en">${en_}</span>`}
       ${(st.lang==="fa"||st.lang==="dual")&&html`<span>${fa_}</span>`}
@@ -565,7 +550,7 @@ function Player(){
 
 const GROUPS=[
 ["شروع",[["first","اولین پخش"],["resume","ادامه با «از اول»"],["recap","آنچه دیدید"]]],
-["پخش",[["playing","در حال پخش با کنترل‌ها"],["hidden","کنترل‌ها پنهان"],["loading","بارگذاری"],["vol","صدا با کشیدن"],["switch","تغییر خودکار کیفیت"],["error","خطا و تلاش دوباره"],["last","قسمت آخر سریال"]]],
+["پخش",[["playing","در حال پخش با کنترل‌ها"],["hidden","کنترل‌ها پنهان"],["loading","بارگذاری"],["switch","تغییر خودکار کیفیت"],["error","خطا و تلاش دوباره"],["last","قسمت آخر سریال"]]],
 ["نوار زمان",[["parts","با همه‌ی بخش‌ها"],["noparts","بدون بخش"],["hover","نشانگر روی بخش، با تصویر"],["hover-noimg","نشانگر روی بخش، بی‌تصویر"],["drag","کشیدن"],["short","بخش خیلی کوتاه"]]],
 ["بخش‌ها",[["skip-recap","رد کردن آنچه گذشت"],["skip-intro","رد کردن تیتراژ"],["next","شمارش قسمت بعد"],["still","هنوز تماشا می‌کنید؟"],["credits","تیتراژ پایانی فیلم، بدون کارت"],["end","پایان فیلم، آخرین فریم"],["fs","تمام‌صفحه، گوشی افقی"]]],
 ["منوها",[["eps","قسمت‌ها"],["eps-long","قسمت‌ها، نام بلند"],["eps-s2","قسمت‌ها، فصل ۲"],["speed","سرعت پخش"],["quality","کیفیت"],["subs","زیرنویس"],["subs-style","ظاهر زیرنویس"],["subs-sync","هماهنگی زیرنویس"],["audio","زبان صدا"],["dub","دوبله‌ی فارسی روشن"],["keys","میان‌برها"],["share","هم‌رسانی"]]],

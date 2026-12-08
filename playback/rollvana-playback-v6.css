@@ -14,15 +14,7 @@ html.gold body main.vp .shr-seg{grid-template-columns:repeat(2,1fr);border-radiu
 html.gold body main.vp .shr-seg button{min-height:42px;font-size:13px;font-weight:600;border-radius:var(--rv-r-small);font-variant-numeric:tabular-nums}
 html.gold body main.vp .shr-seg button .ind{border-radius:var(--rv-r-small)}
 html.gold body main.vp .vp-name bdi,html.gold body main.vp .shr-t h2 bdi{letter-spacing:0}
-html.gold body main.vp .vp-tap{touch-action:none}
 html.gold body main.vp .vp-nextbtn svg.nxi{fill:currentColor}
-html.gold body main.vp .vp-hud{--hh:clamp(150px,34vh,232px);position:absolute;z-index:7;top:50%;margin-top:calc(var(--hh) / -2);height:var(--hh);width:48px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:13px 0 12px;border-radius:var(--rv-r-ctl);background:rgba(16,15,19,.74);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 16px 40px -16px rgba(0,0,0,.8);color:#fff;pointer-events:none;direction:ltr;font-family:var(--f-ui)}
-html.gold body main.vp .vp-hud[data-side=r]{right:max(20px,env(safe-area-inset-right))}
-html.gold body main.vp .vp-hud b{font-size:13px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
-html.gold body main.vp .vp-hud .tr{position:relative;flex:1;width:6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
-html.gold body main.vp .vp-hud .tr i{position:absolute;inset:0;border-radius:inherit;background:var(--rv-light);transform-origin:50% 100%;transition:transform .08s linear}
-html.gold body main.vp .vp-hud svg.vi{width:20px;height:20px;color:#fff}
-@media (max-width:599px) and (orientation:portrait){html.gold body main.vp .vp-hud{width:42px;--hh:200px}html.gold body main.vp .vp-hud[data-side=r]{right:14px}}
 html.gold body main.vp .vp-play .vp-glyph{display:grid;place-items:center}
 html.gold body main.vp .rcf-in{top:0;bottom:0;height:auto;justify-content:center;padding:72px 0 124px}
 html.gold body main.vp .rcf p.all{max-width:760px;font-size:17px;font-weight:600;line-height:1.95;text-wrap:pretty}
