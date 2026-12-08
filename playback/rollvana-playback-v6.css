@@ -1,0 +1,12 @@
+html.gold body main.vp :is(.ib,.vp-opt,.vp-skip,.vp-resume,.vp-reset,.vp-recap-x,.vp-step,.vp-flash,.nx-go,.nx-no,.nxb-x,.epnav,.shr-copy,.shr-tg,.vp-rotcue),
+html.gold body :is(.vp-dlg-a .cta,.vp-dlg-a .ghost){border-radius:var(--rv-r-ctl)!important}
+html.gold body main.vp :is(.vp-resume button,.vp-step button,.shr-copy .go,.shr .x,.vp-tip-cap){border-radius:var(--rv-r-small)!important}
+html.gold body main.vp .shr .x{border-radius:var(--rv-r-ctl)!important}
+html.gold body main.vp .shr-pic b{border-radius:var(--rv-r-tag)!important}
+html.gold body main.vp .vp-eps-tabs,html.gold body main.vp .epx[data-f=true] .epx-h .vp-eps-tabs{border-radius:var(--rv-r-ctl)!important}
+html.gold body main.vp .vp-eps-tabs button,html.gold body main.vp .vp-eps-tabs button .sg,html.gold body main.vp .epx[data-f=true] .epx-h .vp-eps-tabs button,html.gold body main.vp .epx[data-f=true] .epx-h .vp-eps-tabs button .sg{border-radius:var(--rv-r-small)!important}
+html.gold body main.vp :is(.vp-sws button,.vp-swatch){border-radius:var(--rv-r-small)!important}
+html.gold body main.vp :is(.vp-sws button i,.vp-swatch i){border-radius:var(--rv-r-tag)!important}
+html.gold body .vp-dlg-a .cta{background:var(--rv-light)!important;color:var(--rv-on-light)!important;box-shadow:none!important}
+html.gold body .vp-dlg-a .cta:hover{background:var(--rv-light-hi)!important}
+html.gold body .vp-dlg-a .cta svg{color:var(--rv-on-light)}
