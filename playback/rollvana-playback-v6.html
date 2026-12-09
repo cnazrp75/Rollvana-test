@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../system/rollvana-tokens.css"><link rel="stylesheet" href="../system/rollvana-base.css"><link rel="stylesheet" href="../system/rollvana-title.css"><link rel="stylesheet" href="../system/rollvana-player.css">
 <link rel="stylesheet" href="../system/rollvana-chrome.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
-<link rel="stylesheet" href="rollvana-playback-v6.css?v=1209h">
+<link rel="stylesheet" href="rollvana-playback-v6.css?v=1209j">
 <style>
 html{scrollbar-width:none;background:var(--film)}
 html::-webkit-scrollbar{display:none}
@@ -312,8 +312,8 @@ function Share({time,close,mode,r,ep,sn}){
   const [from,setFrom]=useState(Q.get("from")!=="0");
   const ep0=KIND==="series"&&ep&&(ep!==T.ep||(sn&&sn!==T.season));
   const base=ep0?T.link.replace(/s\d+e\d+$/,"s"+(sn||T.season)+"e"+ep):T.link;
-  const url=base+(from?"?t="+Math.round(t0):"");
-  const whole=KIND==="film"?"کل فیلم":"کل قسمت";
+  const url=from?base+"?t="+Math.round(t0):KIND==="series"?base.replace(/\/s\d+e\d+$/,""):base;
+  const whole=(KIND==="film"?"کل فیلم":"کل سریال")+" (از ابتدا)";
   useEffect(()=>{if(!ok)return;const t=setTimeout(()=>setOk(false),2400);return()=>clearTimeout(t)},[ok]);
   const port=mode==="port";
   const off=r?{opacity:0}:port?{y:"100%"}:{opacity:0,scale:.96,y:10};
@@ -324,11 +324,12 @@ function Share({time,close,mode,r,ep,sn}){
       initial=${off} animate=${{opacity:1,scale:1,y:0}} exit=${{...off,transition:{duration:.18,ease:EASE}}} transition=${{duration:.28,ease:EASE}}
       drag=${port?"y":false} dragConstraints=${{top:0,bottom:0}} dragElastic=${{top:0,bottom:.6}} onDragEnd=${(e,i)=>{if(i.offset.y>120||i.velocity.y>600)close()}}>
       <div class="vp-menu-h"><h2>اشتراک‌گذاری</h2><button class="ib" onClick=${close} aria-label="بستن"><${I} n="x"/></button></div>
+      <p class="shr-d">${KIND==="film"?"فیلم":"قسمت سریال"} موردنظرت رو به‌صورت کامل یا از هر لحظه‌ای که در حال تماشاش هستی، با دوستانت به اشتراک بگذار.</p>
       <div class="shr-in">
       <div class="shr-pic"><img src=${T.poster} alt=""/><${AnimatePresence} initial=${false}>${from&&html`<${motion.b} key="t" initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} transition=${{duration:.15}}><${I} n="play"/>از ${fmt(t0)}</${motion.b}>`}</${AnimatePresence}></div>
       <div class="shr-b">
         <div class="shr-t"><h2><bdi dir="ltr" lang="en">${ENAME}</bdi></h2><p>${SUBLINE(ep||T.ep,sn)}</p></div>
-        <div class="seg5 shr-seg" role="radiogroup" aria-label="شروع لینک">${[[false,whole],[true,"از "+fmt(t0)]].map(([v,l])=>html`<button key=${String(v)} role="radio" aria-checked=${from===v} onClick=${()=>setFrom(v)}>${from===v&&html`<${motion.span} class="ind" layoutId="shrfrom" transition=${r?{duration:0}:SPR}/>`}<span>${l}</span></button>`)}</div>
+        <div class="seg5 shr-seg" role="radiogroup" aria-label="شروع لینک">${[[false,whole],[true,"از زمان فعلی پخش ("+fmt(t0)+")"]].map(([v,l])=>html`<button key=${String(v)} role="radio" aria-checked=${from===v} onClick=${()=>setFrom(v)}>${from===v&&html`<${motion.span} class="ind" layoutId="shrfrom" transition=${r?{duration:0}:SPR}/>`}<span>${l}</span></button>`)}</div>
         <button class="shr-copy" onClick=${()=>{try{navigator.clipboard.writeText("https://"+url)}catch(e){}setOk(true)}}>
           <bdi dir="ltr">${url}</bdi>
           <span class="go"><${I} n=${ok?"check":"link"}/><${Swap} k=${ok} r=${r} cls="w">${ok?"کپی شد":"کپی لینک"}</${Swap}></span></button>
@@ -426,7 +427,8 @@ function Player(){
   const inRecap=RCFILM&&started&&!blocked&&part[0]==="recap";
   const isSkip=cue==="recap"||cue==="intro";
   const cueY=cueLift+(shown&&!blocked&&mode==="port"?22:0);
-  const clear=Math.max(shown&&!blocked?barH+8:0,cue&&mode!=="desk"?cueBase+cueY+cueBox.h+10:0);
+  const clear=Math.max(shown&&!blocked?barH+8:0,cue&&mode==="port"?cueBase+cueY+cueBox.h+10:0);
+  const cueW=cue&&mode==="land"&&cueRef.current&&cueRef.current.firstElementChild?cueRef.current.firstElementChild.offsetWidth+40:0;
   const subLift=under?0:Math.max(0,clear-(below+ph*.06));
   const subPad=mode==="land"&&menu?340:0;
   const showSubs=menu!=="eps"&&!inRecap&&started&&st.lang!=="off"&&!["guest","nosub","error","recap"].includes(over);
@@ -468,7 +470,7 @@ function Player(){
     <video class="vp-pic" ref=${vid} src=${T.video} poster=${T.poster} muted playsInline preload="auto" aria-label=${NAME}></video>
     ${inRecap&&html`<${RecapFilm} time=${time} running=${running} speed=${st.speed} r=${r} chrome=${chrome}/>`}
     <div class="vp-tap" onClick=${e=>{if(e.nativeEvent.pointerType==="touch"){setHold(false);setShown(s=>!s)}else toggle()}}></div>
-    ${showSubs&&html`<${motion.div} class="vp-subs" data-bg=${st.bg} style=${{...subPos,paddingRight:subPad?subPad+16:undefined}} initial=${false} animate=${{y:-subLift,opacity:busy?0:1}} transition=${r?{duration:0}:{...SPR,opacity:{duration:.15}}} aria-live="off">
+    ${showSubs&&html`<${motion.div} class="vp-subs" data-bg=${st.bg} style=${{...subPos,paddingRight:subPad?subPad+16:cueW||undefined,paddingLeft:cueW||undefined}} initial=${false} animate=${{y:-subLift,opacity:busy?0:1}} transition=${r?{duration:0}:{...SPR,opacity:{duration:.15}}} aria-live="off">
       ${(st.lang==="en"||st.lang==="dual")&&html`<span class="en" lang="en">${en_}</span>`}
       ${(st.lang==="fa"||st.lang==="dual")&&html`<span>${fa_}</span>`}
     </${motion.div}>`}
