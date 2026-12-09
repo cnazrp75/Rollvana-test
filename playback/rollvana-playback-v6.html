@@ -332,7 +332,7 @@ function Share({time,close,mode,r,ep,sn}){
         <div class="seg5 shr-seg" role="radiogroup" aria-label="شروع لینک">${[[false,whole],[true,"از زمان فعلی پخش ("+fmt(t0)+")"]].map(([v,l])=>html`<button key=${String(v)} role="radio" aria-checked=${from===v} onClick=${()=>setFrom(v)}>${from===v&&html`<${motion.span} class="ind" layoutId="shrfrom" transition=${r?{duration:0}:SPR}/>`}<span>${l}</span></button>`)}</div>
         <button class="shr-copy" onClick=${()=>{try{navigator.clipboard.writeText("https://"+url)}catch(e){}setOk(true)}}>
           <bdi dir="ltr">${url}</bdi>
-          <span class="go"><${I} n=${ok?"check":"link"}/><${Swap} k=${ok} r=${r} cls="w">${ok?"کپی شد":"کپی لینک"}</${Swap}></span></button>
+          <span class="go"><${I} n=${ok?"check":"link"}/><span class="w">${ok?"کپی شد":"کپی لینک"}</span></span></button>
       </div>
       </div>
     </${motion.div}>
