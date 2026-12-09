@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
 <link rel="stylesheet" href="rollvana-archive-v6-chrome.css?v=1">
-<link rel="stylesheet" href="rollvana-archive-v6.css?v=4">
+<link rel="stylesheet" href="rollvana-archive-v6.css?v=5">
 </head><body class="axpage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -409,8 +409,8 @@ const EXTRA={
 const LONGT=mk(null,"ماجراهای شگفت‌انگیز و باورنکردنی مردی که خواست با یک چمدان کهنه و نقشه‌ای ناتمام دور دنیا را بگردد","The Extraordinary and Entirely Unbelievable Adventures of a Man Who Tried to Travel Around the Whole World with an Old Suitcase and a Map",2024,["comedy","adventure"],"us",7.1,1,1);
 LONGT.sum="سفری طولانی با یک چمدان کهنه و نقشه‌ای ناتمام، که مرد داستان را از شهری به شهر دیگر می‌کشاند. هر ایستگاه ماجرایی تازه، آدمی تازه و دلیلی تازه برای ادامه‌ی راه است؛ و راه، هیچ‌وقت همان‌قدر که گمان می‌رفت کوتاه نیست.";
 const KIND={
-films:{data:FILMS,total:12480,yr:[1930,2025],t:"فیلم‌ها",one:"فیلم",path:"/movies",yl:"سال ساخت",sy:"جدیدترین سال ساخت",title:"../title/rollvana-title.html?kind=film",ph:"نام فارسی یا انگلیسی، یا شناسه‌ی IMDb",intro:"از تازه‌های اکران تا کلاسیک‌هایی که باید دید؛ با زیرنویس و دوبله‌ی فارسی.",still:"../home/media/w-interstellar.jpg"},
-series:{data:SERIES,total:3210,yr:[1990,2025],t:"سریال‌ها",one:"سریال",path:"/series",yl:"سال شروع پخش",sy:"جدیدترین سال پخش",title:"../title/rollvana-title.html?kind=series",ph:"نام فارسی یا انگلیسی سریال، یا شناسه‌ی IMDb",intro:"از سریال‌های تازه تا فصل‌های کامل؛ قسمت‌به‌قسمت با زیرنویس و دوبله.",still:"../home/media/w-house-of-the-dragon.jpg"}
+films:{data:FILMS,total:12480,yr:[1930,2025],t:"فیلم‌ها",one:"فیلم",path:"/movies",yl:"سال ساخت",sy:"جدیدترین سال ساخت",title:"../title/rollvana-title.html?kind=film",ph:"نام فارسی یا انگلیسی، یا شناسه‌ی IMDb",intro:"دنیای بی‌پایان سینما؛ از تازه‌ترین فیلم‌ها تا شاهکارهایی که هرگز قدیمی نمی‌شوند."},
+series:{data:SERIES,total:3210,yr:[1990,2025],t:"سریال‌ها",one:"سریال",path:"/series",yl:"سال شروع پخش",sy:"جدیدترین سال پخش",title:"../title/rollvana-title.html?kind=series",ph:"نام فارسی یا انگلیسی سریال، یا شناسه‌ی IMDb",intro:"دنیای بی‌پایان سریال؛ از تازه‌ترین سریال‌ها تا شاهکارهایی که هرگز قدیمی نمی‌شوند."}
 };
 const KN=Q.get("k")==="series"?"series":"films";
 const K=KIND[KN];
@@ -513,6 +513,8 @@ function Poster({t,small}){
     :html`<span class="nop"><${I} n=${KN==="series"?"tv":"film"}/></span>`;
 }
 const badgesOf=t=>[t.sub&&"زیرنویس",t.dub&&"دوبله"].filter(Boolean);
+const GHUE={action:"#F0805E",drama:"#73A9E0",comedy:"#E9C46A",scifi:"#4FC3CB",crime:"#E0716A",thriller:"#E8955A",horror:"#D2605C",romance:"#EC93AE",animation:"#7DCC8B",adventure:"#5DBB8F",fantasy:"#8DB7EC",mystery:"#A3B1C2",history:"#CFA670",documentary:"#BDB08F",family:"#8FCFA4",music:"#5FC7DB",sport:"#86C65F"};
+const rowMeta=t=>{const a=[];if(KN==="series"){if(t.y)a.push(yearsOf(t));if(t.s)a.push(fa(t.s)+" فصل")}else if(t.y)a.push(fa(t.y));if(t.c&&COU[t.c])a.push(COU[t.c]);return a};
 const metaOf=t=>{const a=[];if(KN==="series"){if(t.s)a.push(fa(t.s)+" فصل");else if(t.y)a.push(yearsOf(t))}else if(t.y)a.push(fa(t.y));const g=t.g.slice(0,2).map(x=>GEN[x]).join("، ");if(g)a.push(g);return a.join(" · ")};
 function Item({t,view,i}){
   const reduced=useReducedMotion();
@@ -529,32 +531,17 @@ function Item({t,view,i}){
     <span class="axn">${t.fa}</span>
     <span class="axm">${metaOf(t)}</span>
   </${motion.a}>`;
-  return html`<${motion.a} href=${K.title} class="axr" title=${t.en} layout=${reduced?false:"position"} initial=${enter} animate=${show} exit=${exit} transition=${{layout:SPR}}>
-    <div class="axrp"><div class="axp"><${Poster} t=${t}/>${score&&html`<span class="axs">${score}</span>`}</div></div>
+  return html`<${motion.a} href=${K.title} class="axr" title=${t.en} layout=${reduced?false:"position"} initial=${enter} animate=${show} exit=${exit} transition=${{layout:SPR}} whileHover="h" whileTap=${{scale:.985}}>
+    <div class="axrp"><${motion.div} class="axp" variants=${{h:{y:-4}}} transition=${SPR}><${motion.div} class="axpi" variants=${{h:{scale:1.04}}} transition=${{duration:.6,ease:EASE}}><${Poster} t=${t}/></${motion.div}></${motion.div}></div>
     <div class="axrb">
       <span class="axn axn-en" dir="ltr">${t.en}</span>
       <span class="axe axe-fa" dir="rtl">${t.fa}</span>
-      <span class="axm">${metaOf(t)}${b.length>0?" · "+b.join(" و "):""}</span>
+      <span class="axrm">${t.imdb!=null&&html`<span class="axst" aria-label=${"امتیاز IMDb "+t.imdb.toFixed(1)+" از 10"}><bdi dir="ltr">${STAR}<b>${t.imdb.toFixed(1)}</b><small>/10</small></bdi></span>`}${rowMeta(t).map(x=>html`<span class="axmi" key=${x}>${x}</span>`)}</span>
+      <span class="axtg">${t.g.slice(0,3).map(g=>html`<span class="axgt" key=${g} style=${{"--gh":GHUE[g]||"#A3B1C2"}}>${GEN[g]}</span>`)}${b.map(x=>html`<span class="axlt" key=${x}>${x}</span>`)}</span>
       ${t.sum&&html`<p class="axsum">${t.sum}</p>`}
       <span class="axgo">جزئیات و تماشا<${I} n="left"/></span>
     </div>
   </${motion.a}>`;
-}
-function SortMenu({sort,setSort,open,setOpen,href}){
-  const ref=useRef();const reduced=useReducedMotion();
-  useEffect(()=>{if(!open)return;const c=e=>{if(!ref.current.contains(e.target))setOpen(false)};const k=e=>{if(e.key==="Escape"){setOpen(false);ref.current.querySelector("button").focus()}};
-    addEventListener("pointerdown",c);addEventListener("keydown",k);return()=>{removeEventListener("pointerdown",c);removeEventListener("keydown",k)}},[open]);
-  const cur=SORTS.find(s=>s[0]===sort);
-  return html`<div class="tsort" ref=${ref}>
-    <${motion.button} type="button" class="tb" aria-haspopup="menu" aria-expanded=${open} onClick=${()=>setOpen(o=>!o)} whileTap=${PRESS}>
-      <${I} n="sortd"/><span class="tbl">ترتیب:</span><span><${Words} text=${cur[2]} k=${sort} reduced=${reduced}/></span>
-      <${motion.span} style=${{display:"inline-flex"}} animate=${{rotate:open?180:0}} transition=${reduced?{duration:0}:SPR}><${I} n="chev" c="chv"/></${motion.span}>
-    </${motion.button}>
-    <${AnimatePresence}>${open&&html`<${motion.div} class="menu" role="menu" aria-label="ترتیب نتیجه‌ها"
-        initial=${reduced?{opacity:0}:{opacity:0,scale:.96,y:-4}} animate=${{opacity:1,scale:1,y:0}} exit=${reduced?{opacity:0}:{opacity:0,scale:.98,y:-2,transition:{duration:.12}}} transition=${{duration:.2,ease:EASE}}>
-      ${SORTS.map(([k,l])=>html`<a key=${k} href=${href(k)} role="menuitemradio" aria-checked=${k===sort} onClick=${e=>{e.preventDefault();setSort(k);setOpen(false)}}>${l}${k===sort&&html`<${I} n="check"/>`}</a>`)}
-    </${motion.div}>`}</${AnimatePresence}>
-  </div>`;
 }
 function GenreRow({sel,pick,desk}){
   const ref=useRef();const reduced=useReducedMotion();const one=sel.length<=1;
@@ -590,36 +577,66 @@ function Applied({f,setF,clear}){
     </${AnimatePresence}>
   </${motion.div}>`}</${AnimatePresence}>`;
 }
-function FilterSheet({open,close,draft,setDraft,apply,desk,back}){
+function OptList({opts,isOn,onPick,multi,label}){
+  return html`<div class="fopts" role="group" aria-label=${label}>${opts.map(([v,l])=>{const on=isOn(v);
+    return html`<${motion.button} key=${String(v)} type="button" class="fopt" role=${multi?"checkbox":"radio"} aria-checked=${on} onClick=${()=>onPick(v)} whileTap=${{scale:.97}}>
+      <span class="fol">${l}</span><span class="fok" aria-hidden="true">${on&&html`<${I} n="check"/>`}</span></${motion.button}>`})}</div>`;
+}
+function FilterSheet({open,close,draft,setDraft,apply,desk,back,dsort,setDsort,pane0}){
   const reduced=useReducedMotion();const xRef=useRef();const dc=useDragControls();const grab=e=>{if(!desk&&!reduced)dc.start(e)};
-  useEffect(()=>{if(!open)return;const k=e=>{if(e.key==="Escape")close()};addEventListener("keydown",k);
+  const [pane,setPane]=useState(null);const dir=useRef(1);
+  useEffect(()=>{if(open)setPane(pane0||null)},[open]);
+  const go=p=>{dir.current=p?1:-1;setPane(p)};
+  useEffect(()=>{if(!open)return;const k=e=>{if(e.key==="Escape"){if(pane)go(null);else close()}};addEventListener("keydown",k);return()=>removeEventListener("keydown",k)},[open,pane]);
+  useEffect(()=>{if(!open)return;
     document.body.style.overflow="hidden";const t=setTimeout(()=>xRef.current&&xRef.current.focus({preventScroll:true}),60);
-    return()=>{removeEventListener("keydown",k);document.body.style.overflow="";clearTimeout(t);back()}},[open,desk]);
+    return()=>{document.body.style.overflow="";clearTimeout(t);back()}},[open,desk]);
   const d=draft||blank();const n=count(d);
   const tog=(key,v)=>setDraft({...d,[key]:d[key].includes(v)?d[key].filter(x=>x!==v):[...d[key],v]});
-  const imdbO=[[0,"همه"],...[6,7,8,9].map(v=>[v,html`<bdi class="sx" dir="ltr">${v}+</bdi>`,"حداقل "+v])];
+  const many=(arr,map,none)=>arr.length===0?none:arr.length<=2?arr.map(x=>map[x]).join("، "):map[arr[0]]+" و "+fa(arr.length-1)+" مورد دیگر";
+  const triL=v=>TRI.find(x=>x[0]===v)[1];
+  const SEC=[
+    ["genre","ژانر",many(d.genres,GEN,"همه‌ی ژانرها"),d.genres.length>0],
+    ["year",K.yl,yrLabel(d),yrOn(d)],
+    ["country","کشور سازنده",many(d.countries,COU,"همه‌ی کشورها"),d.countries.length>0],
+    ["imdb","حداقل امتیاز IMDb",d.imdb?html`<bdi dir="ltr">${d.imdb}+</bdi>`:"همه‌ی امتیازها",!!d.imdb],
+    ["dub","دوبله‌ی فارسی",triL(d.dub),d.dub!=="any"],
+    ["sub","زیرنویس فارسی",triL(d.sub),d.sub!=="any"],
+    ["sort","ترتیب نمایش",SORTS.find(x=>x[0]===dsort)[1],dsort!=="new"]];
+  const cur=SEC.find(x=>x[0]===pane);
+  const imdbO=[[0,"همه‌ی امتیازها"],...[6,7,8,9].map(v=>[v,html`<span>حداقل <bdi dir="ltr">${v}+</bdi></span>`])];
+  const body=p=>{
+    if(p==="genre")return html`<${OptList} multi label="ژانر" opts=${genreKeys.map(g=>[g,GEN[g]])} isOn=${v=>d.genres.includes(v)} onPick=${v=>tog("genres",v)}/>`;
+    if(p==="country")return html`<${OptList} multi label="کشور سازنده" opts=${Object.keys(COU).map(c=>[c,COU[c]])} isOn=${v=>d.countries.includes(v)} onPick=${v=>tog("countries",v)}/>`;
+    if(p==="year")return html`<div class="fyr"><${Range} min=${K.yr[0]} max=${K.yr[1]} val=${d.yr} set=${yr=>setDraft({...d,yr})}/></div>`;
+    if(p==="imdb")return html`<${OptList} label="حداقل امتیاز IMDb" opts=${imdbO} isOn=${v=>d.imdb===v} onPick=${v=>{setDraft({...d,imdb:v});go(null)}}/>`;
+    if(p==="dub"||p==="sub")return html`<${OptList} label=${p==="dub"?"دوبله‌ی فارسی":"زیرنویس فارسی"} opts=${TRI} isOn=${v=>d[p]===v} onPick=${v=>{setDraft({...d,[p]:v});go(null)}}/>`;
+    if(p==="sort")return html`<${OptList} label="ترتیب نمایش" opts=${SORTS.map(x=>[x[0],x[1]])} isOn=${v=>dsort===v} onPick=${v=>{setDsort(v);go(null)}}/>`;
+    return null;
+  };
+  const slide=reduced?{initial:{opacity:0},animate:{opacity:1},exit:{opacity:0}}:{custom:dir.current,initial:"in",animate:"on",exit:"out",variants:{in:c=>({opacity:0,x:c>0?-28:28}),on:{opacity:1,x:0},out:c=>({opacity:0,x:c>0?28:-28})}};
+  const dirty=filtered(d)||dsort!=="new";
   return html`<${AnimatePresence}>${open&&html`<${React.Fragment} key="fs">
     <${motion.div} class="scrim" onClick=${close} initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} transition=${{duration:.25}}/>
-    <${motion.div} class=${"sheet fsheet"+(desk?" modal":"")} role="dialog" aria-modal="true" aria-labelledby="fsh-t"
+    <${motion.div} class=${"sheet fsheet fsv2"+(desk?" modal":"")} role="dialog" aria-modal="true" aria-labelledby="fsh-t"
         initial=${reduced?{opacity:0}:desk?{opacity:0,scale:.96}:{y:"100%"}} animate=${desk?{opacity:1,scale:1}:{y:0,opacity:1}} exit=${reduced?{opacity:0}:desk?{opacity:0,scale:.96}:{y:"100%"}}
         transition=${reduced?{duration:.15}:{type:"spring",stiffness:300,damping:34}}
-        drag=${desk||reduced?false:"y"} dragControls=${dc} dragListener=${false} dragConstraints=${{top:0,bottom:0}} dragElastic=${{top:0,bottom:.6}} onDragEnd=${(e,i)=>{if(i.offset.y>120||i.velocity.y>600)close()}}>
+        drag=${desk||reduced?false:"y"} dragControls=${dc} dragListener=${false} dragConstraints=${{top:0,bottom:0}} dragElastic=${{top:0,bottom:.6}} onDragEnd=${(e,inf)=>{if(inf.offset.y>120||inf.velocity.y>600)close()}}>
       <div class="grab" onPointerDown=${grab} style=${{touchAction:"none"}}><i></i></div>
       <button class="x" ref=${xRef} onClick=${close} aria-label="بستن فیلترها"><${I} n="x2"/></button>
       <div class="fsh">
-        <div class="fsh-h" onPointerDown=${grab}><h2 id="fsh-t">فیلترها</h2>
-          <${AnimatePresence} initial=${false}>${filtered(d)&&html`<${motion.button} type="button" class="acx" key="c" initial=${{opacity:0,scale:.9}} animate=${{opacity:1,scale:1}} exit=${{opacity:0,scale:.9}} transition=${{duration:.2,ease:EASE}} onClick=${()=>setDraft(blank())}>پاک کردن همه</${motion.button}>`}</${AnimatePresence}>
+        <div class="fsh-h" onPointerDown=${grab}>
+          ${cur?html`<button type="button" class="fbk" onClick=${()=>go(null)} aria-label="بازگشت به همه‌ی فیلترها"><${I} n="right" c="fbki"/><span id="fsh-t">${cur[1]}</span></button>`:html`<h2 id="fsh-t">فیلترها و ترتیب</h2>`}
+          <${AnimatePresence} initial=${false}>${!cur&&dirty&&html`<${motion.button} type="button" class="acx" key="c" initial=${{opacity:0,scale:.9}} animate=${{opacity:1,scale:1}} exit=${{opacity:0,scale:.9}} transition=${{duration:.2,ease:EASE}} onClick=${()=>{setDraft(blank());setDsort("new")}}>پاک کردن همه</${motion.button}>`}</${AnimatePresence}>
         </div>
         <div class="fsh-b">
-          <section class="fsec"><h3>ژانر<small>${d.genres.length?html`<span class="num">${fa(d.genres.length)}</span> انتخاب`:"چند انتخابی"}</small></h3>
-            <div class="fcs">${genreKeys.map(g=>html`<${FChip} key=${g} on=${d.genres.includes(g)} label=${GEN[g]} onClick=${()=>tog("genres",g)}/>`)}</div></section>
-          <section class="fsec"><h3>${K.yl}<small>${yrLabel(d)}</small></h3>
-            <${Range} min=${K.yr[0]} max=${K.yr[1]} val=${d.yr} set=${yr=>setDraft({...d,yr})}/></section>
-          <section class="fsec"><h3>کشور<small>${d.countries.length?html`<span class="num">${fa(d.countries.length)}</span> انتخاب`:"چند انتخابی"}</small></h3>
-            <div class="fcs">${Object.keys(COU).map(c=>html`<${FChip} key=${c} on=${d.countries.includes(c)} label=${COU[c]} onClick=${()=>tog("countries",c)}/>`)}</div></section>
-          <section class="fsec"><h3>حداقل امتیاز IMDb</h3><${Seg} label="حداقل امتیاز IMDb" value=${d.imdb} onChange=${v=>setDraft({...d,imdb:v})} opts=${imdbO}/></section>
-          <section class="fsec"><h3>دوبله‌ی فارسی</h3><${Seg} label="دوبله‌ی فارسی" value=${d.dub} onChange=${v=>setDraft({...d,dub:v})} opts=${TRI}/></section>
-          <section class="fsec"><h3>زیرنویس فارسی</h3><${Seg} label="زیرنویس فارسی" value=${d.sub} onChange=${v=>setDraft({...d,sub:v})} opts=${TRI}/></section>
+          <${AnimatePresence} mode="wait" initial=${false} custom=${dir.current}>
+            ${cur?html`<${motion.div} key=${"p-"+pane} class="fpane" ...${slide} transition=${{duration:reduced?.1:.22,ease:EASE}}>${body(pane)}</${motion.div}>`
+              :html`<${motion.div} key="root" class="fsecs" ...${slide} transition=${{duration:reduced?.1:.22,ease:EASE}}>
+                ${SEC.map(([k,l,v,on])=>html`<${motion.button} key=${k} type="button" class=${"fsb"+(k==="sort"?" fsb-s":"")} data-on=${on?"1":"0"} onClick=${()=>go(k)} whileTap=${{scale:.98}} aria-label=${l}>
+                  <span class="fsbl">${l}</span><span class="fsbv">${v}</span><${I} n="left" c="fsbc"/></${motion.button}>`)}
+              </${motion.div}>`}
+          </${AnimatePresence}>
         </div>
         <div class="fsh-f"><${motion.button} type="button" class="cta" aria-disabled=${n===0} onClick=${()=>{if(n)apply()}} whileTap=${n?PRESS:undefined}>
           <span class="cl"><${Cross} k=${n?"n":"z"} reduced=${reduced} blur=${6} dur=${.3}>${n?html`<span>نمایش <${Count} v=${n} fmt=${fmtN}/> ${K.one}</span>`:html`<span>هیچ ${K.one}ی با این فیلترها نیست</span>`}</${Cross}></span>
@@ -628,10 +645,10 @@ function FilterSheet({open,close,draft,setDraft,apply,desk,back}){
     </${motion.div}></${React.Fragment}>`}</${AnimatePresence}>`;
 }
 function SearchBox({q,setQ}){
-  const ref=useRef();const reduced=useReducedMotion();
+  const ref=useRef();const reduced=useReducedMotion();const desk=useDesk();
   return html`<label class="axsf" role="search"><span class="axsl">جستجو در ${K.t}</span>
     <${I} n="search"/>
-    <input ref=${ref} id="aq" class="axin" type="text" inputMode="search" enterKeyHint="search" autoComplete="off" autoCapitalize="off" spellCheck="false" dir=${/^[A-Za-z0-9]/.test(q.trim())?"ltr":"rtl"} value=${q} placeholder=${K.ph}
+    <input ref=${ref} id="aq" class="axin" type="text" inputMode="search" enterKeyHint="search" autoComplete="off" autoCapitalize="off" spellCheck="false" dir=${/^[A-Za-z0-9]/.test(q.trim())?"ltr":"rtl"} value=${q} placeholder=${desk?K.ph:"جستجو در "+K.t}
       onChange=${e=>setQ(e.target.value)} onKeyDown=${e=>{if(e.key==="Escape"&&q){e.preventDefault();setQ("")}}}/>
     <${AnimatePresence} initial=${false}>${q&&html`<${motion.button} key="x" type="button" class="axx" aria-label="پاک کردن جستجو"
       initial=${{opacity:0,scale:.8}} animate=${{opacity:1,scale:1}} exit=${{opacity:0,scale:.8}} transition=${{duration:reduced?0:.16,ease:EASE}}
@@ -660,14 +677,14 @@ function fromURL(){
   return f;
 }
 function preset(s){
-  const P={f:fromURL(),sort:SORTS.some(x=>x[0]===Q.get("sort"))?Q.get("sort"):"new",sortOpen:false,sheet:false,draft:null,view:null,q:Q.get("q")||"",hold:null,auto:null};
+  const P={f:fromURL(),sort:SORTS.some(x=>x[0]===Q.get("sort"))?Q.get("sort"):"new",pane:null,sheet:false,draft:null,view:null,q:Q.get("q")||"",hold:null,auto:null};
   if(filtered(P.f)||P.q)P.view="grid";
   if(s==="first")P.view=Q.has("s")?"grid":P.view;
   if(s==="list")P.view="list";
   if(s==="list-nosum"){P.view="list";P.f.genres=["crime"]}
   if(s==="q"){P.view="grid";P.q=KN==="series"?"the":"تلما"}
   if(s==="q-none"){P.view="grid";P.q="xyzq"}
-  if(s==="sort")P.sortOpen=true;
+  if(s==="sort"){P.sheet=true;P.pane="sort";P.draft={...P.f,yr:P.f.yr.slice()}}
   if(s==="genre")P.f.genres=["drama"];
   if(s==="filter"){P.sheet=true;P.draft={...blank(),genres:["drama","crime"],yr:[2010,K.yr[1]]}}
   if(s==="applied")P.f={...blank(),genres:["drama","crime"],yr:[2010,K.yr[1]],imdb:8,dub:"yes"};
@@ -754,7 +771,7 @@ function App(){
   const [view,setViewS]=useState(()=>P0.view||(localStorage.getItem("rv-archive-view")==="list"?"list":"grid"));
   const setView=v=>{setViewS(v);try{localStorage.setItem("rv-archive-view",v)}catch(e){}};
   const [f,setF]=useState(P0.f);const [q,setQ]=useState(P0.q||"");
-  const [sort,setSort]=useState(P0.sort);const [sortOpen,setSortOpen]=useState(P0.sortOpen);
+  const [sort,setSort]=useState(P0.sort);const [dsort,setDsort]=useState(P0.sort);const [pane0,setPane0]=useState(P0.pane);
   const [sheet,setSheet]=useState(P0.sheet);const [draft,setDraft]=useState(P0.draft);
   const [items,setItems]=useState([]);const [n,setN]=useState(0);const [st,setSt]=useState("reset");const [cp,setCp]=useState(1);
   const resRef=useRef();const fbRef=useRef();const sentRef=useRef();const ac=useRef(null);const first=useRef(true);const moreRef=useRef();
@@ -807,12 +824,15 @@ function App(){
   },[key,cp]);
   const pick=g=>setF({...f,genres:g?[g]:[]});
   const clear=()=>{setF(blank());setQ("")};
-  const openSheet=()=>{setDraft({...f,yr:f.yr.slice()});setSheet(true)};
+  const openSheet=()=>{setDraft({...f,yr:f.yr.slice()});setDsort(sort);setPane0(null);setSheet(true)};
   const empty=st!=="reset"&&total===0;
   const nf=nOn(f);
   const narrowed=!!qe||filtered(f);
   const grid=view==="grid";
   const done=st==="idle"&&n>=pages&&items.length>0;
+  const [past,setPast]=useState(false);
+  useEffect(()=>{const on=()=>{const r=resRef.current;setPast(!!r&&r.getBoundingClientRect().top<innerHeight*.35)};on();addEventListener("scroll",on,{passive:true});return()=>removeEventListener("scroll",on)},[key,empty]);
+  const pgOn=past&&!sheet&&!empty&&items.length>0&&pages>1;
   const fade={initial:{opacity:0},animate:{opacity:1},exit:{opacity:0},transition:{duration:reduced?.1:.18,ease:EASE}};
   const body=st==="reset"?html`<${motion.div} key="sk" ...${fade}><${Skeleton} view=${view} n=${desk?(WIDE?6:12):(WIDE?3:6)}/></${motion.div}>`
     :html`<${motion.div} key=${"g"+key+view} ...${fade}>
@@ -822,9 +842,8 @@ function App(){
   return html`<${React.Fragment}>
     <${Header} user=${USER} desk=${desk}/>
     <main class=${"arch ax-"+KN+" av6"} id="arch">
-      <div class="axbd" aria-hidden="true"><img src=${K.still} alt=""/></div>
       <header class="axtop">
-        <p class="axk"><i aria-hidden="true"></i>آرشیو رولوانا</p>
+        <p class="axk">آرشیو رولوانا</p>
         <div class="axnm"><h1>${K.t}</h1></div>
         <p class="axin1">${K.intro}</p>
       </header>
@@ -832,20 +851,13 @@ function App(){
         <div class="axr1">
           <${SearchBox} q=${q} setQ=${setQ}/>
           <${motion.button} type="button" class="tb axfb" ref=${fbRef} aria-haspopup="dialog" aria-expanded=${sheet} onClick=${openSheet} whileTap=${PRESS}>
-            <${I} n="sliders"/><span class="fl">فیلتر</span>${nf>0&&html`<span class="n num" aria-label=${fa(nf)+" فیلتر فعال"}><${AnimChars} text=${fa(nf)}/></span>`}
+            <${I} n="sliders"/><span class="fl">فیلتر و ترتیب</span>${(nf+(sort!=="new"?1:0))>0&&html`<span class="n num" aria-label=${fa(nf+(sort!=="new"?1:0))+" فیلتر فعال"}><${AnimChars} text=${fa(nf+(sort!=="new"?1:0))}/></span>`}
           </${motion.button}>
+          <${ViewToggle} view=${view} setView=${setView}/>
         </div>
-        <hr class="axhr"/>
         <${GenreRow} sel=${f.genres} pick=${pick} desk=${desk}/>
       </section>
       <${Applied} f=${f} setF=${setF} clear=${clear}/>
-      <div class="axbar">
-        <p class="axinfo" aria-live="off">${empty?html`<span>بدون نتیجه</span>`:html`<span><b class="num"><${Count} v=${total} fmt=${fmtN}/></b> ${narrowed?"نتیجه":K.one}${qe?html` برای «<bdi>${q.trim()}</bdi>»`:""}</span>`}</p>
-        <div class="axctl">
-          <${SortMenu} sort=${sort} setSort=${setSort} open=${sortOpen} setOpen=${setSortOpen} href=${k=>urlOf(f,k,1,qe)}/>
-          <${ViewToggle} view=${view} setView=${setView}/>
-        </div>
-      </div>
       <p class="sr-only" role="status" aria-live="polite">${st==="reset"?"در حال بارگذاری":empty?"بدون نتیجه":grp(total)+" "+K.one}</p>
       ${empty?html`<${Empty} clear=${clear} qOn=${!!qe}/>`:html`<div class="res" ref=${resRef} aria-busy=${st==="reset"||st==="more"}>
         <${AnimatePresence} mode="wait" initial=${false}>${body}</${AnimatePresence}>
@@ -855,16 +867,20 @@ function App(){
           ${st==="error"&&html`<${motion.div} key="err" class="axerr" role="alert" ...${fade}><span>بارگذاری نشد</span><${motion.button} type="button" class="axretry" onClick=${retry} whileTap=${PRESS}>دوباره</${motion.button}></${motion.div}>`}
           ${done&&html`<${motion.p} key="end" class="axend" ...${fade}>همه‌ی ${grp(total)} ${K.one} را دیدید</${motion.p}>`}
         </${AnimatePresence}>
-        <nav class="sr-only axpgn" aria-label="صفحه‌های آرشیو">
-          ${cp>1&&html`<a rel="prev" href=${realUrl(f,sort,cp-1,qe)}>صفحه‌ی قبلی</a>`}
-          ${cp<pages&&html`<a rel="next" href=${realUrl(f,sort,cp+1,qe)}>صفحه‌ی بعدی</a>`}
-        </nav>
+        ${n>0&&pages>1&&html`<nav class="axpgn" aria-label="صفحه‌های آرشیو">
+          ${n>1?html`<a class="pgx" rel="prev" href=${realUrl(f,sort,n-1,qe)} aria-label="صفحه‌ی قبلی"><${I} n="right" c="pgr"/></a>`:html`<span class="pgx" aria-hidden="true"><${I} n="right" c="pgr"/></span>`}
+          ${pageRange(n,pages,1,1).map(p=>typeof p==="string"?html`<span class="pge" key=${p} aria-hidden="true">…</span>`:html`<a key=${p} class="pgn num" href=${realUrl(f,sort,p,qe)} aria-current=${p===n?"page":undefined} aria-label=${"صفحه‌ی "+fa(p)}>${fa(p)}</a>`)}
+          ${n<pages?html`<a class="pgx" rel="next" href=${realUrl(f,sort,n+1,qe)} aria-label="صفحه‌ی بعدی"><${I} n="left" c="pgl"/></a>`:html`<span class="pgx" aria-hidden="true"><${I} n="left" c="pgl"/></span>`}
+        </nav>`}
       </div>`}
       <${ArchReview}/>
     </main>
+    <${AnimatePresence}>${pgOn&&html`<${motion.div} key="pgi" class="axpi-f" role="status" aria-live="off" initial=${reduced?{opacity:0}:{opacity:0,y:12,x:"-50%"}} animate=${{opacity:1,y:0,x:"-50%"}} exit=${reduced?{opacity:0}:{opacity:0,y:12,x:"-50%"}} transition=${{duration:.24,ease:EASE}}>
+      صفحه‌ی <b class="num"><${AnimChars} text=${fa(cp)}/></b> از <span class="num">${grp(pages)}</span>
+    </${motion.div}>`}</${AnimatePresence}>
     <${Footer}/>
-    <${FilterSheet} open=${sheet} close=${()=>setSheet(false)} draft=${draft} setDraft=${setDraft} desk=${desk}
-      apply=${()=>{setF(draft);setSheet(false)}} back=${()=>fbRef.current&&fbRef.current.focus({preventScroll:true})}/>
+    <${FilterSheet} open=${sheet} close=${()=>setSheet(false)} draft=${draft} setDraft=${setDraft} desk=${desk} dsort=${dsort} setDsort=${setDsort} pane0=${pane0}
+      apply=${()=>{setF(draft);setSort(dsort);setSheet(false)}} back=${()=>fbRef.current&&fbRef.current.focus({preventScroll:true})}/>
     ${!desk&&html`<${Tabs}/>`}
   </${React.Fragment}>`;
 }
