@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="rollvana-archive-v6-chrome.css?v=1">
 <link rel="stylesheet" href="rollvana-archive-v6.css?v=5">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-components.css">
-<link rel="stylesheet" href="rollvana-archive-v7.css?v=2">
+<link rel="stylesheet" href="rollvana-archive-v7.css?v=3">
 </head><body class="axpage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -519,9 +519,9 @@ function Poster({t,small}){
 }
 const badgesOf=t=>[t.sub&&"زیرنویس",t.dub&&"دوبله"].filter(Boolean);
 const GHUE={action:"#F0805E",drama:"#73A9E0",comedy:"#E9C46A",scifi:"#4FC3CB",crime:"#E0716A",thriller:"#E8955A",horror:"#D2605C",romance:"#EC93AE",animation:"#7DCC8B",adventure:"#5DBB8F",fantasy:"#8DB7EC",mystery:"#A3B1C2",history:"#CFA670",documentary:"#BDB08F",family:"#8FCFA4",music:"#5FC7DB",sport:"#86C65F"};
-const rowMeta=t=>{const a=[];if(KN==="series"){if(t.y)a.push(yearsOf(t));if(t.s)a.push(fa(t.s)+" فصل")}else if(t.y)a.push(fa(t.y));if(t.c&&COU[t.c])a.push(COU[t.c]);return a};
+const rowMeta=t=>{const a=[];if(t.y)a.push(KN==="series"&&t.y2&&t.y2!==t.y?fa(t.y)+" تا "+fa(t.y2):fa(t.y));return a};
 const metaOf=t=>{const a=[];if(KN==="series"){if(t.s)a.push(fa(t.s)+" فصل");else if(t.y)a.push(yearsOf(t))}else if(t.y)a.push(fa(t.y));const g=t.g.slice(0,2).map(x=>GEN[x]).join("، ");if(g)a.push(g);return a.join(" · ")};
-function Item({t,view,i}){
+function Item({t,view,i,ep}){
   const reduced=useReducedMotion();
   const enter=reduced?{opacity:0}:{opacity:0,y:10,scale:.98,filter:"blur(4px)"};
   const show={opacity:1,y:0,scale:1,filter:"blur(0px)",transitionEnd:{filter:"none"},transition:{duration:reduced?.15:.45,ease:EASE,delay:reduced?0:Math.min(i*.022,.3)}};
@@ -537,12 +537,11 @@ function Item({t,view,i}){
     <span class="axm">${metaOf(t)}</span>
   </${motion.a}>`;
   return html`<${motion.a} href=${K.title} class="axr" title=${t.en} layout=${reduced?false:"position"} initial=${enter} animate=${show} exit=${exit} transition=${{layout:SPR}} whileHover="h" whileTap=${{scale:.985}}>
-    <div class="axrp"><${motion.div} class="axp" variants=${{h:{y:-4}}} transition=${SPR}><${motion.div} class="axpi" variants=${{h:{scale:1.04}}} transition=${{duration:.6,ease:EASE}}><${Poster} t=${t}/></${motion.div}></${motion.div}></div>
+    <div class="axrp"><${motion.div} class="axp" variants=${{h:{y:-4}}} transition=${SPR}><${motion.div} class="axpi" variants=${{h:{scale:1.04}}} transition=${{duration:.6,ease:EASE}}><${Poster} t=${t}/></${motion.div}><span class="axfd"></span>${langOf(t)&&html`<span class="axtr"><${Lang} b=${langOf(t)}/></span>`}${t.imdb!=null&&html`<span class="axbl cscore">${Score({v:t.imdb.toFixed(1)})}</span>`}</${motion.div}></div>
     <div class="axrb">
       <span class="axn axn-en" dir="ltr">${t.en}</span>
-      <span class="axe axe-fa" dir="rtl">${t.fa}</span>
-      <span class="axrm">${t.imdb!=null&&html`<span class="axst" aria-label=${"امتیاز IMDb "+t.imdb.toFixed(1)+" از 10"}><bdi dir="ltr">${STAR}<b>${t.imdb.toFixed(1)}</b><small>/10</small></bdi></span>`}${rowMeta(t).map(x=>html`<span class="axmi" key=${x}>${x}</span>`)}</span>
-      <span class="axtg">${t.g.slice(0,3).map(g=>html`<span class="axgt" key=${g} style=${{"--gh":GHUE[g]||"#A3B1C2"}}>${GEN[g]}</span>`)}${b.map(x=>html`<span class="axlt" key=${x}>${x}</span>`)}</span>
+      <span class="axe axe-fa" dir="rtl">${t.fa}${t.g.length>0&&html`<i class="dot2 axd"></i><span class="axgn">${t.g.slice(0,3).map(g=>GEN[g]).join("، ")}</span>`}</span>
+      <span class="axrm">${ep&&html`<em class="axep num">${ep}</em>`}${rowMeta(t).map(x=>html`<span class="axmi" key=${x}>${x}</span>`)}</span>
       ${t.sum&&html`<p class="axsum">${t.sum}</p>`}
       <span class="axgo">جزئیات و تماشا<${I} n="left"/></span>
     </div>
@@ -952,7 +951,7 @@ function App(){
   const body=st==="reset"?html`<${motion.div} key="sk" ...${fade}><${Skeleton} view=${view} n=${desk?(WIDE?6:12):(WIDE?3:6)}/></${motion.div}>`
     :html`<${motion.div} key=${"g"+key+view} ...${fade}>
       ${grid?html`<section class=${"row agr"+(WIDE?" erow":"")}><div class="sc">${items.map(it=>html`<${Cell} key=${it.k} it=${it} reduced=${reduced}/>`)}</div></section>`
-        :html`<div class="alist">${items.map((it,i)=>html`<div class="cel" data-i=${it.i} key=${it.k}><${Item} t=${it.t} view="list" i=${i%PER}/></div>`)}</div>`}
+        :html`<div class="alist">${items.map((it,i)=>html`<div class="cel" data-i=${it.i} key=${it.k}><${Item} t=${it.t} view="list" i=${i%PER} ep=${it.c.ep}/></div>`)}</div>`}
     </${motion.div}>`;
   return html`<${React.Fragment}>
     <${Header} user=${USER} desk=${desk}/>
@@ -997,9 +996,6 @@ function App(){
       </div>`}
       <${ArchReview}/>
     </main>
-    <${AnimatePresence}>${pgOn&&html`<${motion.div} key="pgi" class="axpi-f" role="status" aria-live="off" initial=${reduced?{opacity:0}:{opacity:0,y:12,x:"-50%"}} animate=${{opacity:1,y:0,x:"-50%"}} exit=${reduced?{opacity:0}:{opacity:0,y:12,x:"-50%"}} transition=${{duration:.24,ease:EASE}}>
-      صفحه‌ی <b class="num"><${AnimChars} text=${fa(cp)}/></b> از <span class="num">${grp(pages)}</span>
-    </${motion.div}>`}</${AnimatePresence}>
     <${Footer}/>
     <${FkSheet} open=${sheet&&!desk} close=${()=>setSheet(false)} draft=${draft} setDraft=${setDraft} dsort=${dsort} setDsort=${setDsort}
       apply=${()=>{setF(draft);setSort(dsort);setSheet(false)}} back=${()=>fbRef.current&&fbRef.current.focus({preventScroll:true})}/>
