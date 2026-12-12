@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="rollvana-archive-v6-chrome.css?v=1">
 <link rel="stylesheet" href="rollvana-archive-v6.css?v=5">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-components.css">
-<link rel="stylesheet" href="rollvana-archive-v7.css?v=4">
+<link rel="stylesheet" href="rollvana-archive-v7.css?v=5">
 </head><body class="axpage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -304,7 +304,7 @@ function Card({c,k,reduced,inside}){
     initial="r" animate="r" whileHover="h" whileTap=${{scale:.97}}>
     <${motion.div} class="pw" variants=${{r:{y:0},h:{y:-6}}} transition=${SPR}>
       <div class="po"><${motion.div} style=${{width:"100%",height:"100%"}} variants=${{r:{scale:1},h:{scale:1.04}}} transition=${{duration:.6,ease:EASE}}><${Img} src=${M((c.ep?"w-":"p-")+c.s+".jpg")}/></${motion.div}>
-        <span class="cbl" aria-hidden="true"><img src=${M((c.ep?"w-":"p-")+c.s+".jpg")} alt="" loading="lazy"/></span><span class="cfd"></span><span class="ctr"><${Lang} b=${c.b}/></span><span class="ctl">${c.imdb&&html`<span class="cscore">${Score({v:c.imdb})}</span>`}</span>
+        <span class="cbl" aria-hidden="true"><img src=${M((c.ep?"w-":"p-")+c.s+".jpg")} alt="" loading="lazy"/></span><span class="cfd"></span><span class="ctr"><${Lang} b=${c.b}/></span><span class="ctl">${c.imdb&&html`<span class="cscore">${Score({v:c.imdb})}</span>`}</span>${c.pe&&html`<span class="cbr num">${c.pe}</span>`}
         ${inside?html`<div class="ov"><span class="ept cbt"><span class="ctt"><b dir="ltr">${c.en}</b>${c.y&&html`<i class="dot2"></i><span class="cyr" dir="ltr">${c.y}</span>`}</span>${c.m&&html`<span class="cmt num">${fa(c.m)}٪ هم‌سلیقه<span class="cmw"> با شما</span></span>`}${c.g&&html`<small><span>${c.g}</span></small>`}</span>${c.syn&&html`<p class="csyn">${SW(c.syn)}</p>`}</div>`:c.syn&&html`<div class="ov"><p class="csyn">${SW(c.syn)}</p></div>`}</div>
     </${motion.div}>
     ${!inside&&html`<span class=${"ept cbt"+(c.ep?"":" cfl")}><b dir="ltr">${c.en}</b>${!inside&&c.m&&html`<span class="cmt num">${fa(c.m)}٪ هم‌سلیقه با شما</span>`}${c.ep&&html`<em class="num">${c.ep}</em>`}${(c.y||c.g)&&html`<small>${c.g&&html`<span class="cgn">${c.g}</span>`}${c.y&&html`<span class="cyy" dir="ltr">${c.y}</span>`}</small>`}</span>`}
@@ -811,7 +811,7 @@ const START=Math.max(1,parseInt(Q.get("page"))||1);
 const CAP=3;
 const FAIL=parseInt(Q.get("fail"))||(S0==="error"?2:0);
 const FAILED={};
-const WIDE=KN==="series";
+const WIDE=false;
 const HAVE=WIDE?HAVE_W:HAVE_P;
 const slugOf=t=>{const m=/home\/media\/p-([\w-]+)\.jpg$/.exec(t.img||"");return m&&HAVE.includes(m[1])?m[1]:null};
 K.data=K.data.filter(t=>slugOf(t));
@@ -823,7 +823,7 @@ function cardOf(t,x){
   const {s,ph}=slugFor(t);
   const syn=!ph&&HOME.CSYN[s]?HOME.CSYN[s]:t.sum;
   const c={s,en:t.en,y:t.y,g:t.g.slice(0,2).map(k=>GEN[k]).join("، "),b:langOf(t),imdb:t.imdb!=null?t.imdb.toFixed(1):null,syn};
-  if(WIDE)c.ep=!ph&&HOME.SNEW[s]?HOME.SNEW[s]:"فصل "+fa(t.s||1)+" · قسمت "+fa(1+x%8);
+  if(KN==="series")c.pe=!ph&&HOME.SNEW[s]?HOME.SNEW[s]:"فصل "+fa(t.s||1)+" · قسمت "+fa(1+x%8);
   return {k:"i"+x,t,c,i:x};
 }
 const srt=(a,s)=>{a=a.slice();if(s==="imdb")a.sort((p,o)=>(o.imdb??-1)-(p.imdb??-1));if(s==="year")a.sort((p,o)=>o.y-p.y);return a};
@@ -951,7 +951,7 @@ function App(){
   const body=st==="reset"?html`<${motion.div} key="sk" ...${fade}><${Skeleton} view=${view} n=${desk?(WIDE?6:12):(WIDE?3:6)}/></${motion.div}>`
     :html`<${motion.div} key=${"g"+key+view} ...${fade}>
       ${grid?html`<section class=${"row agr"+(WIDE?" erow":"")}><div class="sc">${items.map(it=>html`<${Cell} key=${it.k} it=${it} reduced=${reduced}/>`)}</div></section>`
-        :html`<div class="alist">${items.map((it,i)=>html`<div class="cel" data-i=${it.i} key=${it.k}><${Item} t=${it.t} view="list" i=${i%PER} ep=${it.c.ep}/></div>`)}</div>`}
+        :html`<div class="alist">${items.map((it,i)=>html`<div class="cel" data-i=${it.i} key=${it.k}><${Item} t=${it.t} view="list" i=${i%PER} ep=${it.c.pe}/></div>`)}</div>`}
     </${motion.div}>`;
   return html`<${React.Fragment}>
     <${Header} user=${USER} desk=${desk}/>
