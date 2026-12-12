@@ -201,7 +201,9 @@ function run(a,b,o,up,done){
 let still=false;
 function check(el){
   if(!el.isConnected){TRACK.delete(el);return}
-  const m=own(el);const t=target(el,m,m.vals);
+  const m=own(el);apply(el,m,target(el,m,m.vals));
+}
+function apply(el,m,t){
   if(!t.sp&&!Object.keys(m.wrote).length&&!m.init){return}
   TRACK.add(el);
   if(!m.init||still){m.vals=t.vals;m.visv=t.vis;m.init=true;return}
@@ -223,7 +225,16 @@ function sweep(root){
   if(root.nodeType!==1)return;
   check(root);for(const el of root.querySelectorAll("*"))if(!TRACK.has(el))check(el);
 }
-function pass(){for(const el of [...TRACK])check(el)}
+function pass(){
+  const els=[...TRACK].filter(el=>el.isConnected||!TRACK.delete(el));
+  const ms=els.map(own);
+  els.forEach((el,i)=>{const m=ms[i];for(const p in m.wrote)el.style.setProperty(p,m.base[p]||"")});
+  const ts=els.map((el,i)=>{const m=ms[i];const cs=getComputedStyle(el);const sp=spec(cs);const vals={};for(const p of new Set([...Object.keys(m.vals||{}),...Object.keys(sp?sp.props:{})]))vals[p]=cs.getPropertyValue(p);return {sp,vals,vis:cs.visibility}});
+  els.forEach((el,i)=>{const m=ms[i];for(const p in m.wrote){el.style.setProperty(p,m.wrote[p],"important");m.wrote[p]=el.style.getPropertyValue(p)}});
+  els.forEach((el,i)=>apply(el,ms[i],ts[i]));
+}
+let queued=false;
+function soon(){pass();if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;pass()})}
 const ATTR=["class","aria-expanded","aria-selected","aria-pressed","aria-current","aria-checked","data-state","open","disabled","checked","opacity","hidden"];
 function stateMotion(root=document.documentElement){
   sweep(root);
@@ -236,7 +247,7 @@ function stateMotion(root=document.documentElement){
     for(const n of fresh)if(n.isConnected){if(attr&&n.nodeType===1)sweep(n);else{check(n);for(const el of n.querySelectorAll("*"))check(el)}}
     if(attr)pass();
   }).observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:ATTR});
-  for(const ev of ["pointerover","pointerout","pointerdown","pointerup","pointercancel","focusin","focusout","change","input"])root.addEventListener(ev,()=>{pass();requestAnimationFrame(pass)},true);
+  for(const ev of ["pointerover","pointerout","pointerdown","pointerup","pointercancel","focusin","focusout","change","input"])root.addEventListener(ev,soon,true);
   let rt;addEventListener("resize",()=>{still=true;pass();clearTimeout(rt);rt=setTimeout(()=>{pass();still=false},120)});
 }
 if(document.readyState==="loading")addEventListener("DOMContentLoaded",()=>stateMotion());else stateMotion();
