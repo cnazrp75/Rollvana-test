@@ -191,3 +191,4 @@ html.gold body .av7 .card .po:has(.cbr) .ctl .sv small{display:none}
 html.gold body .av7 .card .po .cbr{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:6px;background:rgba(20,20,22,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#F5C451;font-size:11px!important;font-weight:660;line-height:1;bottom:8px;right:8px}
 @media (max-width:1023px){html.gold body .av7 .card .po .cbr{right:6px;bottom:7px}}
 @media (max-width:374px){html.gold body .av7 .card .po .cbr{bottom:auto;top:auto;right:6px;bottom:36px}}
+html.gold body .av7 .axr .axn{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
