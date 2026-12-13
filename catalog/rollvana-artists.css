@@ -115,3 +115,5 @@ html.gold body .avart .arc.arsk{padding-bottom:42px}
 html.gold body .avart .arc.arsk{padding-bottom:46px}
 html.gold body .avart .arc::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px var(--rv-hair-card);pointer-events:none;z-index:5}
 html.gold body .avart .arc>.arft{border-top:.5px solid rgba(255,255,255,.12)}
+html.gold body .avart .arc:not(.arsk),html.gold body .avart .arc:not(.arsk):focus-within{box-shadow:none}
+html.gold body .avart .arc>.arft{border-top:0;box-shadow:inset 0 .5px 0 0 var(--rv-hair-card)}
