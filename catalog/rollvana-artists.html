@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="rollvana-archive-v6.css?v=5">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-components.css">
 <link rel="stylesheet" href="rollvana-archive-v7.css?v=7">
-<link rel="stylesheet" href="rollvana-artists.css?v=18">
+<link rel="stylesheet" href="rollvana-artists.css?v=19">
 </head><body class="axpage artpage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -989,6 +989,13 @@ function App(){
     ${!desk&&html`<${Tabs}/>`}
   </${React.Fragment}>`;
 }
+(()=>{
+  let on=null;
+  const off=()=>{if(on){on.classList.remove("pr");on=null}};
+  document.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;const c=e.target.closest&&e.target.closest(".arc:not(.arsk)");off();if(c){on=c;c.classList.add("pr")}},{passive:true});
+  ["pointerup","pointercancel","dragstart"].forEach(t=>document.addEventListener(t,off,{passive:true}));
+  document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest(".arc:not(.arsk)")&&on)e.preventDefault()});
+})();
 
 
 const FT_TG='<path d="m21 4-8.5 16-2.5-7-7-2.5Z"/><path d="m10 13 4-4"/>';
