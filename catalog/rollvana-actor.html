@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../system/v2/rollvana-v2-components.css">
 <link rel="stylesheet" href="rollvana-archive-v7.css?v=7">
 <link rel="stylesheet" href="rollvana-artists.css?v=22">
-<link rel="stylesheet" href="rollvana-actor.css?v=1">
+<link rel="stylesheet" href="rollvana-actor.css?v=2">
 </head><body class="axpage artpage actpage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -872,16 +872,16 @@ const MON=["فروردین","اردیبهشت","خرداد","تیر","مرداد
 const jdate=([y,m,d])=>fa(d)+" "+MON[m-1]+" "+fa(y);
 const WPER=24;
 const TYPO=[["all","همه"],["film","فیلم"],["series","سریال"]];
-const SCO=[["0","همه"],["7","۷ به بالا"],["6","۶ به بالا"],["5","۵ به بالا"]];
-const WSORT=[["new","جدیدترین"],["old","قدیمی‌ترین"],["imdb","بالاترین امتیاز IMDb"]];
+const SCO=[["0","همه‌ی امتیازها"],...[9,8,7,6,5].map(v=>[String(v),fa(v)+" و بالاتر"]),["-5","۵ و پایین‌تر"]];
+const WSORT=[["def","پیش‌فرض"],["new","جدیدترین"],["mod","به‌روزترین"],["year","سال انتشار"],["imdb","بالاترین امتیاز IMDb"],["pop","محبوب‌ترین"]];
 const WGEN=[["all","همه"],...Object.keys(GEN).filter(k=>WORKS.some(w=>w.g.includes(k))).map(k=>[k,GEN[k]])];
 const wlang=w=>w.dub&&w.sub?"دوبله و زیرنویس":w.dub?"دوبله":w.sub?"زیرنویس":null;
 const wcard=(w,x)=>({k:"w"+x,i:x,c:{s:w.s,en:w.en,y:w.y,g:w.g.slice(0,2).map(k=>GEN[k]).join("، "),b:wlang(w),imdb:w.imdb!=null?w.imdb.toFixed(1):null,syn:w.syn,pe:w.pe?w.pe.replace(/\s*آخر\s*/g,"").trim():null}});
 function wBackend({t,g,s,o,page},signal){
   return new Promise((ok,no)=>{
     const tm=setTimeout(()=>{
-      let b=WORKS.filter(w=>(t==="all"||(t==="series")===w.ser)&&(g==="all"||w.g.includes(g))&&(!+s||(w.imdb!=null&&w.imdb>=+s)));
-      b=b.slice().sort(o==="old"?(p,q)=>p.y-q.y:o==="imdb"?(p,q)=>(q.imdb??-1)-(p.imdb??-1):(p,q)=>q.y-p.y);
+      let b=WORKS.filter(w=>(t==="all"||(t==="series")===w.ser)&&(g==="all"||w.g.includes(g))&&(!+s||(w.imdb!=null&&(+s<0?w.imdb<=-s:w.imdb>=+s))));
+      b=b.slice().sort(o==="imdb"||o==="pop"?(p,q)=>(q.imdb??-1)-(p.imdb??-1):(p,q)=>q.y-p.y);
       const narrowed=t!=="all"||g!=="all"||+s>0;
       const total=narrowed?b.length:ACT.total;
       const items=[];const end=Math.min(total,page*WPER);
@@ -894,7 +894,7 @@ function wBackend({t,g,s,o,page},signal){
 function ActBio(){
   const [open,setOpen]=useState(false);const [h,setH]=useState(null);const pr=useRef();const ir=useRef();const reduced=useReducedMotion();
   useEffect(()=>{const f=()=>{const e=pr.current;if(!e)return;const lh=parseFloat(getComputedStyle(e).lineHeight);setH({c:Math.round(lh*2),f:ir.current.scrollHeight})};f();addEventListener("resize",f);return()=>removeEventListener("resize",f)},[]);
-  const D=[["تاریخ تولد",html`<span class="num">${jdate(ACT.born)}</span><span class="acg num"> (${ACT.gborn})</span>`],["محل تولد",ACT.place],["ملیت",ACT.nat],["قد",html`<span class="num">${fa(ACT.height.toFixed(2)).replace(".","٫")} متر</span>`],["حرفه",ACT.roles.join("، ")]];
+  const D=[["تاریخ تولد",html`<span class="num">${jdate(ACT.born)}</span><span class="acg num"> (${ACT.gborn})</span>`],["محل تولد",ACT.place],["ملیت",ACT.nat],["قد",html`<span class="num">${fa(ACT.height.toFixed(2)).replace(".","٫")} متر</span>`],["حرفه",ACT.roles.join("، ")],...(ACT.awards&&ACT.awards.length?[["جوایز",html`<ul class="acaw">${ACT.awards.map(([t,y])=>html`<li key=${t}>${t}${y?html` <span class="num acy">(${fa(y)})</span>`:""}</li>`)}</ul>`]]:[])];
   return html`<div class="acbio">
     <${motion.div} class=${"acbw"+(open?" on":"")} initial=${false} animate=${h?{height:open?h.f:h.c}:undefined} transition=${{duration:reduced?0:.5,ease:EASE}} aria-hidden=${false}>
       <div ref=${ir}>
@@ -909,7 +909,6 @@ function ActHero(){
   return html`<header class="ach">
     <div class="acph">${ACT.img?html`<img src=${ACT.img} alt=${ACT.fa}/>`:html`<span class="arni"><${I} n="user"/></span>`}</div>
     <div class="acbd">
-      <a class="acback" href="rollvana-artists.html"><${I} n="right"/><span>هنرمندان</span></a>
       <h1 class="acn">${ACT.fa}</h1>
       <p class="acen"><span dir="ltr">${ACT.en}</span></p>
       <p class="accnt num">${fa(ACT.total)} اثر در رولوانا</p>
@@ -929,7 +928,7 @@ function ActReview(){
 }
 function App(){
   const desk=useDesk();const reduced=useReducedMotion();
-  const [t,setT]=useState(Q.get("type")||"all");const [g,setG]=useState(Q.get("genre")||"all");const [s,setS]=useState(Q.get("imdb")||"0");const [o,setO]=useState(Q.get("sort")||"new");
+  const [t,setT]=useState(Q.get("type")||"all");const [g,setG]=useState(Q.get("genre")||"all");const [s,setS]=useState(Q.get("imdb")||"0");const [o,setO]=useState(Q.get("sort")||"def");
   const [items,setItems]=useState([]);const [n,setN]=useState(0);const [st,setSt]=useState("reset");const [total,setTotal]=useState(0);const [pages,setPages]=useState(1);
   const ac=useRef(null);
   const key=JSON.stringify([t,g,s,o]);
@@ -937,7 +936,7 @@ function App(){
   useEffect(()=>{
     setSt("reset");setItems([]);setN(0);
     fetchP(1).then(x=>{setItems(x.items);setN(1);setTotal(x.total);setPages(x.pages);setSt("idle")},e=>{if(e.name!=="AbortError")setSt("error")});
-    const u=new URL(location.href);[["type",t==="all"?"":t],["genre",g==="all"?"":g],["imdb",s==="0"?"":s],["sort",o==="new"?"":o]].forEach(([k,v])=>v?u.searchParams.set(k,v):u.searchParams.delete(k));history.replaceState(null,"",u);
+    const u=new URL(location.href);[["type",t==="all"?"":t],["genre",g==="all"?"":g],["imdb",s==="0"?"":s],["sort",o==="def"?"":o]].forEach(([k,v])=>v?u.searchParams.set(k,v):u.searchParams.delete(k));history.replaceState(null,"",u);
     return()=>{ac.current&&ac.current.abort()};
   },[key]);
   const more=()=>{if(st!=="idle"||n>=pages)return;setSt("more");fetchP(n+1).then(x=>{setItems(a=>[...a,...x.items]);setN(n+1);setSt("idle")},e=>{if(e.name!=="AbortError")setSt("error")})};
@@ -956,7 +955,7 @@ function App(){
               <${Drop} label="نوع" on=${t!=="all"} value=${lab(TYPO,t)} opts=${TYPO} isOn=${v=>t===v} onPick=${setT}/>
               <${Drop} label="ژانر" on=${g!=="all"} value=${lab(WGEN,g)} opts=${WGEN} isOn=${v=>g===v} onPick=${setG}/>
               <${Drop} label="امتیاز IMDb" on=${s!=="0"} value=${lab(SCO,s)} opts=${SCO} isOn=${v=>s===v} onPick=${setS}/>
-              <${Drop} label="ترتیب" on=${false} value=${lab(WSORT,o)} opts=${WSORT} isOn=${v=>o===v} onPick=${setO}/>
+              <${Drop} label="ترتیب" on=${o!=="def"} value=${lab(WSORT,o)} opts=${WSORT} isOn=${v=>o===v} onPick=${setO}/>
             </div>
           </div>
         </section>
