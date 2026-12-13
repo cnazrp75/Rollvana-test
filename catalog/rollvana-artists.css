@@ -97,3 +97,20 @@ html.gold body .avart .arbar .axsf{min-width:0;max-width:100%}
 html.gold body .avart .arbar .axsf .axin{min-width:0;width:100%}
 html.gold body .avart .arbar{box-sizing:border-box}
 @media (max-width:1023px){html.gold body .avart .ardr .fkdb{height:46px;row-gap:3px;padding:0 12px}html.gold body .avart .ardr .fkdl{font-size:10.5px}html.gold body .avart .ardr .fkdv{font-size:13px}}
+html.gold body .avart .arc:not(.arsk)>.arbd{position:absolute;inset:auto 0 0;margin-top:0}
+html.gold body .avart .arc:not(.arsk){display:flex;flex-direction:column;background:var(--rv-night-1)}
+html.gold body .avart .arc:not(.arsk)>.arph{position:relative;flex:none}
+html.gold body .avart .arc:not(.arsk)>.arbd{position:absolute;inset:auto 0 auto 0;top:auto;bottom:auto;pointer-events:none;padding-bottom:12px}
+html.gold body .avart .arc>.arft{position:static;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:11px 14px 12px;border-top:0}
+html.gold body .avart .arc>.arft .arlink::before{inset:0;border-radius:inherit}
+html.gold body .avart .arph::after{background:linear-gradient(to top,var(--rv-night-1) 0%,rgba(10,10,12,.82) 22%,rgba(10,10,12,0) 52%)}
+@media (max-width:639px){html.gold body .avart .arc>.arft{padding:9px 10px 10px}}
+html.gold body .avart .arc:not(.arsk){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+html.gold body .avart .arc:not(.arsk)>.arph{grid-area:1/1}
+html.gold body .avart .arc:not(.arsk)>.arbd{grid-area:1/1;align-self:end;position:relative;inset:auto;z-index:2}
+html.gold body .avart .arc:not(.arsk)>.arft{grid-area:2/1}
+html.gold body .avart .arsk .arskb{bottom:42px}
+html.gold body .avart .arsk .arskf{position:absolute;inset:auto 14px -30px 14px;border-top:0;padding-top:0}
+html.gold body .avart .arc.arsk{padding-bottom:42px}
+html.gold body .avart .arc.arsk{padding-bottom:46px}
+html.gold body .avart .arc::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px var(--rv-hair-card);pointer-events:none;z-index:5}

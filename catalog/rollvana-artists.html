@@ -905,11 +905,11 @@ function ArtCard({a,i,reduced}){
       <h3 class="arn">${fan}</h3>
       ${en!==fan&&html`<p class="aren" dir="ltr">${en}</p>`}
       <p class="armeta"><span class="arw num">${fa(w)} اثر</span>${born&&html`<span class="ardot" aria-hidden="true"></span><span class="num">متولد ${fa(born[0])}</span>`}</p>
-      <div class="arft">
+    </div>
+    <div class="arft">
         <a class="arlink" href="#" aria-label=${"کشف آثار "+fan}><span>کشف آثار</span><${I} n="left"/></a>
         ${imdb&&html`<a class="arimdb" href=${"https://www.imdb.com/name/"+imdb+"/"} target="_blank" rel="noopener" aria-label=${"صفحه‌ی "+fan+" در IMDb"}><b>IMDb</b></a>`}
       </div>
-    </div>
   </${motion.article}>`;
 }
 function ArtSk({n}){
@@ -959,7 +959,7 @@ function App(){
     <${Header} user=${USER} desk=${desk}/>
     <main class="arch av6 av7 avart" id="arch">
       <header class="fkh">
-        <div class="fkhc"><p class="fkk">دنیای سینما و تلویزیون</p><h1>هنرمندان</h1><p class="fki">بازیگران، کارگردان‌ها و نویسنده‌ها را پیدا کن و آثارشان را ببین.</p></div>
+        <div class="fkhc"><h1>هنرمندان</h1><p class="fki">دنیای فیلم و موسیقی؛ از کشف سینماگران تا شنیدن آثار آهنگسازان</p></div>
       </header>
       <section class="fkbar arbar" aria-label="جستجو و فیلتر هنرمندان">
         <div class="fkrow">
