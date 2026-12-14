@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../catalog/rollvana-archive-v6.css?v=5">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-components.css">
 <link rel="stylesheet" href="../catalog/rollvana-archive-v7.css?v=7">
-<link rel="stylesheet" href="rollvana-auth.css?v=11">
+<link rel="stylesheet" href="rollvana-auth.css?v=14">
 </head><body class="axpage lgbody">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -864,7 +864,6 @@ function Cell({it,reduced}){
     ${WIDE?html`<${EpCard} c=${it.c}/>`:html`<${Card} c=${it.c} reduced=${reduced}/>`}
   </${motion.div}>`;
 }
-const LGP=["dune-part-two","severance","oppenheimer","the-bear","blade-runner-2049","shogun","interstellar","the-penguin","sinners","arrival","house-of-the-dragon","past-lives","fallout","parasite","star-wars-andor","the-last-of-us","poor-things","wednesday","f1","slow-horses","weapons","whiplash","squid-game","her"];
 const LIC={
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.6 4.4-5.4 8-5.4s6.4 1.8 8 5.4"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
@@ -884,26 +883,6 @@ const isMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 const isUser=v=>/^[A-Za-z][A-Za-z0-9_.]{2,19}$/.test(v.trim());
 const strength=p=>{if(!p)return 0;let s=0;if(p.length>=8)s++;if(/[A-Z]/.test(p)&&/[a-z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^A-Za-z0-9]/.test(p)||p.length>=12)s++;return Math.max(1,s)};
 const STR=["","ضعیف","متوسط","خوب","قوی"];
-
-function LgArt(){
-  const reduced=useReducedMotion();
-  const cols=[0,1,2,3].map(c=>LGP.filter((_,i)=>i%4===c));
-  return html`<div class="lgart" aria-hidden="true">
-    <div class="lgwall">${cols.map((col,c)=>html`<div class=${"lgcol"+(reduced?" still":"")} key=${c} style=${{"--d":(c%2?1:0)}}>
-      ${[...col,...col].map((s,i)=>html`<img key=${i} src=${H+"p-"+s+".jpg"} alt="" loading=${i<6?"eager":"lazy"} decoding="async"/>`)}
-    </div>`)}</div>
-    <div class="lgveil"></div>
-    <div class="lgpitch">
-      <p class="lgk">رولوانا</p>
-      <h2>هر شب، یک قصه‌ی تازه.</h2>
-      <ul>
-        <li><${LI} n="check"/>ادامه‌ی تماشا از همان ثانیه، روی هر دستگاه</li>
-        <li><${LI} n="check"/>لیست تماشا و اعلان قسمت‌های تازه</li>
-        <li><${LI} n="check"/>دوبله و زیرنویس فارسی</li>
-      </ul>
-    </div>
-  </div>`;
-}
 
 function Fld({id,label,icon,type="text",value,set,err,hint,dir,auto,opt,end,inputMode,onBlur,max}){
   return html`<div class=${"lgf"+(err?" bad":"")}>
@@ -1034,7 +1013,6 @@ function App(){
     <${Header} user=${false} desk=${desk}/>
     <main class="lgpage" id="main">
       <div class="lgwrap">
-        <${LgArt}/>
         <${LgCard}/>
       </div>
     </main>

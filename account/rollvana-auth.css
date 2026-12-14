@@ -1,23 +1,7 @@
-html.gold body .lgpage{padding:calc(var(--lg-top,96px)) var(--rv-pad) 72px;min-height:calc(100vh - 120px)}
-html.gold body .lgwrap{position:relative;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);grid-template-areas:"card art";min-height:680px;border-radius:var(--rv-r-panel);overflow:hidden;background:var(--rv-night-1);box-shadow:inset 0 0 0 1px var(--rv-line),0 40px 80px -40px rgba(0,0,0,.9)}
-html.gold body .lgart{grid-area:art;position:relative;overflow:hidden;background:var(--rv-night-0);isolation:isolate}
-html.gold body .lgwall{position:absolute;inset:-40px -30px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;transform:rotate(-8deg) scale(1.12);opacity:.62}
-html.gold body .lgcol{display:flex;flex-direction:column;gap:12px;animation:lgup 70s linear infinite;animation-direction:calc(1) normal}
-html.gold body .lgcol:nth-child(even){animation-name:lgdn;margin-top:-90px}
-html.gold body .lgcol.still{animation:none}
-html.gold body .lgcol img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:var(--rv-r-poster);background:var(--rv-poster);box-shadow:inset 0 0 0 1px var(--rv-hair-card)}
-@keyframes lgup{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@keyframes lgdn{from{transform:translateY(-50%)}to{transform:translateY(0)}}
-@media (prefers-reduced-motion:reduce){html.gold body .lgcol{animation:none}}
-html.gold body .lgveil{position:absolute;inset:0;background:linear-gradient(to top,var(--rv-night-0) 8%,color-mix(in srgb,var(--rv-night-0) 70%,transparent) 42%,color-mix(in srgb,var(--rv-night-0) 20%,transparent) 75%),linear-gradient(to left,transparent 70%,var(--rv-night-1))}
-html.gold body .lgpitch{position:absolute;inset:auto 40px 40px 40px;color:var(--rv-t)}
-html.gold body .lgk{margin:0 0 10px;font:var(--rv-w-semi) 12px/1 var(--rv-font);color:var(--rv-light);letter-spacing:0}
-html.gold body .lgpitch h2{margin:0 0 18px;font:var(--rv-w-black) clamp(26px,2.6vw,34px)/1.35 var(--rv-font);color:var(--rv-t)}
-html.gold body .lgpitch ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-html.gold body .lgpitch li{display:flex;align-items:center;gap:10px;font:var(--rv-w-reg) 14px/1.6 var(--rv-font);color:var(--rv-t-warm)}
-html.gold body .lgpitch li .lgi{width:18px;height:18px;padding:3px;border-radius:50%;background:var(--rv-light-14);color:var(--rv-light);stroke-width:2.6}
+html.gold body .lgpage{padding:calc(var(--lg-top,96px) + 24px) var(--rv-pad) 80px;min-height:calc(100vh - 120px)}
+html.gold body .lgwrap{max-width:480px;margin:0 auto;border-radius:var(--rv-r-panel);background:var(--rv-night-1);box-shadow:inset 0 0 0 1px var(--rv-line)}
 html.gold body .lgi{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-html.gold body .lgcard{grid-area:card;padding:48px clamp(28px,4vw,56px) 40px;display:flex;flex-direction:column;gap:22px;justify-content:center}
+html.gold body .lgcard{padding:40px 40px 32px;display:flex;flex-direction:column;gap:22px;justify-content:center}
 html.gold body .lgh{margin:0 0 18px;font:var(--rv-w-bold) 26px/1.4 var(--rv-font);color:var(--rv-t)}
 html.gold body .lgtabs{position:relative;display:flex;gap:28px;border-bottom:1px solid var(--rv-line)}
 html.gold body .lgtabs button{position:relative;height:44px;padding:0;border:0;background:none;cursor:pointer;font:var(--rv-w-mid) 15px/1 var(--rv-font);color:var(--rv-m);transition:color var(--rv-t-fast) ease-out}
@@ -82,9 +66,8 @@ html.gold body .lgokic{display:grid;place-items:center;width:56px;height:56px;bo
 html.gold body .lgokic .lgi{width:28px;height:28px;stroke-width:2.2}
 html.gold body .lgok.big{padding:24px 0}
 @media (max-width:900px){
-  html.gold body .lgart{display:none}
-  html.gold body .lgpage{padding:calc(var(--lg-top,84px) - 12px) 0 48px}
-  html.gold body .lgwrap{grid-template-columns:1fr;grid-template-areas:"card";min-height:0;border-radius:0;background:none;box-shadow:none}
+    html.gold body .lgpage{padding:calc(var(--lg-top,84px) - 12px) 0 48px}
+  html.gold body .lgwrap{max-width:none;border-radius:0;background:none;box-shadow:none}
   html.gold body .lgcard{padding:28px 20px 8px;max-width:520px;width:100%;margin:0 auto}
   html.gold body .lgh{font-size:22px}
 }
