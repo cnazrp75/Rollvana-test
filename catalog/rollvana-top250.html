@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="rollvana-archive-v6.css?v=5">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-components.css">
 <link rel="stylesheet" href="rollvana-archive-v7.css?v=7">
-<link rel="stylesheet" href="rollvana-top250.css?v=9">
+<link rel="stylesheet" href="rollvana-top250.css?v=11">
 </head><body class="axpage toppage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -880,7 +880,7 @@ function TpCard({m,i,reduced}){
       ${gen.length>0&&html`<span class="tpg">${gen.slice(0,3).map(g=>html`<span key=${g} class="rv-tag rv-tag--flat">${g}</span>`)}</span>`}
       <span class="tpft">
         <span class="tpsc"><span class="rv-score">${sc}<small>/10</small></span><span class="tpvo rv-meta"><bdi>${votes}</bdi> رأی در IMDb</span></span>
-        <span class="tprk" aria-hidden="true"><small>رتبه</small><b>${fa(rank)}</b></span>
+        <span class="tprk" aria-hidden="true"><small>رتبه</small><b dir="ltr">${rank}</b></span>
       </span>
     </span>
   </${motion.a}>`;
