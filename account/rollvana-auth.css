@@ -62,8 +62,6 @@ html.gold body .lgchk.bad .bx{box-shadow:inset 0 0 0 1.5px var(--rv-neg)}
 html.gold body .lglink{padding:0;border:0;background:none;cursor:pointer;font:var(--rv-w-mid) 13px/1.6 var(--rv-font);color:var(--rv-light);text-decoration:none;transition:color var(--rv-t-fast) ease-out}
 html.gold body .lglink:hover{color:var(--rv-light-hi);text-decoration:underline;text-underline-offset:4px}
 html.gold body .lglink:focus-visible{outline:2px solid var(--rv-light);outline-offset:2px;border-radius:4px}
-html.gold body .lginv{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;color:var(--rv-t-warm)}
-html.gold body .lginv .lgi{width:17px;height:17px;color:var(--rv-light)}
 html.gold body .lgsub{width:100%;margin-top:6px}
 html.gold body .lgsub[disabled]{cursor:progress}
 html.gold body .lgsub2{width:100%;height:46px}
@@ -93,3 +91,7 @@ html.gold body .lgok.big{padding:24px 0}
 html.gold body .lgauto{overflow:hidden;margin:-6px}
 html.gold body .lgautoi{padding:6px}
 html.gold body .lgin input:focus,html.gold body .lgin input:focus-visible{outline:0!important;box-shadow:none!important;border-radius:0!important}
+html.gold body .lgh+.lglead{margin:-10px 0 22px;font:var(--rv-w-reg) 14px/1.8 var(--rv-font);color:var(--rv-m)}
+html.gold body .lgmorph{position:relative;display:inline-flex;flex-wrap:wrap;column-gap:.27em;row-gap:0}
+html.gold body .lgmorph>span{display:inline-block;white-space:pre}
+html.gold body .lgswapi{position:relative;display:inline-flex;align-items:baseline;gap:.27em;flex-wrap:wrap;justify-content:center}

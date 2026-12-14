@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../catalog/rollvana-archive-v6.css?v=5">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-components.css">
 <link rel="stylesheet" href="../catalog/rollvana-archive-v7.css?v=7">
-<link rel="stylesheet" href="rollvana-auth.css?v=6">
+<link rel="stylesheet" href="rollvana-auth.css?v=11">
 </head><body class="axpage lgbody">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -872,7 +872,6 @@ const LIC={
   lock:'<rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/>',
   eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
   eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 5.6A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3.2 3.9M6.3 6.9C3.9 8.6 2.5 12 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
-  gift:'<rect x="3.5" y="8.5" width="17" height="12" rx="2"/><path d="M12 8.5v12M3.5 12.5h17M12 8.5S10.5 4 8 4.5 7 8.5 12 8.5Zm0 0s1.5-4.5 4-4 1 4-4 4Z"/>',
   check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   back:'<path d="m9 5 7 7-7 7"/>',
   alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/>',
@@ -952,7 +951,7 @@ function LoginPw({go,done}){
 function Login({go,done}){return html`<${LoginPw} go=${go} done=${done}/>`}
 
 function Register({done}){
-  const [u,setU]=useState("");const [em,setEm]=useState("");const [pw,setPw]=useState("");const [mob,setMob]=useState("");const [inv,setInv]=useState("");const [showInv,setShowInv]=useState(false);const [ok,setOk]=useState(false);const [err,setErr]=useState({});const [busy,setBusy]=useState(false);
+  const [u,setU]=useState("");const [em,setEm]=useState("");const [pw,setPw]=useState("");const [mob,setMob]=useState("");const [ok,setOk]=useState(false);const [err,setErr]=useState({});const [busy,setBusy]=useState(false);
   const val=()=>{const x={};
     if(!isUser(u))x.u=u?"فقط حروف انگلیسی، عدد، نقطه و _ (۳ تا ۲۰ نویسه، با حرف شروع شود)":"یک نام کاربری انتخاب کن";else if(["admin","rollvana","ali"].includes(u.trim().toLowerCase()))x.u="این نام کاربری گرفته شده است";
     if(!isMail(em))x.em=em?"ایمیل درست نیست":"ایمیل را بنویس";
@@ -966,9 +965,6 @@ function Register({done}){
     <${Fld} id="rg-em" label="ایمیل" icon="mail" type="email" value=${em} set=${setEm} err=${err.em} auto="email" dir="ltr" inputMode="email"/>
     <${Pass} id="rg-pw" label="رمز عبور" value=${pw} set=${setPw} err=${err.pw} auto="new-password" meter/>
     <${Fld} id="rg-mob" label="شماره موبایل" opt icon="phone" value=${mob} set=${setMob} err=${err.mob} dir="ltr" inputMode="tel" auto="tel" max=${11}/>
-    <${AnimatePresence} initial=${false}>${showInv?html`<${motion.div} key="inv" initial=${{opacity:0,height:0}} animate=${{opacity:1,height:"auto"}} exit=${{opacity:0,height:0}} transition=${{duration:.22,ease:EASE}} style=${{overflow:"hidden"}}>
-        <${Fld} id="rg-inv" label="کد دعوت" opt icon="gift" value=${inv} set=${setInv} dir="ltr"/>
-      </${motion.div}>`:html`<${motion.button} key="invb" type="button" class="lglink lginv" onClick=${()=>setShowInv(true)} exit=${{opacity:0}}><${LI} n="gift"/>کد دعوت دارم</${motion.button}>`}</${AnimatePresence}>
     <label class=${"lgchk"+(err.ok?" bad":"")}><input type="checkbox" checked=${ok} onChange=${e=>{setOk(e.target.checked);setErr(x=>({...x,ok:""}))}} aria-invalid=${!!err.ok}/><span class="bx"><${LI} n="check"/></span><span><a href="#" class="lglink">قوانین و حریم خصوصی</a> رولوانا را خوانده‌ام و می‌پذیرم</span></label>
     ${err.ok&&html`<p class="lgerr" role="alert"><${LI} n="alert"/>${err.ok}</p>`}
     <${Submit} busy=${busy}>ساخت حساب</${Submit}>
@@ -994,6 +990,17 @@ function Done({kind}){
   return html`<div class="lgok big" role="status"><span class="lgokic"><${LI} n="check"/></span><h2 class="lgh">${kind==="register"?"حسابت ساخته شد":"خوش برگشتی"}</h2><p>${kind==="register"?"یک ایمیل تأیید برایت فرستادیم. تا آن موقع می‌توانی تماشا را شروع کنی.":"در حال رفتن به صفحه‌ی اصلی…"}</p><a class="rv-btn rv-btn--primary lgsub" href="#">رفتن به رولوانا</a></div>`;
 }
 
+function Morph({text,delay=0}){
+  const reduced=useReducedMotion();
+  const seen={};const words=text.split(" ").map(w=>{seen[w]=(seen[w]||0)+1;return [w+"#"+seen[w],w]});
+  const T={duration:reduced?.12:.5,ease:EASE};
+  return html`<span class="lgmorph" aria-label=${text} role="text"><${AnimatePresence} mode="popLayout" initial=${false}>${words.map(([k,w],i)=>html`<${motion.span} key=${k} layout="position" aria-hidden="true"
+    initial=${reduced?{opacity:0}:{opacity:0,y:8,filter:"blur(6px)"}}
+    animate=${{opacity:1,y:0,filter:"blur(0px)",transition:{...T,delay:reduced?0:delay+.1+i*.03},transitionEnd:{filter:"none"}}}
+    exit=${reduced?{opacity:0,transition:{duration:.1}}:{opacity:0,y:-8,filter:"blur(6px)",transition:{duration:.16,ease:EASE_IN}}}
+    transition=${{layout:{...T,delay:reduced?0:delay+.08}}}>${w}</${motion.span}>`)}</${AnimatePresence}></span>`;
+}
+
 function AutoH({children}){
   const inner=useRef(null);const [h,setH]=useState("auto");const reduced=useReducedMotion();
   useLayoutEffect(()=>{const el=inner.current;if(!el)return;const ro=new ResizeObserver(()=>setH(el.offsetHeight));ro.observe(el);setH(el.offsetHeight);return()=>ro.disconnect()},[]);
@@ -1008,13 +1015,16 @@ function LgCard(){
   const body=done?html`<${Done} kind=${done}/>`:v==="forgot"?html`<${Forgot} go=${go}/>`:v==="register"?html`<${Register} done=${setDone}/>`:html`<${Login} go=${go} done=${setDone}/>`;
   return html`<section class="lgcard" aria-label="ورود و عضویت">
     ${!done&&v!=="forgot"&&html`<div>
-      <h1 class="lgh">${v==="register"?"به رولوانا بپیوند":"ورود به رولوانا"}</h1>
+      <${LayoutGroup}>
+        <h1 class="lgh"><${Morph} text=${v==="register"?"به رولوانا بپیوند":"ورود به رولوانا"}/></h1>
+        <p class="lglead"><${Morph} text=${v==="register"?"برای ایجاد حساب کاربری، اطلاعات زیر را تکمیل کنید.":"برای ادامه وارد حساب خود شوید."} delay=${.04}/></p>
+      </${LayoutGroup}>
       <div class="lgtabs" role="tablist" aria-label="ورود یا عضویت">${tabs.map(([k,l])=>html`<button key=${k} role="tab" type="button" aria-selected=${v===k} onClick=${()=>go(k)}>${v===k&&html`<${motion.i} class="tabbar" layoutId="lgtab" transition=${SPR}/>`}${l}</button>`)}</div>
     </div>`}
     <${AutoH}><${AnimatePresence} mode="wait" initial=${false}>
       <${motion.div} key=${(done||"")+v} initial=${{opacity:0,x:reduced?0:-10}} animate=${{opacity:1,x:0}} exit=${{opacity:0,x:reduced?0:10}} transition=${{duration:.2,ease:EASE}}>${body}</${motion.div}>
     </${AnimatePresence}></${AutoH}>
-    ${!done&&v!=="forgot"&&html`<p class="lgswap">${v==="register"?html`حساب داری؟ <button type="button" class="lglink" onClick=${()=>go("login")}>وارد شو</button>`:html`حساب نداری؟ <button type="button" class="lglink" onClick=${()=>go("register")}>عضو شو</button>`}</p>`}
+    ${!done&&v!=="forgot"&&html`<${LayoutGroup}><p class="lgswap"><${motion.span} layout="position" transition=${{layout:{duration:.5,ease:EASE,delay:.08}}} class="lgswapi"><${Morph} text=${v==="register"?"حساب داری؟":"حساب نداری؟"}/><${motion.button} layout="position" transition=${{layout:{duration:.5,ease:EASE,delay:.08}}} type="button" class="lglink" onClick=${()=>go(v==="register"?"login":"register")}><${Morph} text=${v==="register"?"وارد شو":"عضو شو"}/></${motion.button}></${motion.span}></p></${LayoutGroup}>`}
   </section>`;
 }
 
