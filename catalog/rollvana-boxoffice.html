@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="rollvana-archive-v6.css?v=5">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-components.css">
 <link rel="stylesheet" href="rollvana-archive-v7.css?v=7">
-<link rel="stylesheet" href="rollvana-boxoffice.css?v=2">
+<link rel="stylesheet" href="rollvana-boxoffice.css?v=4">
 </head><body class="axpage bopage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -868,7 +868,7 @@ const BO={"range":"۱۳ تا ۱۵ آذر ۱۴۰۵","updated":"۱۶ آذر، سا
 const boNum=s=>{const m=/\$([\d.]+)([MK]?)/.exec(s||"");return m?(+m[1])*(m[2]==="K"?1e-3:1):0};
 function BoRow({o,i,top,reduced}){
   const share=Math.max(.04,boNum(o.wk)/top);
-  return html`<${motion.a} class="boc${o.r===1?" is-lead":""}" href=${K.title} initial=${{opacity:0,y:reduced?0:12}} animate=${{opacity:1,y:0}} whileHover="h" whileTap=${{scale:.99}} transition=${{duration:reduced?.15:.45,ease:EASE,delay:reduced?0:i*.04}} aria-label=${"رتبه "+fa(o.r)+"، "+o.en+"، فروش آخرهفته "+o.wk}>
+  return html`<${motion.a} class=${"boc"+(o.r<=3?" is-p"+o.r:"")} href=${K.title} initial=${{opacity:0,y:reduced?0:12}} animate=${{opacity:1,y:0}} whileHover="h" whileTap=${{scale:.99}} transition=${{duration:reduced?.15:.45,ease:EASE,delay:reduced?0:i*.04}} aria-label=${"رتبه "+fa(o.r)+"، "+o.en+"، فروش آخرهفته "+o.wk}>
     <span class="bork" aria-hidden="true" dir="ltr">${o.r}</span>
     <${motion.span} class="bop" variants=${{h:{y:reduced?0:-3}}} transition=${SPR}>
       <${motion.img} src=${"media/boxoffice/"+o.r+".jpg"} alt="" width="200" height="296" loading=${i<5?"eager":"lazy"} decoding="async" variants=${{h:{scale:reduced?1:1.04}}} transition=${{duration:.6,ease:EASE}}/>
@@ -876,7 +876,7 @@ function BoRow({o,i,top,reduced}){
     <span class="bot">
       <b class="boen" dir="ltr">${o.en}</b>
       ${o.fa&&html`<span class="bofa">${o.fa}</span>`}
-      <span class="bosc"><span class="rv-score">${o.imdb}<small>/10</small></span><span class="rv-meta"><bdi>${o.votes}</bdi> رأی در IMDb</span></span>
+      <span class="bosc"><span class="rv-score">${o.imdb}<small>/10</small></span><span class="bovo rv-meta"><bdi>${o.votes}</bdi> رأی در IMDb</span></span>
     </span>
     <span class="bowk">
       <small class="rv-meta">فروش آخرهفته</small>
@@ -884,7 +884,7 @@ function BoRow({o,i,top,reduced}){
       <span class="bobar" aria-hidden="true"><${motion.i} initial=${{scaleX:reduced?share:0}} animate=${{scaleX:share}} transition=${{duration:reduced?0:.9,ease:EASE,delay:reduced?0:.15+i*.05}}/></span>
     </span>
     <span class="bofig"><small class="rv-meta">فروش کل</small><b dir="ltr">${o.tot}</b></span>
-    <span class="bofig bowe"><small class="rv-meta">هفته‌ی اکران</small>${o.w===1?html`<span class="rv-tag bonew">تازه</span>`:html`<b>${fa(o.w)}</b>`}</span>
+    <span class="bofig bowe"><small class="rv-meta">هفته‌ی اکران</small><b>${fa(o.w)}</b></span>
   </${motion.a}>`;
 }
 function App(){

@@ -7,21 +7,20 @@ html.gold body .avbo .boc{display:grid;grid-template-columns:44px 72px minmax(0,
 html.gold body .avbo .boc:hover{box-shadow:inset 0 0 0 .5px var(--rv-hair-card-hi);background:var(--rv-night-2)}
 html.gold body .avbo .boc:focus-visible{outline:2px solid var(--rv-light);outline-offset:2px}
 html.gold body .avbo .bork{font:var(--rv-w-black) 26px/1 var(--rv-font);color:var(--rv-m);text-align:center;font-variant-numeric:tabular-nums}
-html.gold body .avbo .boc.is-lead .bork{color:var(--rv-light)}
+html.gold body .avbo .boc:is(.is-p1,.is-p2,.is-p3) .bork{color:var(--rv-light)}
 html.gold body .avbo .bop{display:block;width:72px;aspect-ratio:2/3;border-radius:var(--rv-r-poster,8px);overflow:hidden;background:var(--rv-night-2);box-shadow:inset 0 0 0 .5px var(--rv-hair)}
 html.gold body .avbo .bop img{width:100%;height:100%;object-fit:cover;display:block}
 html.gold body .avbo .bot{display:flex;flex-direction:column;gap:4px;min-width:0}
 html.gold body .avbo .boen{text-align:right;font:var(--rv-w-bold) 16px/1.35 var(--rv-font);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 html.gold body .avbo .bofa{font-size:12.5px;line-height:1.5;color:var(--rv-m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.gold body .avbo .bosc{display:inline-flex;align-items:baseline;gap:8px;margin-top:4px;font-size:11.5px}
-html.gold body .avbo .bosc .rv-score{font-size:13.5px}
+html.gold body .avbo .bosc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:8px;min-width:0}
+html.gold body .avbo .bovo{font-size:12px;white-space:nowrap}
 html.gold body .avbo .bowk,html.gold body .avbo .bofig{display:flex;flex-direction:column;gap:6px;min-width:0}
 html.gold body .avbo .bowk small,html.gold body .avbo .bofig small{font-size:11px;white-space:nowrap}
 html.gold body .avbo .bowk b{font:var(--rv-w-black) 24px/1 var(--rv-font);color:var(--rv-light);text-align:right;font-variant-numeric:tabular-nums}
 html.gold body .avbo .bofig b{font:var(--rv-w-semi) 15px/1 var(--rv-font);color:var(--rv-t);text-align:right;font-variant-numeric:tabular-nums}
 html.gold body .avbo .bobar{display:block;height:4px;border-radius:2px;background:var(--rv-fill-08);overflow:hidden}
 html.gold body .avbo .bobar i{display:block;height:100%;border-radius:2px;background:var(--rv-light);transform-origin:right center}
-html.gold body .avbo .bonew{align-self:flex-start;color:var(--rv-light);background:var(--rv-light-14);box-shadow:none;font-size:11px}
 html.gold body .avbo .bonote{margin:18px 0 0;font-size:12px}
 @media (max-width:1023px){
   html.gold body .avbo .boc{grid-template-columns:32px 64px minmax(0,1fr) 150px 100px 84px;gap:14px;padding:12px 14px 12px 12px}
