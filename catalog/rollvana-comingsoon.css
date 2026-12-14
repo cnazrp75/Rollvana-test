@@ -1,0 +1,17 @@
+html.gold body .avcs .csmo{padding-top:8px}
+html.gold body .avcs .csmo+.csmo{padding-top:40px}
+html.gold body .avcs .csmh{display:flex;align-items:baseline;gap:10px;margin:0 0 16px;font:var(--rv-w-bold) 20px/1.4 var(--rv-font);color:var(--rv-t)}
+html.gold body .avcs .csmc{font-size:13px;font-weight:var(--rv-w-reg);color:var(--rv-m)}
+html.gold body .avcs .csdt{position:absolute;right:8px;bottom:8px;z-index:2;height:26px;padding:0 10px;display:inline-flex;align-items:center;border-radius:var(--rv-r-tag,6px);background:rgba(14,14,16,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 .5px var(--rv-hair-ctl);font:var(--rv-w-bold) 12.5px/1 var(--rv-font);color:var(--rv-light);white-space:nowrap}
+html.gold body .avcs .csb small{gap:6px}
+html.gold body .avcs .csb small .cyy{color:var(--rv-t-warm)}
+html.gold body .avcs .csmo:last-child{padding-bottom:64px}
+html.gold body .avcs .cscard .cfd{transition:opacity .2s ease}
+html.gold body .avcs .cscard:is(:hover,:focus-visible) .cfd{opacity:.55}
+@media (max-width:720px){
+  html.gold body .avcs .csmo{padding-top:4px}
+  html.gold body .avcs .csmo+.csmo{padding-top:30px}
+  html.gold body .avcs .csmh{font-size:17px;margin-bottom:12px}
+  html.gold body .avcs .csdt{right:6px;bottom:6px;height:24px;padding:0 8px;font-size:11.5px}
+  html.gold body .avcs .csmo:last-child{padding-bottom:40px}
+}
