@@ -965,7 +965,7 @@ function Register({done}){
     <${Fld} id="rg-u" label="نام کاربری" icon="user" value=${u} set=${setU} err=${err.u} hint=${!err.u&&"به انگلیسی؛ بعداً در پروفایلت دیده می‌شود"} auto="username" dir="ltr" max=${20}/>
     <${Fld} id="rg-em" label="ایمیل" icon="mail" type="email" value=${em} set=${setEm} err=${err.em} auto="email" dir="ltr" inputMode="email"/>
     <${Pass} id="rg-pw" label="رمز عبور" value=${pw} set=${setPw} err=${err.pw} auto="new-password" meter/>
-    <${Fld} id="rg-mob" label="شماره موبایل" opt icon="phone" value=${mob} set=${setMob} err=${err.mob} hint=${!err.mob&&"برای بازیابی رمز عبور"} dir="ltr" inputMode="tel" auto="tel" max=${11}/>
+    <${Fld} id="rg-mob" label="شماره موبایل" opt icon="phone" value=${mob} set=${setMob} err=${err.mob} dir="ltr" inputMode="tel" auto="tel" max=${11}/>
     <${AnimatePresence} initial=${false}>${showInv?html`<${motion.div} key="inv" initial=${{opacity:0,height:0}} animate=${{opacity:1,height:"auto"}} exit=${{opacity:0,height:0}} transition=${{duration:.22,ease:EASE}} style=${{overflow:"hidden"}}>
         <${Fld} id="rg-inv" label="کد دعوت" opt icon="gift" value=${inv} set=${setInv} dir="ltr"/>
       </${motion.div}>`:html`<${motion.button} key="invb" type="button" class="lglink lginv" onClick=${()=>setShowInv(true)} exit=${{opacity:0}}><${LI} n="gift"/>کد دعوت دارم</${motion.button}>`}</${AnimatePresence}>
