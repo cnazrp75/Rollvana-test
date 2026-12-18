@@ -98,3 +98,11 @@ html.gold body .srdd .sradvw .srtg{margin:-4px 0 20px}
 html.gold body .srfks .fks1{border-bottom:0}
 html.gold body .srfks .fkgp legend{border-bottom:0}
 html.gold body .hdr .search:focus-within kbd{opacity:1}
+html.gold body .srfks .fkgp:has(>legend>.sracc){padding:0 14px;border-radius:var(--rv-r-ctl);background:var(--rv-fill-06);box-shadow:inset 0 0 0 1px var(--rv-hair)}
+html.gold body .srfks .fkgp:has(>legend>.sracc.open){padding-bottom:16px}
+html.gold body .srfks .fkgp>legend:has(>.sracc){width:100%;padding:0;margin:0}
+html.gold body .srfks .sracc{height:54px;padding:0;font-weight:var(--rv-w-semi)}
+html.gold body .srfks .sraccb .sradvw{padding-top:4px}
+html.gold body .srfks .sraccb .sradvw .fkgp legend{color:var(--rv-m)}
+html.gold body .srfks .fkgp>legend:has(>.sracc){float:right}
+html.gold body .srfks .fkgp:has(>legend>.sracc)>.sraccb{clear:both}
