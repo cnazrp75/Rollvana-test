@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="rollvana-archive-v7.css?v=7">
 <link rel="stylesheet" href="rollvana-artists.css?v=22">
 <link rel="stylesheet" href="rollvana-actor.css?v=2">
-<link rel="stylesheet" href="rollvana-tweet.css?v=20">
+<link rel="stylesheet" href="rollvana-tweet.css?v=22">
 </head><body class="axpage artpage actpage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -948,15 +948,19 @@ const TP=[
  ["آرش",14,"دل‌تورو بالاخره فرانکنشتاین خودش رو ساخت و هر قابش یه تابلوئه.","۲ هفته پیش",187,11],
  ["مانی",15,"آهسته شروع می‌شه و یهو می‌بینی بهترین سریال جنگ ستارگانه.","۲ هفته پیش",164,6]];
 const TRP={0:[["حسام","با هدفون هم حسش رو داره، امتحان کن.","۱ ساعت پیش"],["ترانه","من دوبار رفتم سینما فقط برای همین.","۴۰ دقیقه پیش"]],1:[["مانی","موافقم، فصل دومش هم همین‌قدر خوبه.","۲ ساعت پیش"]],3:[["آرش","تدوینش واقعاً دیوونه‌کننده‌ست.","دیروز"],["سروش","فردا می‌بینمش.","امروز"],["مهسا","ارزشش رو داره.","امروز"]],4:[["کیان","تا قسمت سوم صبر کردم، حق با تو بود.","دیروز"]],6:[["سارا","آخرش منم همین‌طور.","۲ روز پیش"],["امید","از اون فیلم‌هایی که بعداً بیشتر دوستش داری.","۲ روز پیش"]],9:[["الهه","من هم هنوز تصمیم نگرفتم!","۴ روز پیش"],["حامد","همین که نمی‌شه انتخاب کرد خوبه.","۳ روز پیش"]],11:[["نیما","من وسطش مکث کردم که نفس بکشم.","هفته‌ی پیش"]]};
+const TA={"dune-part-two":["Timothée Chalamet|تیموتی شالامی","Zendaya|زندایا","Denis Villeneuve|دنی ویلنوو"],"severance":["Adam Scott|آدام اسکات","Ben Stiller|بن استیلر"],"sinners":["Michael B. Jordan|مایکل بی. جردن","Ryan Coogler|رایان کوگلر"],"oppenheimer":["Cillian Murphy|کیلین مورفی","Christopher Nolan|کریستوفر نولان"],"shogun":["Hiroyuki Sanada|هیرویوکی سانادا"],"blade-runner-2049":["Ryan Gosling|رایان گاسلینگ","Harrison Ford|هریسون فورد","Denis Villeneuve|دنی ویلنوو"],"past-lives":["Greta Lee|گرتا لی","Celine Song|سلین سانگ"],"fallout":["Ella Purnell|الا پرنل","Walton Goggins|والتون گاگینز"],"interstellar":["Matthew McConaughey|متیو مک‌کانهی","Anne Hathaway|آن هاتاوی","Christopher Nolan|کریستوفر نولان"],"house-of-the-dragon":["Emma D'Arcy|اما دارسی","Matt Smith|مت اسمیت"],"arrival":["Amy Adams|ایمی آدامز","Denis Villeneuve|دنی ویلنوو"],"the-bear":["Jeremy Allen White|جرمی آلن وایت"],"poor-things":["Emma Stone|اما استون","Yorgos Lanthimos|یورگوس لانتیموس"],"the-last-of-us":["Pedro Pascal|پدرو پاسکال","Bella Ramsey|بلا رمزی"],"frankenstein":["Oscar Isaac|اسکار آیزاک","Guillermo del Toro|گیرمو دل تورو"],"star-wars-andor":["Diego Luna|دیگو لونا"]};
+const tnorm=s=>s.trim().toLowerCase().replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/\u200c/g," ").replace(/\s+/g," ");
+const tmatch=(t,q)=>{const n=tnorm(q);if(!n)return true;return [t[1],t[4],...(TA[t[0]]||[]).flatMap(a=>a.split("|"))].some(v=>tnorm(v).includes(n))};
 const TWTOTAL=64,TWPER=12;
 const tpost=(x,id)=>{const k=x%TP.length,r=TP[k];return {id,u:r[0],t:TT[r[1]],x:r[2],d:r[3],up:r[4],dn:r[5],rp:TRP[k]||[]}};
-function twBackend(tab,page,signal){
+function twBackend(tab,page,signal,q=""){
   return new Promise((ok,no)=>{
     const tm=setTimeout(()=>{
       if(Q.get("fail")==="1"&&page>1)return no(new Error("fail"));
-      const total=Q.get("empty")==="1"?0:tab==="top"?24:TWTOTAL;
-      const items=[];const end=Math.min(total,page*TWPER);
-      for(let x=(page-1)*TWPER;x<end;x++)items.push(tpost(tab==="top"?(x*5+3):x,tab+x));
+      const all=Q.get("empty")==="1"?0:tab==="top"?24:TWTOTAL;
+      const idx=[];for(let x=0;x<all;x++){const k=tab==="top"?(x*5+3):x;if(!q||tmatch(TT[TP[k%TP.length][1]],q))idx.push([x,k])}
+      const total=idx.length;
+      const items=idx.slice((page-1)*TWPER,page*TWPER).map(([x,k])=>tpost(k,tab+x));
       if(tab==="top")items.sort((a,b)=>b.up-a.up);
       ok({items,total,pages:Math.max(1,Math.ceil(total/TWPER))});
     },Q.get("load")==="1"?1e9:600);
@@ -975,11 +979,32 @@ const LOOKA=Q.get("look")==="a";
 const still=t=>M(t[3]+"-"+t[0]+".jpg");
 const poster=t=>M("p-"+t[0]+".jpg");
 const Av=({n,me,c})=>html`<i class=${"tzav"+(me?" me":"")+(c?" "+c:"")} aria-hidden="true">${[...n][0]}</i>`;
-const tzHost=()=>{let d=document.getElementById("tzhost");if(!d){d=document.createElement("div");d.id="tzhost";d.className="avtw";document.body.appendChild(d)}return d};
+const tzHost=()=>{let d=document.getElementById("tzhost");if(!d){d=document.createElement("div");d.id="tzhost";d.className="av6 av7 avtw";document.body.appendChild(d)}return d};
+function TwSheet({open,close,title,id,cls,focusX=true,children}){
+  const reduced=useReducedMotion();const xRef=useRef(null);const desk=useDesk();const dc=useDragControls();
+  useEffect(()=>{if(!open)return;const k=e=>{if(e.key==="Escape")close()};addEventListener("keydown",k);const ov=document.body.style.overflow;document.body.style.overflow="hidden";const t=focusX&&setTimeout(()=>xRef.current&&xRef.current.focus({preventScroll:true}),60);return()=>{removeEventListener("keydown",k);document.body.style.overflow=ov;clearTimeout(t)}},[open]);
+  const grab=e=>{if(!desk&&!reduced)dc.start(e)};
+  return ReactDOM.createPortal(html`<${AnimatePresence}>${open&&html`<${React.Fragment} key=${id}>
+    <${motion.div} class="scrim" onClick=${close} initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} transition=${{duration:.25}}/>
+    ${!desk?html`<${motion.div} class=${"fks twsheet "+cls} role="dialog" aria-modal="true" aria-labelledby=${id+"-t"}
+      initial=${reduced?{opacity:0}:{y:"100%"}} animate=${{y:0,opacity:1}} exit=${reduced?{opacity:0}:{y:"100%"}} transition=${reduced?{duration:.15}:{type:"spring",stiffness:300,damping:34}}>
+      <div class="fksh2"><h2 id=${id+"-t"}>${title}</h2></div><button type="button" class="x" ref=${xRef} onClick=${close} aria-label="بستن"><${I} n="x2"/></button>
+      <div class="fksb">${children}</div>
+    </${motion.div}>`:html`<${motion.div} class=${"sheet fsheet fsv2 twsheet modal "+cls} role="dialog" aria-modal="true" aria-labelledby=${id+"-t"}
+        initial=${reduced?{opacity:0}:{opacity:0,scale:.96}} animate=${{opacity:1,scale:1}} exit=${reduced?{opacity:0}:{opacity:0,scale:.96}}
+        transition=${reduced?{duration:.15}:{type:"spring",stiffness:300,damping:34}}>
+      <div class="grab" onPointerDown=${grab} style=${{touchAction:"none"}}><i></i></div>
+      <button class="x" ref=${xRef} onClick=${close} aria-label="بستن"><${I} n="x2"/></button>
+      <div class="fsh">
+        <div class="fsh-h"><h2 id=${id+"-t"}>${title}</h2></div>
+        <div class="fsh-b">${children}</div>
+      </div>
+    </${motion.div}>`}</${React.Fragment}>`}</${AnimatePresence}>`,tzHost());
+}
 function tzSearch(q){return new Promise(ok=>setTimeout(()=>{const l=q.toLowerCase();ok(TT.filter(z=>z[4].toLowerCase().includes(l)||z[1].includes(q)||z[0].includes(l)).slice(0,8))},Q.get("load")==="1"?1e9:420))}
-function TzPick({open,desk,onClose,onPick}){
+function TzPick({open,onClose,onPick}){
   const [q,setQ]=useState("");const [st,setSt]=useState("idle");const [res,setRes]=useState([]);const [ai,setAi]=useState(0);
-  const reduced=useReducedMotion();const dc=useDragControls();const inp=useRef(null);const seq=useRef(0);
+  const reduced=useReducedMotion();const inp=useRef(null);const seq=useRef(0);
   useEffect(()=>{if(!open){setQ("");setSt("idle");setRes([]);setAi(0)}else setTimeout(()=>inp.current&&inp.current.focus(),60)},[open]);
   useEffect(()=>{
     const v=q.trim();const id=++seq.current;
@@ -988,30 +1013,20 @@ function TzPick({open,desk,onClose,onPick}){
     const tm=setTimeout(()=>tzSearch(v).then(r=>{if(id!==seq.current)return;setRes(r);setAi(0);setSt("done")}),200);
     return()=>clearTimeout(tm);
   },[q]);
-  useEffect(()=>{if(!open)return;const ov=document.body.style.overflow;document.body.style.overflow="hidden";const f=e=>{if(e.key==="Escape")onClose()};addEventListener("keydown",f);return()=>{removeEventListener("keydown",f);document.body.style.overflow=ov}},[open]);
   const key=e=>{
     if(st!=="done"||!res.length)return;
     if(e.key==="ArrowDown"){e.preventDefault();setAi(a=>Math.min(a+1,res.length-1))}
     else if(e.key==="ArrowUp"){e.preventDefault();setAi(a=>Math.max(a-1,0))}
     else if(e.key==="Enter"){e.preventDefault();onPick(res[ai])}
   };
-  const grab=e=>{if(!desk&&!reduced)dc.start(e)};
   const body=st==="idle"?html`<div class="tzmst">${SV("M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-4-4")}<b>اسم فیلم یا سریال را جستجو کن</b><span>فارسی یا انگلیسی، مثلاً Dune یا تلماسه</span></div>`
     :st==="load"?html`<ul class="tzml" aria-hidden="true">${range(1,4).map(k=>html`<li key=${k} class="tzmsk"><span class="sk" style=${{width:40,height:58,borderRadius:7}}></span><span><span class="sk" style=${{width:150,height:14}}></span><span class="sk" style=${{width:100,height:11,marginTop:9}}></span></span></li>`)}</ul>`
     :!res.length?html`<div class="tzmst">${SV("M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-4-4M8 11h6")}<b>چیزی پیدا نشد</b><span>املای اسم را بررسی کن یا اسم انگلیسی‌اش را بنویس.</span></div>`
     :html`<ul class="tzml" role="listbox" aria-label="نتیجه‌ها">${res.map((z,k)=>html`<li key=${z[0]} role="option" aria-selected=${k===ai}><button type="button" class=${k===ai?"hl":""} onMouseEnter=${()=>setAi(k)} onClick=${()=>onPick(z)}><img src=${poster(z)} alt=""/><span><bdi>${z[4]}</bdi><small>${z[1]} · ${z[2]} · <span class="num">${fa(z[5])}</span></small></span></button></li>`)}</ul>`;
-  return ReactDOM.createPortal(html`<${AnimatePresence}>${open&&html`<${React.Fragment} key="tzm">
-    <${motion.div} class="tzscrim" onClick=${onClose} initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} transition=${{duration:.22}}/>
-    <${motion.div} class=${"tzm"+(desk?" desk":" mob")} role="dialog" aria-modal="true" aria-labelledby="tzm-t"
-      initial=${reduced?{opacity:0}:desk?{opacity:0,scale:.96,y:8}:{y:"100%"}} animate=${desk?{opacity:1,scale:1,y:0}:{y:0,opacity:1}} exit=${reduced?{opacity:0}:desk?{opacity:0,scale:.96,y:8}:{y:"100%"}}
-      transition=${reduced?{duration:.15}:desk?{duration:.22,ease:[.22,1,.36,1]}:{type:"spring",stiffness:320,damping:34}}
-      drag=${desk||reduced?false:"y"} dragControls=${dc} dragListener=${false} dragConstraints=${{top:0,bottom:0}} dragElastic=${{top:0,bottom:.6}} onDragEnd=${(e,inf)=>{if(inf.offset.y>110||inf.velocity.y>600)onClose()}}>
-      ${!desk&&html`<div class="tzgrab" onPointerDown=${grab} style=${{touchAction:"none"}}><i></i></div>`}
-      <div class="tzmh" onPointerDown=${grab}><h2 id="tzm-t">درباره‌ی کدام فیلم یا سریال؟</h2><button type="button" class="tzmx" aria-label="بستن" onClick=${onClose}>${SV("M6 6l12 12M18 6L6 18")}</button></div>
+  return html`<${TwSheet} open=${open} close=${onClose} title="درباره‌ی کدام فیلم یا سریال؟" id="tzm" cls="tzm" focusX=${false}>
       <label class="tzsrch">${SV("M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-4-4")}<input ref=${inp} type="text" enterkeyhint="search" autocomplete="off" value=${q} placeholder="جستجوی فیلم یا سریال" aria-label="جستجوی فیلم یا سریال" onInput=${e=>setQ(e.target.value)} onKeyDown=${key}/></label>
       <div class="tzmb">${body}</div>
-    </${motion.div}>
-  </${React.Fragment}>`}</${AnimatePresence}>`,tzHost());
+    </${TwSheet}>`;
 }
 function TwCompose({onPost}){
   const [x,setX]=useState("");const [t,setT]=useState(null);const [pick,setPick]=useState(false);const [err,setErr]=useState("");const [fx,setFx]=useState(false);
@@ -1045,11 +1060,11 @@ function TwCompose({onPost}){
       </div>
     </${motion.div}>`}</${AnimatePresence}>
     <${AnimatePresence}>${err&&html`<${motion.p} class="tzerr" role="alert" initial=${{opacity:0,height:0}} animate=${{opacity:1,height:"auto"}} exit=${{opacity:0,height:0}}>${err}</${motion.p}>`}</${AnimatePresence}>
-    <${TzPick} open=${pick} desk=${desk} onClose=${()=>setPick(false)} onPick=${choose}/>
+    <${TzPick} open=${pick} onClose=${()=>setPick(false)} onPick=${choose}/>
   </div>`;
 }
 function TwCard({p,i,reduced,onDel}){
-  const [mine,setMine]=useState(0);const [open,setOpen]=useState(false);const [menu,setMenu]=useState(false);const [rep,setRep]=useState(p.rp);const [rx,setRx]=useState("");const [flag,setFlag]=useState(false);
+  const [mine,setMine]=useState(0);const [open,setOpen]=useState(false);const [menu,setMenu]=useState(false);const [rep,setRep]=useState(p.rp);const [rx,setRx]=useState("");const [flag,setFlag]=useState(false);const [ask,setAsk]=useState(false);
   const own=p.u===ME;const up=p.up+(mine===1?1:0),dn=p.dn+(mine===-1?1:0);
   const vote=d=>{if(!TU)return location.href="../account/rollvana-login.html";setMine(m=>m===d?0:d)};
   const V=(d,v,l,path)=>html`<${motion.button} type="button" class=${"tza"+(mine===d?" on":"")+(d<0?" dn":"")} aria-pressed=${mine===d} aria-label=${l} whileTap=${{scale:.9}} onClick=${()=>vote(d)}>
@@ -1058,7 +1073,7 @@ function TwCard({p,i,reduced,onDel}){
     <a class="tzst" href="../title/rollvana-title.html"><img src=${still(p.t)} alt="" loading="lazy"/><span class="tzpill"><b>${p.t[1]}</b><small>${p.t[2]}</small></span></a>
     <div class="tzmore"><button type="button" class="tzib" aria-label="گزینه‌ها" aria-expanded=${menu} onClick=${()=>setMenu(m=>!m)}>${SV(P_MORE)}</button>
       <${AnimatePresence}>${menu&&html`<${motion.ul} class="tzmenu" initial=${{opacity:0,scale:.96}} animate=${{opacity:1,scale:1}} exit=${{opacity:0,scale:.96}} transition=${{duration:.14}}>
-        ${own?html`<li><button type="button" onClick=${()=>setMenu(false)}>ویرایش</button></li><li><button type="button" class="bad" onClick=${()=>{if(confirm("این توییت و پاسخ‌هایش حذف شود؟"))onDel(p.id);setMenu(false)}}>حذف</button></li>`
+        ${own?html`<li><button type="button" onClick=${()=>setMenu(false)}>ویرایش</button></li><li><button type="button" class="bad" onClick=${()=>{setMenu(false);setAsk(true)}}>حذف</button></li>`
         :html`<li><button type="button" disabled=${flag} onClick=${()=>{setFlag(true);setMenu(false)}}>${flag?"گزارش شد":"گزارش"}</button></li>`}
       </${motion.ul}>`}</${AnimatePresence}>
     </div>
@@ -1076,9 +1091,21 @@ function TwCard({p,i,reduced,onDel}){
         :html`<a class="tzrl" href="../account/rollvana-login.html">برای پاسخ دادن وارد شو</a>`}
       </div>
     </${motion.div}>`}</${AnimatePresence}>
+    ${own&&html`<${TwSheet} open=${ask} close=${()=>setAsk(false)} title="حذف توییت" id=${"tzd"+p.id} cls="tzdel"><div class="tzdq"><p>این توییت و همه‌ی پاسخ‌هایش حذف می‌شود. این کار برگشت ندارد.</p><div class="tzdb"><button type="button" class="rv-btn tzdanger" onClick=${()=>{setAsk(false);onDel(p.id)}}>حذف توییت</button><button type="button" class="rv-btn" onClick=${()=>setAsk(false)}>انصراف</button></div></div></${TwSheet}>`}
   </${motion.article}>`;
 }
 function TwSk({n}){return range(1,n).map(k=>html`<div class="tzk tzsk" key=${"s"+k} aria-hidden="true"><span class="sk tzst"></span><span class="tzskh"><span class="sk" style=${{width:36,height:52,borderRadius:7}}></span><span class="sk" style=${{width:120,height:13}}></span></span><span class="sk" style=${{width:"90%",height:14,margin:"18px 18px 0"}}></span><span class="sk" style=${{width:"62%",height:14,margin:"10px 18px 0"}}></span><span class="tzf"><span class="sk" style=${{width:110,height:28,borderRadius:14}}></span><span class="sk" style=${{width:120,height:28,borderRadius:14}}></span></span></div>`)}
+function TwSearch({q,setQ}){
+  const ref=useRef();const reduced=useReducedMotion();
+  return html`<label class="axsf" role="search"><span class="axsl">جستجوی توییت‌ها</span>
+    <${I} n="search"/>
+    <input ref=${ref} class="axin" type="text" inputMode="search" enterKeyHint="search" autoComplete="off" autoCapitalize="off" spellCheck="false" dir=${/^[A-Za-z0-9]/.test(q.trim())?"ltr":"rtl"} value=${q} placeholder="نام فیلم، سریال یا هنرمند"
+      onChange=${e=>setQ(e.target.value)} onKeyDown=${e=>{if(e.key==="Escape"&&q){e.preventDefault();setQ("")}}}/>
+    <${AnimatePresence} initial=${false}>${q&&html`<${motion.button} key="x" type="button" class="axx" aria-label="پاک کردن جستجو"
+      initial=${{opacity:0,scale:.8}} animate=${{opacity:1,scale:1}} exit=${{opacity:0,scale:.8}} transition=${{duration:reduced?0:.16,ease:[.22,1,.36,1]}}
+      onClick=${e=>{e.preventDefault();setQ("");ref.current&&ref.current.focus()}}><${I} n="x"/></${motion.button}>`}</${AnimatePresence}>
+  </label>`;
+}
 const TABS=[["new","تازه‌ترین"],["top","پرطرفدار این هفته"]];
 function App(){
   const desk=useDesk();const reduced=useReducedMotion();const [vw,setVw]=useState(innerWidth);
@@ -1087,13 +1114,14 @@ function App(){
   const [tab,setTab]=useState(Q.get("tab")==="top"?"top":"new");
   const [items,setItems]=useState([]);const [n,setN]=useState(0);const [st,setSt]=useState("reset");const [pages,setPages]=useState(1);const [total,setTotal]=useState(0);
   const ac=useRef(null);const sent=useRef(null);
-  const fetchP=page=>{ac.current&&ac.current.abort();const c=new AbortController();ac.current=c;return twBackend(tab,page,c.signal)};
+  const [q,setQ]=useState(Q.get("q")||"");const qe=q.trim();
+  const fetchP=page=>{ac.current&&ac.current.abort();const c=new AbortController();ac.current=c;return twBackend(tab,page,c.signal,qe)};
   useEffect(()=>{
     setSt("reset");setItems([]);setN(0);
     fetchP(1).then(x=>{setItems(x.items);setN(1);setPages(x.pages);setTotal(x.total);setSt("idle")},e=>{if(e.name!=="AbortError")setSt("error")});
-    const u=new URL(location.href);tab==="top"?u.searchParams.set("tab","top"):u.searchParams.delete("tab");history.replaceState(null,"",u);
+    const u=new URL(location.href);tab==="top"?u.searchParams.set("tab","top"):u.searchParams.delete("tab");qe?u.searchParams.set("q",qe):u.searchParams.delete("q");history.replaceState(null,"",u);
     return()=>{ac.current&&ac.current.abort()};
-  },[tab]);
+  },[tab,qe]);
   const more=()=>{if(n>=pages)return;setSt("more");fetchP(n+1).then(x=>{setItems(a=>[...a,...x.items]);setN(n+1);setSt("idle")},e=>{if(e.name!=="AbortError")setSt("error")})};
   useEffect(()=>{
     const el=sent.current;if(!el||st!=="idle"||n>=pages)return;
@@ -1104,7 +1132,7 @@ function App(){
     return()=>{io.disconnect();removeEventListener("scroll",hit)};
   },[st,n,pages]);
   const go=k=>{if(k===tab)return;setSt("reset");setItems([]);setN(0);setTab(k)};
-  const post=({x,t})=>{const p={id:"me"+Date.now(),u:ME,t,x,d:"همین حالا",up:0,dn:0,rp:[]};if(tab!=="new")go("new");setItems(a=>[p,...a]);setTotal(v=>v+1)};
+  const post=({x,t})=>{const p={id:"me"+Date.now(),u:ME,t,x,d:"همین حالا",up:0,dn:0,rp:[]};if(qe&&!tmatch(t,qe))setQ("");if(tab!=="new")go("new");setItems(a=>[p,...a]);setTotal(v=>v+1)};
   const del=id=>{setItems(a=>a.filter(p=>p.id!==id));setTotal(v=>v-1)};
   const fade={initial:{opacity:0},animate:{opacity:1},exit:{opacity:0},transition:{duration:reduced?.1:.18,ease:[.22,1,.36,1]}};
   const empty=st==="idle"&&items.length===0;
@@ -1115,9 +1143,10 @@ function App(){
     <main class="arch av6 av7 avtw" id="arch">
       <header class="fkh tzh"><div class="fkhc"><p class="rv-kicker">رولوانا توییت</p><h1>فیلم‌بازها چی می‌گن؟</h1><p class="fki">حرف‌های کوتاه درباره‌ی فیلم‌ها و سریال‌هایی که دیده‌اند.</p></div></header>
       <div class="tzbar"><${TwCompose} onPost=${post}/></div>
-      <div class="tzfh"><${Drop} label="مرتب‌سازی" value=${TABS.find(z=>z[0]===tab)[1]} opts=${TABS} isOn=${v=>v===tab} onPick=${go}/></div>
+      <div class="tzfh"><div class="fkrow"><${TwSearch} q=${q} setQ=${setQ}/><${Drop} label="مرتب‌سازی" value=${TABS.find(z=>z[0]===tab)[1]} opts=${TABS} isOn=${v=>v===tab} onPick=${go}/></div></div>
       <${motion.div} key=${tab+(st==="reset"?"-sk":"")} class="tzres" aria-busy=${st!=="idle"} initial=${{opacity:0,y:8}} animate=${{opacity:1,y:0}} transition=${{duration:reduced?.1:.22,ease:[.22,1,.36,1]}}>
-        ${empty?html`<div class="tzem"><p class="are1">${tab==="top"?"این هفته هنوز توییتی پسندیده نشده":"هنوز توییتی نوشته نشده"}</p><p class="are2">اولین نفری باش که درباره‌ی یک فیلم می‌نویسد.</p></div>`
+        ${empty&&qe?html`<div class="tzem"><p class="are1">توییتی درباره‌ی «${qe}» پیدا نشد</p><p class="are2">نام فیلم، سریال یا هنرمند را به فارسی یا انگلیسی امتحان کن.</p><button type="button" class="arclr" onClick=${()=>setQ("")}>پاک کردن جستجو</button></div>`
+        :empty?html`<div class="tzem"><p class="are1">${tab==="top"?"این هفته هنوز توییتی پسندیده نشده":"هنوز توییتی نوشته نشده"}</p><p class="are2">اولین نفری باش که درباره‌ی یک فیلم می‌نویسد.</p></div>`
         :html`<div class="tzg2" style=${{"--c":cols}}>${colsOf(st==="reset"?range(1,cols*2):items).map((col,c)=>html`<div class="tzcol" key=${c}>
             ${st==="reset"?html`<${TwSk} n=${col.length}/>`:col.map(([p,k])=>html`<${TwCard} key=${p.id} p=${p} i=${k} reduced=${reduced} onDel=${del}/>`)}
             ${st==="more"&&html`<${TwSk} n=${1}/>`}
