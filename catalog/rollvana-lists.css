@@ -1,7 +1,7 @@
 html.gold body .avls .lsh{padding-bottom:28px;margin:0 var(--pad,16px);padding-inline:0;border-bottom:1px solid var(--rv-line)}
 html.gold body .avls .lsh .rv-kicker{margin:0 0 10px}
 html.gold body .avls .lscnt{margin:14px 0 0;font:var(--rv-w-reg) 14px/1 var(--rv-font);color:var(--rv-m)}
-html.gold body .avls .lscnt b{font-weight:var(--rv-w-black);color:var(--rv-light)}
+html.gold body .avls .lscnt b{font-weight:var(--rv-w-black);color:var(--rv-t)}
 html.gold body .avls .lsres{padding:28px var(--pad,16px) 0}
 html.gold body .avls .ul9s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 html.gold body .avls .ul9{display:flex;flex-direction:column;padding:20px;border-radius:24px;background:var(--rv-night-1);box-shadow:inset 0 0 0 1px var(--rv-hair-card);color:inherit;text-decoration:none;min-width:0}
