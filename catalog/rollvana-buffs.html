@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../system/v2/rollvana-v2-components.css">
 <link rel="stylesheet" href="rollvana-archive-v7.css?v=7">
 <link rel="stylesheet" href="rollvana-artists.css?v=22">
-<link rel="stylesheet" href="rollvana-buffs.css?v=15">
+<link rel="stylesheet" href="rollvana-buffs.css?v=23">
 </head><body class="axpage artpage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -930,20 +930,24 @@ const BDEF="فیلم و سریال‌ها، به روایت سلیقه من.";
 function BuCard({b,i,reduced}){
   const [n,k,bio]=b;
   const d=reduced?0:Math.min((i%BPER)*.025,.35);
+  const g=BGEN[(i*7)%BGEN.length];
   return html`<${motion.article} class="arc buc" data-i=${i} initial=${reduced?{opacity:0}:{opacity:0,y:14}} animate=${{opacity:1,y:0}} transition=${{duration:reduced?.15:.45,ease:EASE,delay:d}}>
-    <span class="burole">فیلم‌باز</span>
+    <div class="arph buph" aria-hidden="true"><span class="buni"><${RVC.Avatar} kind=${i%3===1?"f":"m"}/></span></div>
+    <span class="arrole">فیلم‌باز</span>
+    <span class="arrole buseen num">${fa(18+(i*137)%640)} فیلم دیده</span>
     <div class="arbd">
-      <i class="buav" aria-hidden="true"><${RVC.Avatar} kind=${i%3===1?"f":"m"}/></i>
       <h3 class="arn" dir="auto">${n}</h3>
-      <p class="bubio" dir="auto">${bio||BDEF}</p>
+      <p class="aren bubio" dir="auto">${bio||BDEF}</p>
+      <p class="armeta bugn"><span>ژانر محبوب: ${g}</span></p>
     </div>
-    <div class="bust"><p><b class="num">${fa(18+(i*137)%640)}</b> فیلم دیده</p><p>ژانر محبوب: ${BGEN[(i*7)%BGEN.length]}</p></div>
-    <div class="arft"><a class="arlink" href="../account/rollvana-profile.html" aria-label=${"نمایش پروفایل "+n}><span>نمایش پروفایل</span><${I} n="left"/></a></div>
+    <div class="arft">
+      <a class="arlink" href="../account/rollvana-profile.html" aria-label=${"نمایش پروفایل "+n}><span>نمایش پروفایل</span><${I} n="left"/></a>
+    </div>
   </${motion.article}>`;
 }
 function BuSk({n}){
-  const S=(w,h)=>html`<span class="sk" style=${{display:"inline-block",verticalAlign:"middle",width:w,height:h}}></span>`;
-  return range(1,n).map(k=>html`<div key=${"s"+k} class="arc buc busk" aria-hidden="true"><span class="burole sk"></span><div class="arbd"><span class="buav sk"></span><h3 class="arn">${S("56%",14)}</h3><p class="bubio">${S("78%",10)}</p></div><div class="bust"><p>${S(70,11)}</p><p>${S(92,11)}</p></div><div class="arft"><span class="arlink">${S(84,12)}</span></div></div>`);
+  useEffect(()=>{RVM.shimmer&&RVM.shimmer(3)},[]);
+  return html`${range(1,n).map(x=>html`<div class="arc arsk" key=${"s"+x} aria-hidden="true"><div class="arskp sk"></div><span class="arskr sk"></span><span class="arskr busks sk"></span><div class="arskb"><span class="sk sk1"></span><span class="bub2"><span class="sk"></span><span class="sk"></span></span><span class="sk sk3 bug2"></span><div class="arskf"><span class="sk sk4"></span></div></div></div>`)}`;
 }
 function App(){
   const desk=useDesk();const reduced=useReducedMotion();
