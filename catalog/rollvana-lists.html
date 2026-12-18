@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="rollvana-archive-v7.css?v=7">
 <link rel="stylesheet" href="rollvana-artists.css?v=22">
 <link rel="stylesheet" href="rollvana-actor.css?v=2">
-<link rel="stylesheet" href="rollvana-lists.css?v=2">
+<link rel="stylesheet" href="rollvana-lists.css?v=6">
 </head><body class="axpage artpage actpage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -935,7 +935,7 @@ function lsItem(x){
   const [n,u,ser]=LSN[x%LSN.length];const pool=ser?WS.concat(WF):WF;
   const ws=Array.from({length:5},(_,k)=>pool[(x*7+k*3)%pool.length]);
   const c=[8,12,9,8,7,18,61,34,11,73,112,105][x%12];const v=[0,0,0,0,0,0,1,0,1,0,1,1][x%12]*(1+x%4);
-  return {k:"l"+x,n,u,ws,ser,c,v};
+  return {k:"l"+x,p:Math.floor(x/LPER)+1,n,u,ws,ser,c,v};
 }
 function lsBackend(page,signal){
   return new Promise((ok,no)=>{
@@ -950,7 +950,7 @@ function lsBackend(page,signal){
 }
 function LsCard({it}){
   const {n,u,ws,ser,c,v}=it;
-  return html`<${motion.a} href="rollvana-list.html" class="ul9" whileHover=${{y:-4}} whileTap=${{scale:.98}} transition=${{type:"spring",stiffness:400,damping:30}}>
+  return html`<${motion.a} href="rollvana-list.html" class="ul9" data-p=${it.p} whileHover=${{y:-4}} whileTap=${{scale:.98}} transition=${{type:"spring",stiffness:400,damping:30}}>
     <span class="ul9h"><b>${n}</b><small><i class="av3">${u[0].toUpperCase()}</i><span>${u}</span><i class="dot2"></i><span>${ser?"سریال":"فیلم"}</span><i class="dot2"></i><span class="num">${fa(c)} عنوان</span><i class="dot2"></i><span class="num">${v?"۱۰۰٪ · "+fa(v)+" رأی":"بدون رأی"}</span></small></span>
     <span class="ul9g">${ws.map((w,k)=>html`<span key=${k} class="ul9p"><span class="ul9i"><img src=${poster(w)} alt="" loading="lazy"/></span><i class="num">${fa(k+1)}</i></span>`)}</span>
   </${motion.a}>`;
@@ -959,30 +959,35 @@ function LsSk({n}){
   useEffect(()=>{window.RVM&&RVM.shimmer&&RVM.shimmer(3)},[]);
   return Array.from({length:n},(_,i)=>html`<div class="ul9" key=${"s"+i} aria-hidden="true"><span class="ul9h"><span class="sk" style=${{width:"64%",height:16}}></span><span class="sk" style=${{width:"78%",height:12}}></span></span><span class="ul9g">${[0,1,2,3,4].map(k=>html`<span key=${k} class="ul9p"><span class="ul9i sk"></span></span>`)}</span></div>`);
 }
+const pgUrl=p=>{const u=new URL(location.href);if(p>1)u.searchParams.set("page",p);else u.searchParams.delete("page");return u.pathname+u.search};
 function App(){
   const desk=useDesk();const reduced=useReducedMotion();
-  const [items,setItems]=useState([]);const [n,setN]=useState(0);const [st,setSt]=useState("reset");const [pages,setPages]=useState(1);
-  const ac=useRef(null);const sent=useRef(null);
+  const [items,setItems]=useState([]);const [n,setN]=useState(0);const [st,setSt]=useState("reset");const [pages,setPages]=useState(Math.ceil(LTOTAL/LPER));
+  const base=Math.min(START,Math.ceil(LTOTAL/LPER));const [cp,setCp]=useState(base);
+  const ac=useRef(null);const sent=useRef(null);const res=useRef(null);
   const fetchP=page=>{ac.current&&ac.current.abort();const c=new AbortController();ac.current=c;return lsBackend(page,c.signal)};
-  useEffect(()=>{fetchP(1).then(x=>{setItems(x.items);setN(1);setPages(x.pages);setSt("idle")},e=>{if(e.name!=="AbortError")setSt("error")});return()=>{ac.current&&ac.current.abort()}},[]);
-  const more=()=>{if(n>=pages)return;setSt("more");fetchP(n+1).then(x=>{setItems(a=>[...a,...x.items]);setN(n+1);setSt("idle")},e=>{if(e.name!=="AbortError")setSt("error")})};
+  useEffect(()=>{fetchP(base).then(x=>{setItems(x.items);setN(base);setPages(x.pages);setSt("idle")},e=>{if(e.name!=="AbortError")setSt("error")});return()=>{ac.current&&ac.current.abort()}},[]);
+  const capped=n-base+1>=CAP;
+  const more=()=>{if(n>=pages||capped)return;setSt("more");fetchP(n+1).then(x=>{setItems(a=>[...a,...x.items]);setN(n+1);setSt("idle")},e=>{if(e.name!=="AbortError")setSt("error")})};
   useEffect(()=>{
-    const el=sent.current;if(!el||st!=="idle"||n>=pages)return;
+    const el=sent.current;if(!el||st!=="idle"||n>=pages||capped)return;
     let on=false;
     const hit=()=>{if(on||el.getBoundingClientRect().top>=innerHeight+600)return;on=true;more()};
     const io=new IntersectionObserver(hit,{rootMargin:"0px 0px 600px 0px"});
     io.observe(el);addEventListener("scroll",hit,{passive:true});hit();
     return()=>{io.disconnect();removeEventListener("scroll",hit)};
-  },[st,n,pages]);
+  },[st,n,pages,capped]);
+  useEffect(()=>{let raf=0;const f=()=>{raf=0;const r=res.current;if(!r)return;let p=base;r.querySelectorAll("[data-p]").forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.5)p=+e.dataset.p});setCp(p)};
+    const on=()=>{if(!raf)raf=requestAnimationFrame(f)};addEventListener("scroll",on,{passive:true});f();return()=>{removeEventListener("scroll",on);raf&&cancelAnimationFrame(raf)}},[n]);
   const fade={initial:{opacity:0},animate:{opacity:1},exit:{opacity:0},transition:{duration:reduced?.1:.18,ease:[.22,1,.36,1]}};
   return html`<${React.Fragment}>
     <${Header} user=${USER} desk=${desk}/>
     <main class="arch av6 av7 avls" id="arch">
       <header class="fkh lsh">
-        <div class="fkhc"><p class="rv-kicker">منتخب کاربران رولوانا</p><h1>هر لیست، یک دنیای تازه</h1><p class="fki">لیست‌های فیلم و سریال را کشف کن؛ انتخاب بعدی‌ات شاید همین‌جا باشد.</p><p class="lscnt num"><b>${grp(LTOTAL)}</b> لیست برای کشف کردن</p></div>
+        <div class="fkhc"><p class="fkk">لیست‌های کاربران</p><h1>هزاران انتخاب، بی‌نهایت سلیقه</h1><p class="fki">از انتخاب‌های دیگران الهام بگیر و دنیای تازه‌ای از فیلم و سریال کشف کن.</p><p class="lscnt num"><${AnimatePresence} initial=${false} mode="wait">${st!=="reset"&&html`<${motion.span} key="c" class="lscv" initial=${{opacity:0,y:reduced?0:4}} animate=${{opacity:1,y:0}} exit=${{opacity:0,y:reduced?0:-4}} transition=${{duration:.2,ease:[.22,1,.36,1]}}><b>${grp(LTOTAL)}</b> لیست برای کشف کردن</${motion.span}>`}</${AnimatePresence}></p></div>
       </header>
       <p class="sr-only" role="status" aria-live="polite">${st==="reset"?"در حال بارگذاری":grp(LTOTAL)+" لیست"}</p>
-      <div class="res lsres" aria-busy=${st==="reset"||st==="more"}>
+      <div class="res lsres" ref=${res} aria-busy=${st==="reset"||st==="more"}>
         <div class="ul9s">
           ${st==="reset"?html`<${LsSk} n=${desk?12:4}/>`:items.map(it=>html`<${LsCard} key=${it.k} it=${it}/>`)}
           ${st==="more"&&html`<${LsSk} n=${desk?6:2}/>`}
@@ -992,6 +997,11 @@ function App(){
         </${AnimatePresence}>
         <div class="axsent" ref=${sent} aria-hidden="true"></div>
         ${st==="idle"&&n>=pages&&html`<p class="axend">همه‌ی ${grp(LTOTAL)} لیست را دیدید</p>`}
+        ${n>0&&pages>1&&(capped||n>=pages)&&st==="idle"&&html`<nav class="axpgn" aria-label="صفحه‌های لیست‌ها">
+          ${base>1?html`<a class="pgx pgt" rel="prev" href=${pgUrl(Math.max(1,base-CAP))}><${I} n="right" c="pgr"/>قبلی</a>`:html`<span class="pgx pgt" aria-hidden="true"><${I} n="right" c="pgr"/>قبلی</span>`}
+          ${pageRange(n,pages,1,1).map(p=>typeof p==="string"?html`<span class="pge" key=${p} aria-hidden="true">…</span>`:html`<a key=${p} class=${"pgn num"+(p>=base&&p<n?" in":"")} href=${pgUrl(p)} aria-current=${p===n?"page":undefined} aria-label=${"صفحه‌ی "+fa(p)}>${fa(p)}</a>`)}
+          ${n<pages?html`<a class="pgx pgt" rel="next" href=${pgUrl(n+1)}>بعدی<${I} n="left" c="pgl"/></a>`:html`<span class="pgx pgt" aria-hidden="true">بعدی<${I} n="left" c="pgl"/></span>`}
+        </nav>`}
       </div>
     </main>
     <${Footer}/>
