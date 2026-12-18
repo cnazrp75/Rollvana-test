@@ -67,3 +67,5 @@ html.gold body .srdd .fkdo[aria-selected=true]{background:var(--rv-light-14);col
 html.gold body .srdd .fkdk svg.i{width:16px;height:16px;color:var(--rv-light)}
 html.gold body .srdd .fkdb{height:44px}
 html.gold body .srdd svg.fkdc{width:16px;height:16px;flex:none;color:var(--rv-m);transition:transform .2s}
+html.gold body .sraccb:has(.fkd.open){overflow:visible}
+html.gold body .sraccb .fkd.open{position:relative;z-index:6}
