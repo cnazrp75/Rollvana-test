@@ -48,3 +48,4 @@ html.gold body .avbu .arsk .arskr.busks{right:auto;left:10px;width:78px}
 html.gold body .avbu .arsk .bug2{margin-top:4px}
 html.gold body .avbu .buni{inset:0 0 100px 0;padding-top:40px}
 @media (max-width:640px){html.gold body .avbu .buni{inset:0 0 94px 0;padding-top:32px}html.gold body .avbu .buc .arrole.buseen{left:8px}html.gold body .avbu .arsk .arskr.busks{left:8px;width:66px}}
+html.gold body .avbu .axend{margin:36px 0 8px;text-align:center;font:var(--rv-w-reg) 13px/1 var(--rv-font);color:var(--rv-m)}
