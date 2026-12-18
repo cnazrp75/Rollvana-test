@@ -55,3 +55,14 @@ html.gold body .avli .lisat b{font-size:18px}
 html.gold body .avli .liw{margin-top:36px}
 html.gold body .avli .lish h2{font-size:19px}
 }
+html.gold body .avli .lih .fkk{margin:0}
+html.gold body .avli .liha{gap:8px}
+html.gold body .avli .liha .rv-btn{flex:none;width:auto;min-width:0;height:34px;display:inline-flex;align-items:center;gap:5px;padding:0 10px;border:0;border-radius:var(--rv-r-ctl);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14);color:rgba(242,239,248,.94);font:var(--rv-w-reg) 12.5px/1 var(--rv-font)}
+html.gold body .avli .liha .rv-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+html.gold body .avli .liha .rv-btn .vl{position:static;width:auto;height:auto;overflow:visible;clip:auto;font-size:12.5px;font-weight:inherit;line-height:1}
+html.gold body .avli .liha .rv-btn .vn{display:none}
+html.gold body .avli .liha .rv-btn.on,html.gold body .avli .liha .vb.dn.on{background:rgba(255,255,255,.06);color:var(--rv-light);box-shadow:inset 0 0 0 1px var(--rv-light)}
+html.gold body .avli .liha .rv-btn.on svg{fill:none}
+html.gold body .avli .liha .libm{width:34px;padding:0;justify-content:center}
+html.gold body .avli .liha .libm .vl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:760px){html.gold body .avli .liha .rv-btn{flex:none;height:32px;padding:0 10px}html.gold body .avli .liha .libm{width:32px;padding:0}}
