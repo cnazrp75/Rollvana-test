@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="rollvana-archive-v7.css?v=7">
 <link rel="stylesheet" href="rollvana-artists.css?v=22">
 <link rel="stylesheet" href="rollvana-actor.css?v=2">
-<link rel="stylesheet" href="rollvana-journal.css?v=2">
+<link rel="stylesheet" href="rollvana-journal.css?v=5">
 </head><body class="axpage artpage actpage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -947,15 +947,16 @@ const JR=[
  {k:"n",img:"w-interstellar.jpg",t:"«میان‌ستاره‌ای» دوباره به سینماهای آیمکس برمی‌گردد",x:"به مناسبت سالگرد اکران، نسخه‌ی ۷۰ میلی‌متری فیلم نولان دوباره روی پرده می‌رود.",d:"۲۰ آذر ۱۴۰۵"},
  {k:"r",img:"w-arrival.jpg",t:"«ورود»؛ فیلمی درباره‌ی زبان، زمان و فقدان",x:"ویلنوو یک فیلم بیگانه‌ای را به یکی از غمگین‌ترین قصه‌های سینمای علمی‌تخیلی تبدیل می‌کند.",d:"۱۹ آذر ۱۴۰۵"},
  {k:"n",img:"w-one-battle-after-another.jpg",t:"«نبردی پس از نبرد دیگر» در صدر فهرست‌های پایان سال",x:"فیلم تازه‌ی اندرسون در بیشتر فهرست‌های منتقدان به‌عنوان بهترین فیلم سال انتخاب شد.",d:"۱۹ آذر ۱۴۰۵"}];
-const JTOTAL=96,JPER=12;
+const JTOTAL=97,JPER=12,JFIRST=13;
+JR.forEach((a,j)=>{a.m=a.k==="r"?6+(j*3)%7:2+(j%3)});
 function jBackend(page,signal){
   return new Promise((ok,no)=>{
     const tm=setTimeout(()=>{
       if(Q.get("fail")==="1"&&page>1)return no(new Error("fail"));
       const total=Q.get("empty")==="1"?0:JTOTAL;
-      const items=[];const end=Math.min(total,page*JPER);
-      for(let x=(page-1)*JPER;x<end;x++)items.push({id:"j"+x,i:x,a:JR[x%JR.length]});
-      ok({items,total,pages:Math.max(1,Math.ceil(total/JPER))});
+      const items=[];const st0=page===1?0:JFIRST+(page-2)*JPER;const end=Math.min(total,page===1?JFIRST:st0+JPER);
+      for(let x=st0;x<end;x++)items.push({id:"j"+x,i:x,a:JR[x%JR.length]});
+      ok({items,total,pages:total<=JFIRST?1:1+Math.ceil((total-JFIRST)/JPER)});
     },Q.get("load")==="1"?1e9:Q.get("slow")==="1"?2400:600);
     if(signal)signal.addEventListener("abort",()=>{clearTimeout(tm);no(new DOMException("abort","AbortError"))});
   });
@@ -965,18 +966,18 @@ const JMore=html`<span class="jkm">خواندن مطلب<${I} n="left"/></span>`
 function JFeat({a,i,reduced}){
   return html`<${motion.a} href="#" class="jkf" initial=${reduced?{opacity:0}:{opacity:0,y:14}} animate=${{opacity:1,y:0}} transition=${{duration:reduced?.15:.45,ease:[.22,1,.36,1],delay:reduced?0:i*.06}}>
     <img class="jkfi" src=${JM(a.img)} alt=""/>
-    <span class="jkfc"><small class="num">${JKind(a)}<time>${a.d}</time></small><h3>${a.t}</h3><p>${a.x}</p>${JMore}</span>
+    <span class="jkfc"><small class="num">${JKind(a)}<time>${a.d}</time><i class="dot2"></i><span>${fa(a.m)} دقیقه مطالعه</span></small><h3>${a.t}</h3><p>${a.x}</p>${JMore}</span>
   </${motion.a}>`;
 }
 function JItem({a,i,reduced}){
-  return html`<${motion.a} href="#" class="jki" initial=${reduced?{opacity:0}:{opacity:0,y:14}} animate=${{opacity:1,y:0}} transition=${{duration:reduced?.15:.45,ease:[.22,1,.36,1],delay:reduced?0:Math.min((i%JPER)*.03,.3)}}>
+  return html`<${motion.a} href="#" class="jki" initial=${reduced?{opacity:0}:{opacity:0,y:14}} animate=${{opacity:1,y:0}} transition=${{duration:reduced?.15:.45,ease:[.22,1,.36,1],delay:reduced?0:Math.min((Math.max(0,i-1)%JPER)*.03,.3)}}>
     <span class="jkii"><img src=${JM(a.img)} alt="" loading="lazy" decoding="async"/></span>
-    <span class="jkic"><small class="num">${JKind(a)}<time>${a.d}</time></small><b>${a.t}</b><p>${a.x}</p>${JMore}</span>
+    <span class="jkic"><small class="num">${JKind(a)}<time>${a.d}</time><i class="dot2"></i><span>${fa(a.m)} دقیقه مطالعه</span></small><b>${a.t}</b><p>${a.x}</p>${JMore}</span>
   </${motion.a}>`;
 }
-function JSk({feat,n}){
-  return feat?html`<div class="jkfs">${[0,1].map(k=>html`<div key=${k} class="jkf sk" aria-hidden="true"></div>`)}</div>`
-  :range(1,n).map(k=>html`<div key=${"s"+k} class="jki" aria-hidden="true"><span class="jkii sk"></span><span class="jkic"><span class="sk" style=${{width:90,height:12}}></span><span class="sk" style=${{width:"92%",height:15}}></span><span class="sk" style=${{width:"70%",height:15}}></span><span class="sk" style=${{width:"84%",height:12}}></span></span></div>`);
+function JSk({feat,n,desk}){
+  return feat?html`<div class="jkfs"><div class="jkf jkfsk" aria-hidden="true"><span class="jkfi sk"></span><span class="jkfc"><span class="sk" style=${{width:170,height:12,margin:"6px 0"}}></span><span class="sk" style=${{width:"88%",height:16,margin:"3px 0"}}></span><span class="sk" style=${{width:"56%",height:16,margin:"3px 0"}}></span><span class="sk" style=${{width:"100%",height:12,margin:"4px 0"}}></span><span class="sk" style=${{width:"72%",height:12,margin:"4px 0"}}></span><span class="sk" style=${{width:80,height:12,margin:"2px 0"}}></span></span></div></div>`
+  :range(1,n).map(k=>html`<div key=${"s"+k} class="jki" aria-hidden="true"><span class="jkii sk"></span><span class="jkic"><span class="sk" style=${{width:170,height:12}}></span><span class="sk" style=${{width:"92%",height:15}}></span><span class="sk" style=${{width:"70%",height:15}}></span><span class="sk" style=${{width:"84%",height:12}}></span></span></div>`);
 }
 function App(){
   const desk=useDesk();const reduced=useReducedMotion();
@@ -995,14 +996,14 @@ function App(){
   },[st,n,pages]);
   const fade={initial:{opacity:0},animate:{opacity:1},exit:{opacity:0},transition:{duration:reduced?.1:.18,ease:[.22,1,.36,1]}};
   const empty=st==="idle"&&total===0;
-  const feat=items.slice(0,2),rest=items.slice(2);
+  const feat=items.slice(0,1),rest=items.slice(1);
   return html`<${React.Fragment}>
     <${Header} user=${USER} desk=${desk}/>
     <main class="arch av6 av7 avjr" id="arch">
-      <header class="fkh jrh"><div class="fkhc"><p class="rv-kicker">مجله‌ی رولوانا</p><h1>نقد و اخبار سینما و سریال</h1><p class="fki">نقدها، خبرها و تازه‌های دنیای تصویر را دنبال کن.</p></div></header>
+      <header class="fkh jrh"><div class="fkhc"><p class="fkk">مجله‌ی رولوانا</p><h1>نقد و اخبار سینما و سریال</h1><p class="fki">هرآنچه برای دنبال کردن دنیای سینما نیاز داری؛ از خبر تا نقد و بررسی.</p></div></header>
       ${empty?html`<div class="jrem"><p class="are1">هنوز مطلبی منتشر نشده</p><p class="are2">به‌زودی اولین نقدها و خبرها اینجا می‌آیند.</p></div>`
       :html`<div class="res jrres" aria-busy=${st!=="idle"}>
-        ${st==="reset"?html`<${JSk} feat=${true}/>`:html`<div class="jkfs">${feat.map(it=>html`<${JFeat} key=${it.id} a=${it.a} i=${it.i} reduced=${reduced}/>`)}</div>`}
+        ${st==="reset"?html`<${JSk} feat=${true} desk=${desk}/>`:html`<div class="jkfs">${feat.map(it=>html`<${JFeat} key=${it.id} a=${it.a} i=${it.i} reduced=${reduced}/>`)}</div>`}
         <div class="jkl">
           ${st==="reset"?html`<${JSk} n=${desk?6:3}/>`:rest.map(it=>html`<${JItem} key=${it.id} a=${it.a} i=${it.i} reduced=${reduced}/>`)}
           ${st==="more"&&html`<${JSk} n=${desk?4:2}/>`}
