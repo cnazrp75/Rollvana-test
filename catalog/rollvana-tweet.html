@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="rollvana-archive-v7.css?v=7">
 <link rel="stylesheet" href="rollvana-artists.css?v=22">
 <link rel="stylesheet" href="rollvana-actor.css?v=2">
-<link rel="stylesheet" href="rollvana-tweet.css?v=22">
+<link rel="stylesheet" href="rollvana-tweet.css?v=23">
 </head><body class="axpage artpage actpage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -950,15 +950,22 @@ const TP=[
 const TRP={0:[["حسام","با هدفون هم حسش رو داره، امتحان کن.","۱ ساعت پیش"],["ترانه","من دوبار رفتم سینما فقط برای همین.","۴۰ دقیقه پیش"]],1:[["مانی","موافقم، فصل دومش هم همین‌قدر خوبه.","۲ ساعت پیش"]],3:[["آرش","تدوینش واقعاً دیوونه‌کننده‌ست.","دیروز"],["سروش","فردا می‌بینمش.","امروز"],["مهسا","ارزشش رو داره.","امروز"]],4:[["کیان","تا قسمت سوم صبر کردم، حق با تو بود.","دیروز"]],6:[["سارا","آخرش منم همین‌طور.","۲ روز پیش"],["امید","از اون فیلم‌هایی که بعداً بیشتر دوستش داری.","۲ روز پیش"]],9:[["الهه","من هم هنوز تصمیم نگرفتم!","۴ روز پیش"],["حامد","همین که نمی‌شه انتخاب کرد خوبه.","۳ روز پیش"]],11:[["نیما","من وسطش مکث کردم که نفس بکشم.","هفته‌ی پیش"]]};
 const TA={"dune-part-two":["Timothée Chalamet|تیموتی شالامی","Zendaya|زندایا","Denis Villeneuve|دنی ویلنوو"],"severance":["Adam Scott|آدام اسکات","Ben Stiller|بن استیلر"],"sinners":["Michael B. Jordan|مایکل بی. جردن","Ryan Coogler|رایان کوگلر"],"oppenheimer":["Cillian Murphy|کیلین مورفی","Christopher Nolan|کریستوفر نولان"],"shogun":["Hiroyuki Sanada|هیرویوکی سانادا"],"blade-runner-2049":["Ryan Gosling|رایان گاسلینگ","Harrison Ford|هریسون فورد","Denis Villeneuve|دنی ویلنوو"],"past-lives":["Greta Lee|گرتا لی","Celine Song|سلین سانگ"],"fallout":["Ella Purnell|الا پرنل","Walton Goggins|والتون گاگینز"],"interstellar":["Matthew McConaughey|متیو مک‌کانهی","Anne Hathaway|آن هاتاوی","Christopher Nolan|کریستوفر نولان"],"house-of-the-dragon":["Emma D'Arcy|اما دارسی","Matt Smith|مت اسمیت"],"arrival":["Amy Adams|ایمی آدامز","Denis Villeneuve|دنی ویلنوو"],"the-bear":["Jeremy Allen White|جرمی آلن وایت"],"poor-things":["Emma Stone|اما استون","Yorgos Lanthimos|یورگوس لانتیموس"],"the-last-of-us":["Pedro Pascal|پدرو پاسکال","Bella Ramsey|بلا رمزی"],"frankenstein":["Oscar Isaac|اسکار آیزاک","Guillermo del Toro|گیرمو دل تورو"],"star-wars-andor":["Diego Luna|دیگو لونا"]};
 const tnorm=s=>s.trim().toLowerCase().replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/\u200c/g," ").replace(/\s+/g," ");
-const tmatch=(t,q)=>{const n=tnorm(q);if(!n)return true;return [t[1],t[4],...(TA[t[0]]||[]).flatMap(a=>a.split("|"))].some(v=>tnorm(v).includes(n))};
+const tmatch=(t,q)=>{const n=tnorm(q);if(!n)return true;if(!t)return false;return [t[1],t[4],...(TA[t[0]]||[]).flatMap(a=>a.split("|"))].some(v=>tnorm(v).includes(n))};
+const AR=[["@samuel-l-jackson","ساموئل ال جکسون","بازیگر","","Samuel L. Jackson",0,"samuel-l-jackson.jpg"],["@robert-de-niro","رابرت دنیرو","بازیگر","","Robert De Niro",0,"robert-de-niro.jpg"],["@morgan-freeman","مورگان فریمن","بازیگر","","Morgan Freeman",0,"morgan-freeman.jpg"],["@nicole-kidman","نیکول کیدمن","بازیگر","","Nicole Kidman",0,"nicole-kidman.jpg"],["@keanu-reeves","کیانو ریوز","بازیگر","","Keanu Reeves",0,"keanu-reeves.jpg"],["@shahab-hosseini","شهاب حسینی","بازیگر","","Shahab Hosseini",0,"shahab-hosseini.jpg"],["@scarlett-johansson","اسکارلت جوهانسون","بازیگر","","Scarlett Johansson",0,"scarlett-johansson.jpg"],["@leonardo-dicaprio","لئوناردو دی‌کاپریو","بازیگر","","Leonardo DiCaprio",0,"leonardo-dicaprio.jpg"],["@hans-zimmer","هانس زیمر","آهنگساز","","Hans Zimmer",0,"hans-zimmer.jpg"],["@cillian-murphy","کیلین مورفی","بازیگر","","Cillian Murphy",0,"cillian-murphy.jpg"],["@pedro-pascal","پدرو پاسکال","بازیگر","","Pedro Pascal",0,"pedro-pascal.jpg"],["@taraneh-alidoosti","ترانه علیدوستی","بازیگر","","Taraneh Alidoosti",0,"taraneh-alidoosti.jpg"],["@margot-robbie","مارگو رابی","بازیگر","","Margot Robbie",0,"margot-robbie.jpg"],["@emma-stone","اما استون","بازیگر","","Emma Stone",0,"emma-stone.jpg"],["@golshifteh-farahani","گلشیفته فراهانی","بازیگر","","Golshifteh Farahani",0,"golshifteh-farahani.jpg"],["@asghar-farhadi","اصغر فرهادی","کارگردان","","Asghar Farhadi",0,"asghar-farhadi.jpg"],["@florence-pugh","فلورانس پیو","بازیگر","","Florence Pugh",0,"florence-pugh.jpg"],["@christopher-nolan","کریستوفر نولان","کارگردان","","Christopher Nolan",0,"christopher-nolan.jpg"],["@denis-villeneuve","دنیس ویلنیو","کارگردان","","Denis Villeneuve",0,"denis-villeneuve.jpg"],["@timothee-chalamet","تیموتی شالامی","بازیگر","","Timothée Chalamet",0,"timothee-chalamet.jpg"],["@zendaya","زندایا","بازیگر","","Zendaya",0,"zendaya.jpg"],["@aaron-sorkin","آرون سورکین","نویسنده","","Aaron Sorkin",0,"aaron-sorkin.jpg"],["@greta-gerwig","گرتا گرویگ","کارگردان","","Greta Gerwig",0,"greta-gerwig.jpg"]];
+const isA=t=>!!t&&t[0][0]==="@";
+const sName=t=>isA(t)?t[1]:t[4];
+const sHref=t=>isA(t)?"rollvana-actor.html":"../title/rollvana-title.html";
+const TX=[["رها",null,"یه فیلم ترسناک خوب معرفی کنید که تا چند روز ذهنم رو ول نکنه. ترجیحاً بدون جامپ‌اسکر.","۴ ساعت پیش",620,5],["بردیا","@christopher-nolan","نولان تنها کارگردانیه که حاضرم فیلم‌هاش رو فقط به خاطر صدا دوباره توی سینما ببینم.","۶ ساعت پیش",540,27],["سارا","@pedro-pascal","پدرو پاسکال هر نقشی که بازی می‌کنه یه گرمایی با خودش میاره که نمی‌شه ازش گذشت.","دیروز",480,9],["نیما",null,"یه سریال کوتاه و جمع‌وجور برای آخر هفته پیشنهاد بدید. نهایتاً دو فصل.","دیروز",350,3],["مریم","@taraneh-alidoosti","بازی ترانه علیدوستی توی فروشنده هنوز بعد از این همه سال برام تازه‌ست.","۲ روز پیش",310,14],["کاوه",null,"فیلمی که سال‌ها پیش دیدید و هنوز بهش فکر می‌کنید چیه؟ مال من زندگی‌های گذشته‌ست.","۳ روز پیش",260,4]];
+const subj=v=>v==null?null:typeof v==="string"?AR.find(a=>a[0]===v):TT[v];
 const TWTOTAL=64,TWPER=12;
-const tpost=(x,id)=>{const k=x%TP.length,r=TP[k];return {id,u:r[0],t:TT[r[1]],x:r[2],d:r[3],up:r[4],dn:r[5],rp:TRP[k]||[]}};
+const trow=x=>x%4===2?[TX[Math.floor(x/4)%TX.length],[]]:[TP[x%TP.length],TRP[x%TP.length]||[]];
+const tpost=(x,id)=>{const [r,rp]=trow(x);return {id,u:r[0],t:subj(r[1]),x:r[2],d:r[3],up:r[4],dn:r[5],rp}};
 function twBackend(tab,page,signal,q=""){
   return new Promise((ok,no)=>{
     const tm=setTimeout(()=>{
       if(Q.get("fail")==="1"&&page>1)return no(new Error("fail"));
       const all=Q.get("empty")==="1"?0:tab==="top"?24:TWTOTAL;
-      const idx=[];for(let x=0;x<all;x++){const k=tab==="top"?(x*5+3):x;if(!q||tmatch(TT[TP[k%TP.length][1]],q))idx.push([x,k])}
+      const idx=[];for(let x=0;x<all;x++){const k=tab==="top"?(x*5+3):x;if(!q||tmatch(subj(trow(k)[0][1]),q))idx.push([x,k])}
       const total=idx.length;
       const items=idx.slice((page-1)*TWPER,page*TWPER).map(([x,k])=>tpost(k,tab+x));
       if(tab==="top")items.sort((a,b)=>b.up-a.up);
@@ -977,7 +984,7 @@ const LINKRE=/(https?:|www\.|[a-z0-9-]+\.(com|ir|net|org|io|me|co|tv|app)\b)/i;
 const clen=s=>[...new Intl.Segmenter("fa",{granularity:"grapheme"}).segment(s)].length;
 const LOOKA=Q.get("look")==="a";
 const still=t=>M(t[3]+"-"+t[0]+".jpg");
-const poster=t=>M("p-"+t[0]+".jpg");
+const poster=t=>isA(t)?"media/artists/"+t[6]:M("p-"+t[0]+".jpg");
 const Av=({n,me,c})=>html`<i class=${"tzav"+(me?" me":"")+(c?" "+c:"")} aria-hidden="true">${[...n][0]}</i>`;
 const tzHost=()=>{let d=document.getElementById("tzhost");if(!d){d=document.createElement("div");d.id="tzhost";d.className="av6 av7 avtw";document.body.appendChild(d)}return d};
 function TwSheet({open,close,title,id,cls,focusX=true,children}){
@@ -1001,7 +1008,7 @@ function TwSheet({open,close,title,id,cls,focusX=true,children}){
       </div>
     </${motion.div}>`}</${React.Fragment}>`}</${AnimatePresence}>`,tzHost());
 }
-function tzSearch(q){return new Promise(ok=>setTimeout(()=>{const l=q.toLowerCase();ok(TT.filter(z=>z[4].toLowerCase().includes(l)||z[1].includes(q)||z[0].includes(l)).slice(0,8))},Q.get("load")==="1"?1e9:420))}
+function tzSearch(q){return new Promise(ok=>setTimeout(()=>{const n=tnorm(q);const f=z=>tnorm(z[4]).includes(n)||tnorm(z[1]).includes(n)||z[0].includes(n);ok([...TT.filter(f),...AR.filter(f)].slice(0,8))},Q.get("load")==="1"?1e9:420))}
 function TzPick({open,onClose,onPick}){
   const [q,setQ]=useState("");const [st,setSt]=useState("idle");const [res,setRes]=useState([]);const [ai,setAi]=useState(0);
   const reduced=useReducedMotion();const inp=useRef(null);const seq=useRef(0);
@@ -1019,12 +1026,12 @@ function TzPick({open,onClose,onPick}){
     else if(e.key==="ArrowUp"){e.preventDefault();setAi(a=>Math.max(a-1,0))}
     else if(e.key==="Enter"){e.preventDefault();onPick(res[ai])}
   };
-  const body=st==="idle"?html`<div class="tzmst">${SV("M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-4-4")}<b>اسم فیلم یا سریال را جستجو کن</b><span>فارسی یا انگلیسی، مثلاً Dune یا تلماسه</span></div>`
+  const body=st==="idle"?html`<div class="tzmst">${SV("M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-4-4")}<b>اسم فیلم، سریال یا هنرمند را جستجو کن</b><span>فارسی یا انگلیسی، مثلاً Dune یا نولان</span></div>`
     :st==="load"?html`<ul class="tzml" aria-hidden="true">${range(1,4).map(k=>html`<li key=${k} class="tzmsk"><span class="sk" style=${{width:40,height:58,borderRadius:7}}></span><span><span class="sk" style=${{width:150,height:14}}></span><span class="sk" style=${{width:100,height:11,marginTop:9}}></span></span></li>`)}</ul>`
     :!res.length?html`<div class="tzmst">${SV("M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-4-4M8 11h6")}<b>چیزی پیدا نشد</b><span>املای اسم را بررسی کن یا اسم انگلیسی‌اش را بنویس.</span></div>`
-    :html`<ul class="tzml" role="listbox" aria-label="نتیجه‌ها">${res.map((z,k)=>html`<li key=${z[0]} role="option" aria-selected=${k===ai}><button type="button" class=${k===ai?"hl":""} onMouseEnter=${()=>setAi(k)} onClick=${()=>onPick(z)}><img src=${poster(z)} alt=""/><span><bdi>${z[4]}</bdi><small>${z[1]} · ${z[2]} · <span class="num">${fa(z[5])}</span></small></span></button></li>`)}</ul>`;
-  return html`<${TwSheet} open=${open} close=${onClose} title="درباره‌ی کدام فیلم یا سریال؟" id="tzm" cls="tzm" focusX=${false}>
-      <label class="tzsrch">${SV("M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-4-4")}<input ref=${inp} type="text" enterkeyhint="search" autocomplete="off" value=${q} placeholder="جستجوی فیلم یا سریال" aria-label="جستجوی فیلم یا سریال" onInput=${e=>setQ(e.target.value)} onKeyDown=${key}/></label>
+    :html`<ul class="tzml" role="listbox" aria-label="نتیجه‌ها">${res.map((z,k)=>html`<li key=${z[0]} role="option" aria-selected=${k===ai}><button type="button" class=${k===ai?"hl":""} onMouseEnter=${()=>setAi(k)} onClick=${()=>onPick(z)}><img src=${poster(z)} alt=""/><span><bdi>${sName(z)}</bdi><small>${isA(z)?html`<bdi>${z[4]}</bdi> · ${z[2]}`:html`${z[1]} · ${z[2]} · <span class="num">${fa(z[5])}</span>`}</small></span></button></li>`)}</ul>`;
+  return html`<${TwSheet} open=${open} close=${onClose} title="درباره‌ی کدام فیلم، سریال یا هنرمند؟" id="tzm" cls="tzm" focusX=${false}>
+      <label class="tzsrch">${SV("M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-4-4")}<input ref=${inp} type="text" enterkeyhint="search" autocomplete="off" value=${q} placeholder="جستجوی فیلم، سریال یا هنرمند" aria-label="جستجوی فیلم، سریال یا هنرمند" onInput=${e=>setQ(e.target.value)} onKeyDown=${key}/></label>
       <div class="tzmb">${body}</div>
     </${TwSheet}>`;
 }
@@ -1033,7 +1040,6 @@ function TwCompose({onPost}){
   const ta=useRef(null);const reduced=useReducedMotion();const desk=useDesk();
   const n=clen(x.trim());const left=280-n;
   const send=()=>{
-    if(!t){setPick(true);return setErr("اول فیلم یا سریالی را که درباره‌اش می‌نویسی انتخاب کن.")}
     if(!n)return setErr("متن توییت خالی است.");
     if(left<0)return setErr("توییت حداکثر ۲۸۰ نویسه است.");
     if(LINKRE.test(x))return setErr("لینک در توییت مجاز نیست.");
@@ -1045,7 +1051,7 @@ function TwCompose({onPost}){
   const ease=[.22,1,.36,1];const dur=reduced?.12:.28;
   return html`<div class=${"tzc"+(open?" on":"")}>
     <${AnimatePresence} initial=${false}>${t&&html`<${motion.div} key=${t[0]} class="tzat" initial=${{height:0,opacity:0}} animate=${{height:"auto",opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:dur,ease}}>
-      <div class="tzat0"><img src=${poster(t)} alt=""/><span><bdi>${t[4]}</bdi><small>${t[1]} · ${t[2]} · <span class="num">${fa(t[5])}</span></small></span>
+      <div class="tzat0"><img src=${poster(t)} alt=""/><span><bdi>${sName(t)}</bdi><small>${isA(t)?html`<bdi>${t[4]}</bdi> · ${t[2]}`:html`${t[1]} · ${t[2]} · <span class="num">${fa(t[5])}</span>`}</small></span>
         <button type="button" class="tzatc" onMouseDown=${e=>e.preventDefault()} onClick=${()=>setPick(true)}>تغییر</button>
         <button type="button" class="tzatx" aria-label="برداشتن عنوان" onMouseDown=${e=>e.preventDefault()} onClick=${()=>{setT(null);ta.current&&ta.current.focus()}}>${SV("M6 6l12 12M18 6L6 18")}</button></div>
     </${motion.div}>`}</${AnimatePresence}>
@@ -1054,7 +1060,7 @@ function TwCompose({onPost}){
     </div>
     <${AnimatePresence} initial=${false}>${open&&html`<${motion.div} key="x" class="tzcx" initial=${{height:0,opacity:0}} animate=${{height:"auto",opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:dur,ease}}>
       <div class="tzcf">
-        ${!t&&html`<button type="button" class="tzchip" aria-haspopup="dialog" onMouseDown=${e=>e.preventDefault()} onClick=${()=>setPick(true)}>${SV("M4 6h16M4 12h16M4 18h10")}<span>درباره‌ی کدام فیلم یا سریال؟</span></button>`}
+        ${!t&&html`<button type="button" class="tzchip" aria-haspopup="dialog" onMouseDown=${e=>e.preventDefault()} onClick=${()=>setPick(true)}>${SV("M4 6h16M4 12h16M4 18h10")}<span>درباره‌ی کدام فیلم، سریال یا هنرمند؟</span></button>`}
         <span class=${"tzcnt num"+(left<0?" over":left<=20?" warn":"")} aria-live="polite">${fa(left)}</span>
         <${motion.button} type="button" class="tzsend" whileTap=${{scale:.95}} onMouseDown=${e=>e.preventDefault()} onClick=${send}>${SV(P_SEND)}<span>انتشار</span></${motion.button}>
       </div>
@@ -1064,20 +1070,20 @@ function TwCompose({onPost}){
   </div>`;
 }
 function TwCard({p,i,reduced,onDel}){
-  const [mine,setMine]=useState(0);const [open,setOpen]=useState(false);const [menu,setMenu]=useState(false);const [rep,setRep]=useState(p.rp);const [rx,setRx]=useState("");const [flag,setFlag]=useState(false);const [ask,setAsk]=useState(false);
+  const [mine,setMine]=useState(0);const [open,setOpen]=useState(false);const [menu,setMenu]=useState(false);const [rep,setRep]=useState(p.rp);const [rx,setRx]=useState("");const [flag,setFlag]=useState(false);const [ask,setAsk]=useState(false);const [rpt,setRpt]=useState(false);const [why,setWhy]=useState("");const [wx,setWx]=useState("");
   const own=p.u===ME;const up=p.up+(mine===1?1:0),dn=p.dn+(mine===-1?1:0);
   const vote=d=>{if(!TU)return location.href="../account/rollvana-login.html";setMine(m=>m===d?0:d)};
   const V=(d,v,l,path)=>html`<${motion.button} type="button" class=${"tza"+(mine===d?" on":"")+(d<0?" dn":"")} aria-pressed=${mine===d} aria-label=${l} whileTap=${{scale:.9}} onClick=${()=>vote(d)}>
     <${motion.span} class="tzai" animate=${mine===d&&!reduced?{rotate:d>0?[-14,8,0]:[14,-8,0],scale:[1,1.25,1]}:{rotate:0,scale:1}} transition=${{duration:.4}}>${SV(path)}</${motion.span}><span class="num">${fa(v)}</span></${motion.button}>`;
-  return html`<${motion.article} class="tzk" initial=${reduced?{opacity:0}:{opacity:0,y:16}} animate=${{opacity:1,y:0}} exit=${{opacity:0}} transition=${{duration:reduced?.15:.45,ease:[.22,1,.36,1],delay:reduced?0:Math.min((i%TWPER)*.04,.35)}}>
-    <a class="tzst" href="../title/rollvana-title.html"><img src=${still(p.t)} alt="" loading="lazy"/><span class="tzpill"><b>${p.t[1]}</b><small>${p.t[2]}</small></span></a>
+  return html`<${motion.article} class=${"tzk"+(p.t?"":" tzk0")} initial=${reduced?{opacity:0}:{opacity:0,y:16}} animate=${{opacity:1,y:0}} exit=${{opacity:0}} transition=${{duration:reduced?.15:.45,ease:[.22,1,.36,1],delay:reduced?0:Math.min((i%TWPER)*.04,.35)}}>
+    ${p.t&&html`<a class="tzst" href=${sHref(p.t)}><img src=${isA(p.t)?poster(p.t):still(p.t)} alt="" loading="lazy"/><span class="tzpill"><b>${p.t[1]}</b><small>${p.t[2]}</small></span></a>`}
     <div class="tzmore"><button type="button" class="tzib" aria-label="گزینه‌ها" aria-expanded=${menu} onClick=${()=>setMenu(m=>!m)}>${SV(P_MORE)}</button>
       <${AnimatePresence}>${menu&&html`<${motion.ul} class="tzmenu" initial=${{opacity:0,scale:.96}} animate=${{opacity:1,scale:1}} exit=${{opacity:0,scale:.96}} transition=${{duration:.14}}>
         ${own?html`<li><button type="button" onClick=${()=>setMenu(false)}>ویرایش</button></li><li><button type="button" class="bad" onClick=${()=>{setMenu(false);setAsk(true)}}>حذف</button></li>`
-        :html`<li><button type="button" disabled=${flag} onClick=${()=>{setFlag(true);setMenu(false)}}>${flag?"گزارش شد":"گزارش"}</button></li>`}
+        :html`<li><button type="button" disabled=${flag} onClick=${()=>{if(!TU)return location.href="../account/rollvana-login.html";setMenu(false);setWhy("");setWx("");setRpt(true)}}>${flag?"گزارش شد":"گزارش"}</button></li>`}
       </${motion.ul}>`}</${AnimatePresence}>
     </div>
-    <a class="tzt" href="../title/rollvana-title.html"><img src=${poster(p.t)} alt="" loading="lazy"/><span><b><bdi>${p.t[4]}</bdi></b><small>${p.t[2]} · <span class="num">${fa(p.t[5])}</span></small></span></a>
+    ${p.t&&html`<a class=${"tzt"+(isA(p.t)?" tza1":"")} href=${sHref(p.t)}><img src=${poster(p.t)} alt="" loading="lazy"/><span><b><bdi>${sName(p.t)}</bdi></b><small>${isA(p.t)?html`<bdi>${p.t[4]}</bdi> · ${p.t[2]}`:html`${p.t[2]} · <span class="num">${fa(p.t[5])}</span>`}</small></span></a>`}
     <p class="tzx">${p.x}</p>
     <footer class="tzf">
       <a class="tzu" href="../account/rollvana-profile.html"><${Av} n=${p.u} me=${own}/><span><b>${p.u}</b><time class="num">${p.d}</time></span></a>
@@ -1091,6 +1097,12 @@ function TwCard({p,i,reduced,onDel}){
         :html`<a class="tzrl" href="../account/rollvana-login.html">برای پاسخ دادن وارد شو</a>`}
       </div>
     </${motion.div}>`}</${AnimatePresence}>
+    ${!own&&html`<${TwSheet} open=${rpt} close=${()=>setRpt(false)} title="گزارش توییت" id=${"tzr"+p.id} cls="tzrep"><form class="tzrq" onSubmit=${e=>{e.preventDefault();if(!why)return;setFlag(true);setRpt(false)}}>
+      <p>چرا این توییت را گزارش می‌کنی؟</p>
+      <div class="tzro" role="radiogroup" aria-label="دلیل گزارش">${TREP.map(r=>html`<label key=${r} class=${"tzrr"+(why===r?" on":"")}><input type="radio" name=${"why"+p.id} value=${r} checked=${why===r} onChange=${()=>setWhy(r)}/><i aria-hidden="true"></i><span>${r}</span></label>`)}</div>
+      <${AnimatePresence} initial=${false}>${why===TREP[TREP.length-1]&&html`<${motion.div} key="wx" class="tzrw" initial=${{height:0,opacity:0}} animate=${{height:"auto",opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:reduced?.1:.22,ease:[.22,1,.36,1]}}><textarea rows="3" value=${wx} placeholder="توضیح کوتاه (اختیاری)" aria-label="توضیح گزارش" onInput=${e=>setWx(e.target.value)}></textarea></${motion.div}>`}</${AnimatePresence}>
+      <div class="tzdb"><button type="submit" class="rv-btn rv-btn--primary" disabled=${!why}>ارسال گزارش</button><button type="button" class="rv-btn" onClick=${()=>setRpt(false)}>انصراف</button></div>
+    </form></${TwSheet}>`}
     ${own&&html`<${TwSheet} open=${ask} close=${()=>setAsk(false)} title="حذف توییت" id=${"tzd"+p.id} cls="tzdel"><div class="tzdq"><p>این توییت و همه‌ی پاسخ‌هایش حذف می‌شود. این کار برگشت ندارد.</p><div class="tzdb"><button type="button" class="rv-btn tzdanger" onClick=${()=>{setAsk(false);onDel(p.id)}}>حذف توییت</button><button type="button" class="rv-btn" onClick=${()=>setAsk(false)}>انصراف</button></div></div></${TwSheet}>`}
   </${motion.article}>`;
 }
@@ -1106,6 +1118,7 @@ function TwSearch({q,setQ}){
       onClick=${e=>{e.preventDefault();setQ("");ref.current&&ref.current.focus()}}><${I} n="x"/></${motion.button}>`}</${AnimatePresence}>
   </label>`;
 }
+const TREP=["اسپویل بدون هشدار","توهین یا آزار","اسپم یا تبلیغ","محتوای نامناسب","ربطی به سینما ندارد","دلیل دیگر"];
 const TABS=[["new","تازه‌ترین"],["top","پرطرفدار این هفته"]];
 function App(){
   const desk=useDesk();const reduced=useReducedMotion();const [vw,setVw]=useState(innerWidth);
@@ -1141,7 +1154,7 @@ function App(){
   return html`<${React.Fragment}>
     <${Header} user=${TU} desk=${desk}/>
     <main class="arch av6 av7 avtw" id="arch">
-      <header class="fkh tzh"><div class="fkhc"><p class="rv-kicker">رولوانا توییت</p><h1>فیلم‌بازها چی می‌گن؟</h1><p class="fki">حرف‌های کوتاه درباره‌ی فیلم‌ها و سریال‌هایی که دیده‌اند.</p></div></header>
+      <header class="fkh tzh"><div class="fkhc"><p class="fkk">فضای گفت‌وگوی سینمایی</p><h1>رولوانا توییت</h1><p class="fki">اینجا درباره‌ی سینما حرف می‌زنیم، بدون اسپویل!</p></div></header>
       <div class="tzbar"><${TwCompose} onPost=${post}/></div>
       <div class="tzfh"><div class="fkrow"><${TwSearch} q=${q} setQ=${setQ}/><${Drop} label="مرتب‌سازی" value=${TABS.find(z=>z[0]===tab)[1]} opts=${TABS} isOn=${v=>v===tab} onPick=${go}/></div></div>
       <${motion.div} key=${tab+(st==="reset"?"-sk":"")} class="tzres" aria-busy=${st!=="idle"} initial=${{opacity:0,y:8}} animate=${{opacity:1,y:0}} transition=${{duration:reduced?.1:.22,ease:[.22,1,.36,1]}}>

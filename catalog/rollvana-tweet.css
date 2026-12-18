@@ -206,3 +206,24 @@ html.gold body .avtw .tzfh .fkrow>.fkd{flex:0 0 210px}
 @media (max-width:640px){html.gold body .avtw .tzfh .fkrow{flex-direction:column;gap:10px}html.gold body .avtw .tzfh .fkrow>.fkd{flex:none}}
 html.gold body .avtw .tzem .arclr{margin-top:16px}
 @media (max-width:1023px){html.gold body .avtw .tzfh .fkdb{height:46px;row-gap:3px;padding:0 12px}html.gold body .avtw .tzfh .fkdl{font-size:10.5px}}
+html.gold:not(.tzwide) body .avtw .tzk0 .tzx{padding-top:18px;padding-left:56px}
+html.gold:not(.tzwide) body .avtw .tzt.tza1 img{object-position:50% 20%}
+html.gold body .avtw .tzst img[src*="media/artists"]{object-position:50% 22%}
+html.gold body .avtw .tzml li img[src*="media/artists"],html.gold body .avtw .tzat0 img[src*="media/artists"]{object-position:50% 20%}
+html.gold body .avtw .fks.twsheet.tzrep{top:auto;max-height:calc(100dvh - 72px)}
+html.gold body .avtw .fks.twsheet.tzrep .fksb{flex:0 1 auto;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+html.gold body .avtw .twsheet.tzrep.modal{width:min(480px,calc(100vw - 48px))}
+html.gold body .avtw .tzrq>p{margin:0 0 14px;font:var(--rv-w-reg) 14px/1.7 var(--rv-font);color:var(--rv-m)}
+html.gold body .avtw .tzro{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+html.gold body .avtw .tzrr{position:relative;display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:var(--rv-r-ctl);background:var(--rv-fill-06);box-shadow:inset 0 0 0 1px var(--rv-hair-card);cursor:pointer;font:var(--rv-w-mid) 14px/1.4 var(--rv-font);color:var(--rv-t);transition:background var(--rv-t-fast),box-shadow var(--rv-t-fast)}
+html.gold body .avtw .tzrr input{position:absolute;opacity:0;pointer-events:none}
+html.gold body .avtw .tzrr i{width:16px;height:16px;flex:none;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--rv-m);transition:box-shadow var(--rv-t-fast)}
+html.gold body .avtw .tzrr.on{background:var(--rv-light-14);box-shadow:inset 0 0 0 1px var(--rv-light-55)}
+html.gold body .avtw .tzrr.on i{box-shadow:inset 0 0 0 5px var(--rv-light)}
+html.gold body .avtw .tzrr:has(input:focus-visible){box-shadow:inset 0 0 0 1px var(--rv-light)}
+@media (hover:hover){html.gold body .avtw .tzrr:not(.on):hover{background:var(--rv-fill-08)}}
+html.gold body .avtw .tzrw{overflow:hidden}
+html.gold body .avtw .tzrw textarea{display:block;width:100%;box-sizing:border-box;margin:0 0 20px;padding:12px 14px;border:0;outline:0;resize:none;border-radius:var(--rv-r-ctl);background:var(--rv-fill-06);box-shadow:inset 0 0 0 1px var(--rv-hair-card);font:var(--rv-w-reg) 14px/1.7 var(--rv-font);color:var(--rv-t)}
+html.gold body .avtw .tzrw textarea:focus{box-shadow:inset 0 0 0 1px var(--rv-light)}
+html.gold body .avtw .tzrw textarea::placeholder{color:var(--rv-m)}
+html.gold body .avtw .tzdb .rv-btn:disabled{opacity:.45;cursor:not-allowed}
