@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../system/v2/rollvana-v2-components.css">
 <link rel="stylesheet" href="rollvana-archive-v7.css?v=7">
 <link rel="stylesheet" href="rollvana-artists.css?v=22">
-<link rel="stylesheet" href="rollvana-buffs.css?v=11">
+<link rel="stylesheet" href="rollvana-buffs.css?v=15">
 </head><body class="axpage artpage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -933,7 +933,7 @@ function BuCard({b,i,reduced}){
   return html`<${motion.article} class="arc buc" data-i=${i} initial=${reduced?{opacity:0}:{opacity:0,y:14}} animate=${{opacity:1,y:0}} transition=${{duration:reduced?.15:.45,ease:EASE,delay:d}}>
     <span class="burole">فیلم‌باز</span>
     <div class="arbd">
-      <i class="buav" aria-hidden="true">${[...n][0].toUpperCase()}</i>
+      <i class="buav" aria-hidden="true"><${RVC.Avatar} kind=${i%3===1?"f":"m"}/></i>
       <h3 class="arn" dir="auto">${n}</h3>
       <p class="bubio" dir="auto">${bio||BDEF}</p>
     </div>

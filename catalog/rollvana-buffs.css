@@ -44,3 +44,9 @@ html.gold body .avbu .bust{margin-top:28px}
 html.gold body .avbu .bust b{font-weight:var(--rv-w-bold,700);color:var(--rv-t)}
 html.gold body .avbu .arc.buc>.arft{margin-top:16px;padding:12px 0 14px}
 @media (max-width:640px){html.gold body .avbu .arc.buc>.arbd{padding-top:42px}html.gold body .avbu .arc.buc .buav{margin-bottom:12px}html.gold body .avbu .bust{margin-top:18px}html.gold body .avbu .arc.buc>.arft{margin-top:12px;padding:10px 0 12px}}
+html.gold body .avbu .bust b{font-weight:inherit;color:inherit}
+html.gold body .avbu .arc.buc .buav{position:relative;overflow:hidden;background:var(--rv-night-0);color:var(--rv-m);box-shadow:inset 0 0 0 .5px var(--rv-hair-card);transition:none}
+html.gold body .avbu .arc.buc .buav .avw{display:block;width:74%;height:74%;margin-top:14%}
+html.gold body .avbu .arc.buc .buav .avw svg{display:block;width:100%;height:100%}
+@media (hover:hover){html.gold body .avbu .arc.buc:hover .buav{box-shadow:inset 0 0 0 .5px var(--rv-hair-card)}}
+html.gold body .avbu .arc.buc .buav{background:var(--rv-night-2)}
