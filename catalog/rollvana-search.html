@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="rollvana-archive-v6.css?v=5">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-components.css">
 <link rel="stylesheet" href="rollvana-archive-v7.css?v=7">
-<link rel="stylesheet" href="rollvana-search.css?v=7">
+<link rel="stylesheet" href="rollvana-search.css?v=13">
 </head><body class="axpage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -415,7 +415,7 @@ const LONGT=mk(null,"ماجراهای شگفت‌انگیز و باورنکرد�
 LONGT.sum="سفری طولانی با یک چمدان کهنه و نقشه‌ای ناتمام، که مرد داستان را از شهری به شهر دیگر می‌کشاند. هر ایستگاه ماجرایی تازه، آدمی تازه و دلیلی تازه برای ادامه‌ی راه است؛ و راه، هیچ‌وقت همان‌قدر که گمان می‌رفت کوتاه نیست.";
 const KIND={
 films:{sug:"Past Lives",data:FILMS,total:12480,yr:[1930,2025],t:"فیلم‌ها",one:"فیلم",path:"/movies",yl:"سال ساخت",sy:"جدیدترین سال ساخت",title:"../title/rollvana-title.html?kind=film",ph:"نام فارسی یا انگلیسی، یا شناسه‌ی IMDb",intro:"دنیای بی‌پایان سینما؛ از تازه‌ترین فیلم‌ها تا شاهکارهایی که هرگز قدیمی نمی‌شوند."},
-search:{sug:"Dune",data:null,total:15690,yr:[1930,2025],t:"جستجو",one:"عنوان",path:"/search",yl:"سال انتشار",sy:"جدیدترین سال انتشار",title:"../title/rollvana-title.html?kind=film",ph:"نام فیلم یا سریال، یا شناسه‌ی IMDb",intro:"فیلم یا سریالی که دنبالش هستی را با نام فارسی، انگلیسی یا شناسه‌ی IMDb پیدا کن."},
+search:{sug:"Dune",data:null,total:15690,yr:[1930,2025],t:"جستجو",one:"عنوان",path:"/search",yl:"سال انتشار",sy:"جدیدترین سال انتشار",title:"../title/rollvana-title.html?kind=film",ph:"نام فیلم یا سریال، یا شناسه‌ی IMDb",intro:"انتخاب‌هایی متناسب با سلیقه شما، برای تماشایی بهتر."},
 series:{sug:"Slow Horses",data:SERIES,total:3210,yr:[1990,2025],t:"سریال‌ها",one:"سریال",path:"/series",yl:"سال شروع پخش",sy:"جدیدترین سال پخش",title:"../title/rollvana-title.html?kind=series",ph:"نام فارسی یا انگلیسی سریال، یا شناسه‌ی IMDb",intro:"از میان دنیایی از داستان‌ها، سریال بعدی‌ات را پیدا کن."}
 };
 KIND.search.data=[...FILMS.map(t=>({...t,kd:"films"})),...SERIES.map(t=>({...t,kd:"series"}))];
@@ -1003,7 +1003,10 @@ function Footer(){
   </div></footer>`;
 }
 const SPRE=Q.get("s")||"";
-const ADV=[["type","نوع",[["","همه"],["films","فیلم"],["series","سریال"]]],["country","کشور",[["","همه"],["us","آمریکا"],["gb","انگلستان"],["fr","فرانسه"],["ca","کانادا"],["jp","ژاپن"],["de","آلمان"],["kr","کره جنوبی"],["in","هندوستان"],["it","ایتالیا"]]],["lang","زبان",[["","همه"],["en","انگلیسی"],["fr","فرانسوی"],["es","اسپانیایی"],["ja","ژاپنی"],["de","آلمانی"],["ko","کره‌ای"]]],["age","رده سنی",[["","همه"],["R","R"],["PG-13","PG-13"],["PG","PG"],["TV-MA","TV-MA"],["TV-14","TV-14"],["G","G"]]],["imdb","امتیاز IMDb",[["","همه‌ی امتیازها"],["9","بیشتر از ۹"],["8.5","بیشتر از ۸٫۵"],["8","بیشتر از ۸"],["7.5","بیشتر از ۷٫۵"],["7","بیشتر از ۷"],["6","بیشتر از ۶"],["5","بیشتر از ۵"]]],["sort","مرتب‌سازی",[["","پیش‌فرض"],["new","جدیدترین‌ها"],["mod","به‌روزترین‌ها"],["imdb","امتیاز IMDb"],["rv","امتیاز رولوانا"],["year","سال انتشار"]]]];
+const GENS=[["درام", "درام"], ["کمدی", "کمدی"], ["اکشن", "اکشن"], ["هیجان انگیز", "هیجان انگیز"], ["جنایی", "جنایی"], ["عاشقانه", "عاشقانه"], ["ماجراجویی", "ماجراجویی"], ["ترسناک", "ترسناک"], ["رازآلود", "رازآلود"], ["فانتزی", "فانتزی"], ["علمی تخیلی", "علمی تخیلی"], ["انیمیشن", "انیمیشن"], ["بیوگرافی", "بیوگرافی"], ["خانوادگی", "خانوادگی"], ["تاریخی", "تاریخی"], ["مستند", "مستند"], ["جنگی", "جنگی"], ["آهنگ", "آهنگ"], ["ورزشی", "ورزشی"], ["موزیکال", "موزیکال"], ["وسترن", "وسترن"], ["کوتاه", "کوتاه"], ["فیلم نوآر", "فیلم نوآر"], ["ابرقهرمانی", "ابرقهرمانی"], ["Dark Comedy", "Dark Comedy"]];
+const ADVO={type:[["","همه"],["films","فیلم"],["series","سریال"]],country:[["","همه‌ی کشورها"],...[["آمریکا", "آمریکا"], ["انگلستان", "انگلستان"], ["فرانسه", "فرانسه"], ["کانادا", "کانادا"], ["ژاپن", "ژاپن"], ["آلمان", "آلمان"], ["کره جنوبی", "کره جنوبی"], ["هندوستان", "هندوستان"], ["ایتالیا", "ایتالیا"], ["چين", "چين"], ["استرالیا", "استرالیا"], ["اسپانیا", "اسپانیا"], ["بلژیک", "بلژیک"], ["هنگ کنگ", "هنگ کنگ"], ["مکزیک", "مکزیک"], ["سوئد", "سوئد"], ["ایرلند", "ایرلند"], ["دانمارک", "دانمارک"], ["ترکیه", "ترکیه"], ["روسیه", "روسیه"], ["لهستان", "لهستان"], ["هلند", "هلند"], ["نروژ", "نروژ"], ["سوئیس", "سوئیس"], ["مجارستان", "مجارستان"]]],lang:[["","همه‌ی زبان‌ها"],...[["English", "English"], ["French", "French"], ["Spanish", "Spanish"], ["Japanese", "Japanese"], ["German", "German"], ["Korean", "Korean"], ["Italian", "Italian"], ["Hindi", "Hindi"], ["Russian", "Russian"], ["Mandarin", "Mandarin"], ["Arabic", "Arabic"], ["Latin", "Latin"], ["Cantonese", "Cantonese"], ["Chinese", "Chinese"], ["Portuguese", "Portuguese"], ["Turkish", "Turkish"], ["Swedish", "Swedish"], ["Hebrew", "Hebrew"], ["Polish", "Polish"], ["Danish", "Danish"], ["Norwegian", "Norwegian"], ["Tamil", "Tamil"], ["Thai", "Thai"], ["Greek", "Greek"], ["Ukrainian", "Ukrainian"]]],age:[["","همه‌ی رده‌ها"],...[["R", "R"], ["PG-13", "PG-13"], ["Not Rated", "Not Rated"], ["TV-MA", "TV-MA"], ["PG", "PG"], ["TV-14", "TV-14"], ["TV-PG", "TV-PG"], ["G", "G"], ["Unrated", "Unrated"], ["Approved", "Approved"], ["TV-G", "TV-G"], ["Passed", "Passed"], ["TV-Y7", "TV-Y7"], ["TV-Y", "TV-Y"], ["TV-Y7-FV", "TV-Y7-FV"], ["16+", "16+"], ["18+", "18+"], ["NC-17", "NC-17"], ["GP", "GP"], ["13+", "13+"], ["X", "X"], ["12", "12"], ["M/PG", "M/PG"], ["M", "M"], ["E10+", "E10+"]]],status:[["","همه"],["playing","در حال پخش"],["end_season","پایان فصل"],["finished","تمام‌شده"]],imdb:[["","همه‌ی امتیازها"],["9","بالای ۹"],["8.5","بالای ۸٫۵"],["8","بالای ۸"],["7.5","بالای ۷٫۵"],["7","بالای ۷"],["6.5","بالای ۶٫۵"],["6","بالای ۶"],["5","بالای ۵"],["-5","زیر ۵"]],sort:[["","پیش‌فرض"],["new","جدیدترین"],["modified","به‌روزشده"],["imdbRate","امتیاز IMDb"],["rvRate","امتیاز رولوانا"],["release","سال انتشار"]]};
+const ADVL={type:"نوع",country:"کشور سازنده",lang:"زبان اصلی",age:"رده‌ی سنی",status:"وضعیت سریال",imdb:"امتیاز IMDb",sort:"مرتب‌سازی"};
+const advN=v=>Object.entries(v).filter(([k,x])=>Array.isArray(x)?x.length:!!x).length;
 const ALLT=[...FILMS.map(t=>({...t,kd:"films"})),...SERIES.map(t=>({...t,kd:"series"}))];
 const hitsOf=q=>{const n=qNorm(q.trim());if(!n)return [];return ALLT.filter(t=>qHit(t,n)).slice(0,6).map((t,i)=>({t,c:cardOf(t,i).c}))};
 const allUrl=q=>"rollvana-search.html?q="+encodeURIComponent(q);
@@ -1013,7 +1016,19 @@ function useHits(q){
   return st;
 }
 function AdvGrid({v,setV}){
-  return html`<div class="fkg sradv">${ADV.map(([k,l,o])=>html`<${Drop} key=${k} out label=${l} on=${!!v[k]} value=${o.find(x=>x[0]===(v[k]||""))[1]} opts=${o} isOn=${x=>(v[k]||"")===x} onPick=${x=>setV({...v,[k]:x})}/>`)}</div>`;
+  const set=(k,x)=>setV({...v,[k]:x});const g=v.genre||[];
+  const sel=k=>html`<${Drop} key=${k} out label=${ADVL[k]} on=${!!v[k]} value=${ADVO[k].find(x=>x[0]===(v[k]||""))[1]} opts=${ADVO[k]} isOn=${x=>(v[k]||"")===x} onPick=${x=>set(k,x)}/>`;
+  const yr=x=>x.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[^0-9]/g,"").slice(0,4);
+  const num=(k,l,ph)=>html`<label class="fkd fkdo2" key=${k}><span class="fkfl">${l}</span><input class="fkin num" inputmode="numeric" dir="ltr" value=${v[k]||""} placeholder=${ph} onInput=${e=>set(k,yr(e.target.value))}/></label>`;
+  const txt=(k,l,ph)=>html`<label class="fkd fkdo2" key=${k}><span class="fkfl">${l}</span><input class="fkin" value=${v[k]||""} placeholder=${ph} onInput=${e=>set(k,e.target.value)}/></label>`;
+  const grp=(t,a,c)=>html`<fieldset class="fkgp"><legend>${t}</legend><div class=${"fkg sradv"+(c?" "+c:"")}>${a}</div></fieldset>`;
+  return html`<div class="sradvw">
+    ${grp("انتخاب محتوا",[sel("type"),html`<${Drop} key="genre" out multi label="ژانر" on=${g.length>0} value=${g.length?(g.length>2?g.slice(0,2).join("، ")+" +"+fa(g.length-2):g.join("، ")):"همه‌ی ژانرها"} opts=${GENS} isOn=${x=>g.includes(x)} onPick=${x=>set("genre",g.includes(x)?g.filter(y=>y!==x):[...g,x])}/>`,sel("imdb"),sel("sort")])}
+    <div class="srtg"><${FChip} on=${!!v.dub} label="دوبله فارسی" onClick=${()=>set("dub",!v.dub)}/><${FChip} on=${!!v.mini} label="مینی‌سریال" onClick=${()=>set("mini",!v.mini)}/></div>
+    ${grp("زبان و مشخصات",[sel("country"),sel("lang"),sel("age"),sel("status")])}
+    ${grp("سال انتشار",[num("from","از سال","مثلاً 2000"),num("to","تا سال","2026")],"sryr")}
+    ${grp("هنرمندان",[txt("cast","بازیگر","نام بازیگر"),txt("director","کارگردان","نام کارگردان"),txt("writer","نویسنده","نام نویسنده")],"srart")}
+  </div>`;
 }
 function HitRow({h,mob}){
   return html`<a class="srhit" href=${KIND[h.t.kd].title}>
@@ -1049,7 +1064,7 @@ function MSearch(){
   const [adv,setAdv]=useState(SPRE==="m-f");const [v,setV]=useState({});const reduced=useReducedMotion();const inp=useRef();
   useEffect(()=>{const f=()=>setOpen(true);addEventListener("rv-msearch",f);return()=>removeEventListener("rv-msearch",f)},[]);
   useEffect(()=>{if(!open)return;document.body.style.overflow="hidden";const k=e=>{if(e.key==="Escape")setOpen(false)};addEventListener("keydown",k);return()=>{document.body.style.overflow="";removeEventListener("keydown",k)}},[open]);
-  const st=useHits(q);const nv=Object.values(v).filter(Boolean).length;
+  const st=useHits(q);const nv=advN(v);
   const close=()=>setOpen(false);
   return html`<${AnimatePresence}>${open&&html`<${React.Fragment} key="ms">
     <${motion.div} class="scrim" onClick=${close} initial=${{opacity:0}} animate=${{opacity:1}} exit=${{opacity:0}} transition=${{duration:.25}}/>
