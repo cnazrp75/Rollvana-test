@@ -29,10 +29,10 @@ html.gold body .avjr .jkl{grid-template-columns:minmax(0,1fr);gap:24px}
 }
 @media (max-width:760px){
 html.gold body .avjr .jkfs{grid-template-columns:minmax(0,1fr);gap:16px}
-html.gold body .avjr .jkf{height:auto;aspect-ratio:4/5;display:block}
-html.gold body .avjr .jkfc{padding:108px 18px 18px;gap:8px;background:linear-gradient(to top,rgba(7,7,8,.85) 0%,rgba(7,7,8,0.85) 35.0%,rgba(7,7,8,0.838) 39.6%,rgba(7,7,8,0.803) 44.3%,rgba(7,7,8,0.75) 48.9%,rgba(7,7,8,0.681) 53.6%,rgba(7,7,8,0.602) 58.2%,rgba(7,7,8,0.515) 62.9%,rgba(7,7,8,0.425) 67.5%,rgba(7,7,8,0.335) 72.1%,rgba(7,7,8,0.248) 76.8%,rgba(7,7,8,0.169) 81.4%,rgba(7,7,8,0.1) 86.1%,rgba(7,7,8,0.047) 90.7%,rgba(7,7,8,0.012) 95.4%,rgba(7,7,8,0.0) 100.0%)}
+html.gold body .avjr .jkf{height:auto;aspect-ratio:4/3;display:block}
+html.gold body .avjr .jkfc{padding:72px 16px 16px;gap:8px;background:linear-gradient(to top,rgba(7,7,8,.85) 0%,rgba(7,7,8,0.85) 35.0%,rgba(7,7,8,0.838) 39.6%,rgba(7,7,8,0.803) 44.3%,rgba(7,7,8,0.75) 48.9%,rgba(7,7,8,0.681) 53.6%,rgba(7,7,8,0.602) 58.2%,rgba(7,7,8,0.515) 62.9%,rgba(7,7,8,0.425) 67.5%,rgba(7,7,8,0.335) 72.1%,rgba(7,7,8,0.248) 76.8%,rgba(7,7,8,0.169) 81.4%,rgba(7,7,8,0.1) 86.1%,rgba(7,7,8,0.047) 90.7%,rgba(7,7,8,0.012) 95.4%,rgba(7,7,8,0.0) 100.0%)}
 html.gold body .avjr .jkf h3{font-size:18px;max-width:none}
-html.gold body .avjr .jkf p{font-size:13px}
+html.gold body .avjr .jkf p{display:none}
 html.gold body .avjr .jkl{margin-top:28px;gap:20px}
 html.gold body .avjr .jki{grid-template-columns:120px minmax(0,1fr);column-gap:14px;align-items:start}
 html.gold body .avjr .jkii{width:120px;border-radius:10px}
