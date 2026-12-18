@@ -231,3 +231,40 @@ html.gold body .avtw .ztc textarea::placeholder{font-weight:300;color:rgba(242,2
 html.gold body .avtw .ztc>.tzav{margin-top:3px}
 @media (hover:hover){html.gold body .avtw .ztc textarea:not(:focus):hover{background:rgba(255,255,255,.07)}}
 @media (max-width:360px){html.gold body .avtw .ztc textarea{font-size:14px;padding:11px 12px}}
+html.gold body .avtw .ztsort{display:inline-flex;align-items:center;gap:6px;height:100%;padding:0 20px;border:0;background:none;cursor:pointer;font:var(--rv-w-bold) 15px/1 var(--rv-font);color:var(--rv-t);transition:background var(--rv-t-fast)}
+html.gold body .avtw .ztsort .i{width:16px;height:16px;color:var(--rv-m);transition:transform var(--rv-t-base) var(--rv-e-out)}
+html.gold body .avtw .ztsort[aria-expanded=true] .i{transform:rotate(180deg)}
+html.gold body .avtw .ztsort:focus-visible{outline:0;box-shadow:inset 0 0 0 1px var(--rv-light)}
+html.gold body .avtw .ztsp{flex:1}
+html.gold body .avtw .ztsl{display:flex;flex-direction:column;gap:6px}
+html.gold body .avtw .ztso1{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:0 14px;border:0;border-radius:var(--rv-r-ctl);background:var(--rv-fill-06);box-shadow:inset 0 0 0 1px var(--rv-hair-card);cursor:pointer;font:var(--rv-w-mid) 15px/1.3 var(--rv-font);color:var(--rv-t);text-align:start;transition:background var(--rv-t-fast),box-shadow var(--rv-t-fast)}
+html.gold body .avtw .ztso1.on{background:var(--rv-light-14);box-shadow:inset 0 0 0 1px var(--rv-light-55)}
+html.gold body .avtw .ztsk2{display:grid;place-items:center;width:20px;height:20px;color:var(--rv-light)}
+html.gold body .avtw .ztsk2 .i{width:18px;height:18px}
+html.gold body .avtw .ztso1:focus-visible{outline:0;box-shadow:inset 0 0 0 1px var(--rv-light)}
+html.gold body .avtw .fks.twsheet.ztso{top:auto;max-height:calc(100dvh - 72px)}
+html.gold body .avtw .fks.twsheet.ztso .fksb{flex:0 1 auto;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+html.gold body .avtw .twsheet.ztso.modal{width:min(420px,calc(100vw - 48px))}
+@media (hover:hover){
+html.gold body .avtw .ztsort:hover{background:var(--rv-fill-06)}
+html.gold body .avtw .ztso1:not(.on):hover{background:var(--rv-fill-08)}
+}
+html.gold body .avtw .ztfab{position:fixed;left:16px;bottom:max(calc(var(--ztb,74px) + 16px),calc(16px + env(safe-area-inset-bottom)));z-index:40;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:var(--rv-r-ctl);background:var(--rv-light);color:var(--rv-on-light);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+html.gold body .avtw .ztfab .i{width:22px;height:22px;stroke-width:2.2}
+html.gold body .avtw .ztfab:focus-visible{outline:0;box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 0 0 2px var(--rv-on-light)}
+html.gold body .avtw .ztc.ztfull{padding:0;border-bottom:0}
+html.gold body .avtw .ztc.ztfull textarea,html.gold body .avtw .ztc.ztfull.on textarea{min-height:150px}
+@media (max-width:360px){html.gold body .avtw .ztsort{padding:0 12px;font-size:14px}}
+html.gold body .avtw .fks.twsheet.ztnw .fksb{display:flex;flex-direction:column;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+html.gold body .avtw .twsheet.ztnw.modal .fsh-b{display:flex;flex-direction:column;min-height:0}
+html.gold body .avtw .ztwd{margin:0 0 16px;font:var(--rv-w-reg) 14px/1.8 var(--rv-font);color:var(--rv-m);text-wrap:pretty}
+html.gold body .avtw .ztpi{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+html.gold body .avtw .ztpih{display:flex;align-items:center;gap:10px;min-width:0}
+html.gold body .avtw .ztpih b{min-width:0;font:var(--rv-w-semi) 14px/1.4 var(--rv-font);color:var(--rv-t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.gold body .avtw .ztpb{display:inline-flex;align-items:center;gap:4px;flex:none;height:36px;padding:0 10px 0 12px;border:0;border-radius:var(--rv-r-ctl);background:var(--rv-fill-06);box-shadow:inset 0 0 0 1px var(--rv-hair-card);cursor:pointer;font:var(--rv-w-mid) 13px/1 var(--rv-font);color:var(--rv-t)}
+html.gold body .avtw .ztpb .i{width:16px;height:16px;transform:rotate(-90deg)}
+html.gold body .avtw .ztpb:focus-visible{outline:0;box-shadow:inset 0 0 0 1px var(--rv-light)}
+html.gold body .avtw .ztpi .tzmb{flex:1;min-height:0;overflow:auto}
+@media (hover:hover){html.gold body .avtw .ztpb:hover{background:var(--rv-fill-08)}}
+html.gold body .avtw .tzsrch input:focus-visible,html.gold body .avtw .tzrf input:focus-visible,html.gold body .avtw .tzrr input:focus-visible{box-shadow:none;border-radius:0}
+html.gold body .avtw .ztv{display:flex;flex-direction:column;flex:1;min-height:0}
