@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="rollvana-archive-v7.css?v=7">
 <link rel="stylesheet" href="rollvana-artists.css?v=22">
 <link rel="stylesheet" href="rollvana-actor.css?v=2">
-<link rel="stylesheet" href="rollvana-tweet.css?v=23">
+<link rel="stylesheet" href="rollvana-tweet.css?v=28">
 </head><body class="axpage artpage actpage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -982,7 +982,6 @@ const P_MORE="M5 12h.01M12 12h.01M19 12h.01";
 const P_SEND="M12 19V5M5 12l7-7 7 7";
 const LINKRE=/(https?:|www\.|[a-z0-9-]+\.(com|ir|net|org|io|me|co|tv|app)\b)/i;
 const clen=s=>[...new Intl.Segmenter("fa",{granularity:"grapheme"}).segment(s)].length;
-const LOOKA=Q.get("look")==="a";
 const still=t=>M(t[3]+"-"+t[0]+".jpg");
 const poster=t=>isA(t)?"media/artists/"+t[6]:M("p-"+t[0]+".jpg");
 const Av=({n,me,c})=>html`<i class=${"tzav"+(me?" me":"")+(c?" "+c:"")} aria-hidden="true">${[...n][0]}</i>`;
@@ -1037,7 +1036,7 @@ function TzPick({open,onClose,onPick}){
 }
 function TwCompose({onPost}){
   const [x,setX]=useState("");const [t,setT]=useState(null);const [pick,setPick]=useState(false);const [err,setErr]=useState("");const [fx,setFx]=useState(false);
-  const ta=useRef(null);const reduced=useReducedMotion();const desk=useDesk();
+  const ta=useRef(null);const reduced=useReducedMotion();
   const n=clen(x.trim());const left=280-n;
   const send=()=>{
     if(!n)return setErr("متن توییت خالی است.");
@@ -1045,27 +1044,28 @@ function TwCompose({onPost}){
     if(LINKRE.test(x))return setErr("لینک در توییت مجاز نیست.");
     onPost({x:x.trim(),t});setX("");setT(null);setErr("");setFx(false);ta.current&&ta.current.blur();
   };
-  if(!TU)return html`<div class="tzc tzg"><${Av} n="?"/><span>برای نوشتن توییت، پسندیدن و پاسخ دادن <a href="../account/rollvana-login.html">وارد شو</a>.</span></div>`;
+  if(!TU)return html`<div class="ztc tzg"><${Av} n="?"/><span>برای نوشتن توییت، پسندیدن و پاسخ دادن <a href="../account/rollvana-login.html">وارد شو</a>.</span></div>`;
   const choose=z=>{setT(z);setPick(false);setErr("");setTimeout(()=>ta.current&&ta.current.focus(),80)};
   const open=!!(fx||x||t||err||pick);
   const ease=[.22,1,.36,1];const dur=reduced?.12:.28;
-  return html`<div class=${"tzc"+(open?" on":"")}>
-    <${AnimatePresence} initial=${false}>${t&&html`<${motion.div} key=${t[0]} class="tzat" initial=${{height:0,opacity:0}} animate=${{height:"auto",opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:dur,ease}}>
-      <div class="tzat0"><img src=${poster(t)} alt=""/><span><bdi>${sName(t)}</bdi><small>${isA(t)?html`<bdi>${t[4]}</bdi> · ${t[2]}`:html`${t[1]} · ${t[2]} · <span class="num">${fa(t[5])}</span>`}</small></span>
-        <button type="button" class="tzatc" onMouseDown=${e=>e.preventDefault()} onClick=${()=>setPick(true)}>تغییر</button>
-        <button type="button" class="tzatx" aria-label="برداشتن عنوان" onMouseDown=${e=>e.preventDefault()} onClick=${()=>{setT(null);ta.current&&ta.current.focus()}}>${SV("M6 6l12 12M18 6L6 18")}</button></div>
-    </${motion.div}>`}</${AnimatePresence}>
-    <div class="tzcr"><${Av} n=${ME} me=${1}/>
-      <textarea ref=${ta} rows="3" value=${x} placeholder="از فیلمی که دیدی بنویس…" aria-label="متن توییت" onFocus=${()=>setFx(true)} onBlur=${()=>setFx(false)} onInput=${e=>{setX(e.target.value);setErr("")}}></textarea>
+  return html`<div class=${"ztc"+(open?" on":"")}>
+    <${Av} n=${ME} me=${1}/>
+    <div class="ztcb">
+      <textarea ref=${ta} rows="1" value=${x} placeholder="حرفت رو بزن؛ شاید شروع یه گفت‌وگوی جذاب باشه." aria-label="متن توییت" onFocus=${()=>setFx(true)} onBlur=${()=>setFx(false)} onInput=${e=>{setX(e.target.value);setErr("")}}></textarea>
+      <${AnimatePresence} initial=${false}>${t&&html`<${motion.div} key=${t[0]} class="tzat" initial=${{height:0,opacity:0}} animate=${{height:"auto",opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:dur,ease}}>
+        <div class="tzat0"><img src=${poster(t)} alt=""/><span><bdi>${sName(t)}</bdi><small>${isA(t)?html`<bdi>${t[4]}</bdi> · ${t[2]}`:html`${t[1]} · ${t[2]} · <span class="num">${fa(t[5])}</span>`}</small></span>
+          <button type="button" class="tzatc" onMouseDown=${e=>e.preventDefault()} onClick=${()=>setPick(true)}>تغییر</button>
+          <button type="button" class="tzatx" aria-label="برداشتن عنوان" onMouseDown=${e=>e.preventDefault()} onClick=${()=>{setT(null);ta.current&&ta.current.focus()}}>${SV("M6 6l12 12M18 6L6 18")}</button></div>
+      </${motion.div}>`}</${AnimatePresence}>
+      <${AnimatePresence}>${err&&html`<${motion.p} class="tzerr" role="alert" initial=${{opacity:0,height:0}} animate=${{opacity:1,height:"auto"}} exit=${{opacity:0,height:0}}>${err}</${motion.p}>`}</${AnimatePresence}>
+      <${AnimatePresence} initial=${false}>${open&&html`<${motion.div} key="x" class="tzcx" initial=${{height:0,opacity:0}} animate=${{height:"auto",opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:dur,ease}}>
+        <div class="tzcf">
+          ${!t&&html`<button type="button" class="tzchip" aria-haspopup="dialog" onMouseDown=${e=>e.preventDefault()} onClick=${()=>setPick(true)}>${SV("M4 6h16M4 12h16M4 18h10")}<span>فیلم، سریال یا هنرمند</span></button>`}
+          <span class=${"tzcnt num"+(left<0?" over":left<=20?" warn":"")} aria-live="polite">${fa(left)}</span>
+          <${motion.button} type="button" class="tzsend" whileTap=${{scale:.95}} disabled=${!n} onMouseDown=${e=>e.preventDefault()} onClick=${send}><span>ارسال</span></${motion.button}>
+        </div>
+      </${motion.div}>`}</${AnimatePresence}>
     </div>
-    <${AnimatePresence} initial=${false}>${open&&html`<${motion.div} key="x" class="tzcx" initial=${{height:0,opacity:0}} animate=${{height:"auto",opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:dur,ease}}>
-      <div class="tzcf">
-        ${!t&&html`<button type="button" class="tzchip" aria-haspopup="dialog" onMouseDown=${e=>e.preventDefault()} onClick=${()=>setPick(true)}>${SV("M4 6h16M4 12h16M4 18h10")}<span>درباره‌ی کدام فیلم، سریال یا هنرمند؟</span></button>`}
-        <span class=${"tzcnt num"+(left<0?" over":left<=20?" warn":"")} aria-live="polite">${fa(left)}</span>
-        <${motion.button} type="button" class="tzsend" whileTap=${{scale:.95}} onMouseDown=${e=>e.preventDefault()} onClick=${send}>${SV(P_SEND)}<span>انتشار</span></${motion.button}>
-      </div>
-    </${motion.div}>`}</${AnimatePresence}>
-    <${AnimatePresence}>${err&&html`<${motion.p} class="tzerr" role="alert" initial=${{opacity:0,height:0}} animate=${{opacity:1,height:"auto"}} exit=${{opacity:0,height:0}}>${err}</${motion.p}>`}</${AnimatePresence}>
     <${TzPick} open=${pick} onClose=${()=>setPick(false)} onPick=${choose}/>
   </div>`;
 }
@@ -1075,28 +1075,31 @@ function TwCard({p,i,reduced,onDel}){
   const vote=d=>{if(!TU)return location.href="../account/rollvana-login.html";setMine(m=>m===d?0:d)};
   const V=(d,v,l,path)=>html`<${motion.button} type="button" class=${"tza"+(mine===d?" on":"")+(d<0?" dn":"")} aria-pressed=${mine===d} aria-label=${l} whileTap=${{scale:.9}} onClick=${()=>vote(d)}>
     <${motion.span} class="tzai" animate=${mine===d&&!reduced?{rotate:d>0?[-14,8,0]:[14,-8,0],scale:[1,1.25,1]}:{rotate:0,scale:1}} transition=${{duration:.4}}>${SV(path)}</${motion.span}><span class="num">${fa(v)}</span></${motion.button}>`;
-  return html`<${motion.article} class=${"tzk"+(p.t?"":" tzk0")} initial=${reduced?{opacity:0}:{opacity:0,y:16}} animate=${{opacity:1,y:0}} exit=${{opacity:0}} transition=${{duration:reduced?.15:.45,ease:[.22,1,.36,1],delay:reduced?0:Math.min((i%TWPER)*.04,.35)}}>
-    ${p.t&&html`<a class="tzst" href=${sHref(p.t)}><img src=${isA(p.t)?poster(p.t):still(p.t)} alt="" loading="lazy"/><span class="tzpill"><b>${p.t[1]}</b><small>${p.t[2]}</small></span></a>`}
-    <div class="tzmore"><button type="button" class="tzib" aria-label="گزینه‌ها" aria-expanded=${menu} onClick=${()=>setMenu(m=>!m)}>${SV(P_MORE)}</button>
-      <${AnimatePresence}>${menu&&html`<${motion.ul} class="tzmenu" initial=${{opacity:0,scale:.96}} animate=${{opacity:1,scale:1}} exit=${{opacity:0,scale:.96}} transition=${{duration:.14}}>
-        ${own?html`<li><button type="button" onClick=${()=>setMenu(false)}>ویرایش</button></li><li><button type="button" class="bad" onClick=${()=>{setMenu(false);setAsk(true)}}>حذف</button></li>`
-        :html`<li><button type="button" disabled=${flag} onClick=${()=>{if(!TU)return location.href="../account/rollvana-login.html";setMenu(false);setWhy("");setWx("");setRpt(true)}}>${flag?"گزارش شد":"گزارش"}</button></li>`}
-      </${motion.ul}>`}</${AnimatePresence}>
-    </div>
-    ${p.t&&html`<a class=${"tzt"+(isA(p.t)?" tza1":"")} href=${sHref(p.t)}><img src=${poster(p.t)} alt="" loading="lazy"/><span><b><bdi>${sName(p.t)}</bdi></b><small>${isA(p.t)?html`<bdi>${p.t[4]}</bdi> · ${p.t[2]}`:html`${p.t[2]} · <span class="num">${fa(p.t[5])}</span>`}</small></span></a>`}
-    <p class="tzx">${p.x}</p>
-    <footer class="tzf">
-      <a class="tzu" href="../account/rollvana-profile.html"><${Av} n=${p.u} me=${own}/><span><b>${p.u}</b><time class="num">${p.d}</time></span></a>
-      <span class="tzas">${V(1,up,"پسندیدم",P_UP)}${V(-1,dn,"نپسندیدم",P_DN)}
-        <button type="button" class=${"tza"+(open?" on2":"")} aria-expanded=${open} aria-label="پاسخ‌ها" onClick=${()=>setOpen(o=>!o)}>${SV(P_RP)}<span class="num">${fa(rep.length)}</span></button></span>
-    </footer>
-    <${AnimatePresence} initial=${false}>${open&&html`<${motion.div} class="tzr" initial=${{opacity:0,height:0}} animate=${{opacity:1,height:"auto"}} exit=${{opacity:0,height:0}} transition=${{duration:reduced?.1:.25,ease:[.22,1,.36,1]}}>
-      <div class="tzri0">
-      ${rep.map((r,k)=>html`<div class="tzri" key=${k}><${Av} n=${r[0]} me=${r[0]===ME}/><div><p><b>${r[0]}</b><time class="num">${r[2]}</time></p><span>${r[1]}</span></div></div>`)}
-      ${TU?html`<form class="tzrf" onSubmit=${e=>{e.preventDefault();const v=rx.trim();if(!v||LINKRE.test(v)||clen(v)>280)return;setRep(a=>[...a,[ME,v,"همین حالا"]]);setRx("")}}><input value=${rx} placeholder="پاسخ تو…" aria-label="پاسخ" onInput=${e=>setRx(e.target.value)}/><button type="submit" class="tzsend sm" aria-label="ارسال پاسخ" disabled=${!rx.trim()}>${SV(P_SEND)}</button></form>`
-        :html`<a class="tzrl" href="../account/rollvana-login.html">برای پاسخ دادن وارد شو</a>`}
+  return html`<${motion.article} class="ztp" initial=${reduced?{opacity:0}:{opacity:0,y:10}} animate=${{opacity:1,y:0}} exit=${{opacity:0}} transition=${{duration:reduced?.15:.4,ease:[.22,1,.36,1],delay:reduced?0:Math.min((i%TWPER)*.03,.25)}}>
+    <a class="ztav" href="../account/rollvana-profile.html" aria-hidden="true" tabindex="-1"><${Av} n=${p.u} me=${own}/></a>
+    <div class="ztb">
+      <div class="zth"><a class="ztn" href="../account/rollvana-profile.html"><b>${p.u}</b></a><span class="ztd">·</span><time class="num ztd">${p.d}</time>
+        <div class="tzmore"><button type="button" class="tzib" aria-label="گزینه‌ها" aria-expanded=${menu} onClick=${()=>setMenu(m=>!m)}>${SV(P_MORE)}</button>
+          <${AnimatePresence}>${menu&&html`<${motion.ul} class="tzmenu" initial=${{opacity:0,scale:.96}} animate=${{opacity:1,scale:1}} exit=${{opacity:0,scale:.96}} transition=${{duration:.14}}>
+            ${own?html`<li><button type="button" onClick=${()=>setMenu(false)}>ویرایش</button></li><li><button type="button" class="bad" onClick=${()=>{setMenu(false);setAsk(true)}}>حذف</button></li>`
+            :html`<li><button type="button" disabled=${flag} onClick=${()=>{if(!TU)return location.href="../account/rollvana-login.html";setMenu(false);setWhy("");setWx("");setRpt(true)}}>${flag?"گزارش شد":"گزارش"}</button></li>`}
+          </${motion.ul}>`}</${AnimatePresence}>
+        </div>
       </div>
-    </${motion.div}>`}</${AnimatePresence}>
+      <p class="tzx">${p.x}</p>
+      ${p.t&&html`<a class=${"ztq"+(isA(p.t)?" tza1":"")} href=${sHref(p.t)}><img src=${poster(p.t)} alt="" loading="lazy"/><span><b><bdi>${sName(p.t)}</bdi></b><small>${isA(p.t)?html`<bdi>${p.t[4]}</bdi> · ${p.t[2]}`:html`${p.t[2]} · <span class="num">${fa(p.t[5])}</span>`}</small></span></a>`}
+      <div class="ztac">
+        <button type="button" class=${"tza"+(open?" on2":"")} aria-expanded=${open} aria-label="پاسخ‌ها" onClick=${()=>setOpen(o=>!o)}>${SV(P_RP)}<span class="num">${fa(rep.length)}</span></button>
+        ${V(1,up,"پسندیدم",P_UP)}${V(-1,dn,"نپسندیدم",P_DN)}
+      </div>
+      <${AnimatePresence} initial=${false}>${open&&html`<${motion.div} class="tzr" initial=${{opacity:0,height:0}} animate=${{opacity:1,height:"auto"}} exit=${{opacity:0,height:0}} transition=${{duration:reduced?.1:.25,ease:[.22,1,.36,1]}}>
+        <div class="tzri0">
+        ${rep.map((r,k)=>html`<div class="tzri" key=${k}><${Av} n=${r[0]} me=${r[0]===ME}/><div><p><b>${r[0]}</b><time class="num">${r[2]}</time></p><span>${r[1]}</span></div></div>`)}
+        ${TU?html`<form class="tzrf" onSubmit=${e=>{e.preventDefault();const v=rx.trim();if(!v||LINKRE.test(v)||clen(v)>280)return;setRep(a=>[...a,[ME,v,"همین حالا"]]);setRx("")}}><input value=${rx} placeholder="پاسخ تو…" aria-label="پاسخ" onInput=${e=>setRx(e.target.value)}/><button type="submit" class="tzsend sm" aria-label="ارسال پاسخ" disabled=${!rx.trim()}>${SV(P_SEND)}</button></form>`
+          :html`<a class="tzrl" href="../account/rollvana-login.html">برای پاسخ دادن وارد شو</a>`}
+        </div>
+      </${motion.div}>`}</${AnimatePresence}>
+    </div>
     ${!own&&html`<${TwSheet} open=${rpt} close=${()=>setRpt(false)} title="گزارش توییت" id=${"tzr"+p.id} cls="tzrep"><form class="tzrq" onSubmit=${e=>{e.preventDefault();if(!why)return;setFlag(true);setRpt(false)}}>
       <p>چرا این توییت را گزارش می‌کنی؟</p>
       <div class="tzro" role="radiogroup" aria-label="دلیل گزارش">${TREP.map(r=>html`<label key=${r} class=${"tzrr"+(why===r?" on":"")}><input type="radio" name=${"why"+p.id} value=${r} checked=${why===r} onChange=${()=>setWhy(r)}/><i aria-hidden="true"></i><span>${r}</span></label>`)}</div>
@@ -1106,28 +1109,28 @@ function TwCard({p,i,reduced,onDel}){
     ${own&&html`<${TwSheet} open=${ask} close=${()=>setAsk(false)} title="حذف توییت" id=${"tzd"+p.id} cls="tzdel"><div class="tzdq"><p>این توییت و همه‌ی پاسخ‌هایش حذف می‌شود. این کار برگشت ندارد.</p><div class="tzdb"><button type="button" class="rv-btn tzdanger" onClick=${()=>{setAsk(false);onDel(p.id)}}>حذف توییت</button><button type="button" class="rv-btn" onClick=${()=>setAsk(false)}>انصراف</button></div></div></${TwSheet}>`}
   </${motion.article}>`;
 }
-function TwSk({n}){return range(1,n).map(k=>html`<div class="tzk tzsk" key=${"s"+k} aria-hidden="true"><span class="sk tzst"></span><span class="tzskh"><span class="sk" style=${{width:36,height:52,borderRadius:7}}></span><span class="sk" style=${{width:120,height:13}}></span></span><span class="sk" style=${{width:"90%",height:14,margin:"18px 18px 0"}}></span><span class="sk" style=${{width:"62%",height:14,margin:"10px 18px 0"}}></span><span class="tzf"><span class="sk" style=${{width:110,height:28,borderRadius:14}}></span><span class="sk" style=${{width:120,height:28,borderRadius:14}}></span></span></div>`)}
-function TwSearch({q,setQ}){
+function TwSk({n}){return range(1,n).map(k=>html`<div class="ztp ztsk" key=${"s"+k} aria-hidden="true"><span class="sk ztska"></span><div class="ztb"><div class="zth"><span class="sk" style=${{width:64,height:13}}></span><span class="sk" style=${{width:56,height:11}}></span></div><span class="sk" style=${{width:"92%",height:14,marginTop:12}}></span><span class="sk" style=${{width:"64%",height:14,marginTop:10}}></span><span class="sk ztskq"></span><div class="ztac"><span class="sk" style=${{width:44,height:20}}></span><span class="sk" style=${{width:44,height:20}}></span><span class="sk" style=${{width:44,height:20}}></span></div></div></div>`)}
+function TwSearch({q,setQ,onClose}){
   const ref=useRef();const reduced=useReducedMotion();
-  return html`<label class="axsf" role="search"><span class="axsl">جستجوی توییت‌ها</span>
+  useEffect(()=>{const t=setTimeout(()=>ref.current&&ref.current.focus({preventScroll:true}),60);return()=>clearTimeout(t)},[]);
+  return html`<div class="ztsr"><label class="axsf" role="search"><span class="axsl">جستجوی توییت‌ها</span>
     <${I} n="search"/>
     <input ref=${ref} class="axin" type="text" inputMode="search" enterKeyHint="search" autoComplete="off" autoCapitalize="off" spellCheck="false" dir=${/^[A-Za-z0-9]/.test(q.trim())?"ltr":"rtl"} value=${q} placeholder="نام فیلم، سریال یا هنرمند"
-      onChange=${e=>setQ(e.target.value)} onKeyDown=${e=>{if(e.key==="Escape"&&q){e.preventDefault();setQ("")}}}/>
+      onChange=${e=>setQ(e.target.value)} onKeyDown=${e=>{if(e.key==="Escape"){e.preventDefault();q?setQ(""):onClose()}}}/>
     <${AnimatePresence} initial=${false}>${q&&html`<${motion.button} key="x" type="button" class="axx" aria-label="پاک کردن جستجو"
       initial=${{opacity:0,scale:.8}} animate=${{opacity:1,scale:1}} exit=${{opacity:0,scale:.8}} transition=${{duration:reduced?0:.16,ease:[.22,1,.36,1]}}
       onClick=${e=>{e.preventDefault();setQ("");ref.current&&ref.current.focus()}}><${I} n="x"/></${motion.button}>`}</${AnimatePresence}>
-  </label>`;
+  </label><button type="button" class="ztsx" onClick=${()=>{setQ("");onClose()}}>انصراف</button></div>`;
 }
 const TREP=["اسپویل بدون هشدار","توهین یا آزار","اسپم یا تبلیغ","محتوای نامناسب","ربطی به سینما ندارد","دلیل دیگر"];
 const TABS=[["new","تازه‌ترین"],["top","پرطرفدار این هفته"]];
 function App(){
-  const desk=useDesk();const reduced=useReducedMotion();const [vw,setVw]=useState(innerWidth);
-  useEffect(()=>{document.documentElement.classList.toggle("tzwide",LOOKA)},[]);
-  useEffect(()=>{const f=()=>setVw(innerWidth);addEventListener("resize",f);return()=>removeEventListener("resize",f)},[]);
+  const desk=useDesk();const reduced=useReducedMotion();
   const [tab,setTab]=useState(Q.get("tab")==="top"?"top":"new");
   const [items,setItems]=useState([]);const [n,setN]=useState(0);const [st,setSt]=useState("reset");const [pages,setPages]=useState(1);const [total,setTotal]=useState(0);
   const ac=useRef(null);const sent=useRef(null);
-  const [q,setQ]=useState(Q.get("q")||"");const qe=q.trim();
+  const [q,setQ]=useState(Q.get("q")||"");const qe=q.trim();const [so,setSo]=useState(!!qe);
+  useEffect(()=>{let f=0,v=-1;const de=document.documentElement;const tick=()=>{const h=document.querySelector(".hdr");const b=h?Math.max(0,Math.round(h.getBoundingClientRect().bottom)):0;if(b!==v){v=b;de.style.setProperty("--zth",b+"px")}f=requestAnimationFrame(tick)};tick();return()=>cancelAnimationFrame(f)},[]);
   const fetchP=page=>{ac.current&&ac.current.abort();const c=new AbortController();ac.current=c;return twBackend(tab,page,c.signal,qe)};
   useEffect(()=>{
     setSt("reset");setItems([]);setN(0);
@@ -1145,31 +1148,31 @@ function App(){
     return()=>{io.disconnect();removeEventListener("scroll",hit)};
   },[st,n,pages]);
   const go=k=>{if(k===tab)return;setSt("reset");setItems([]);setN(0);setTab(k)};
-  const post=({x,t})=>{const p={id:"me"+Date.now(),u:ME,t,x,d:"همین حالا",up:0,dn:0,rp:[]};if(qe&&!tmatch(t,qe))setQ("");if(tab!=="new")go("new");setItems(a=>[p,...a]);setTotal(v=>v+1)};
+  const post=({x,t})=>{const p={id:"me"+Date.now(),u:ME,t,x,d:"همین حالا",up:0,dn:0,rp:[]};if(qe&&!tmatch(t,qe)){setQ("");setSo(false)}if(tab!=="new")go("new");setItems(a=>[p,...a]);setTotal(v=>v+1)};
   const del=id=>{setItems(a=>a.filter(p=>p.id!==id));setTotal(v=>v-1)};
   const fade={initial:{opacity:0},animate:{opacity:1},exit:{opacity:0},transition:{duration:reduced?.1:.18,ease:[.22,1,.36,1]}};
   const empty=st==="idle"&&items.length===0;
-  const cols=vw>=1180?3:vw>=700?2:1;
-  const colsOf=a=>{const c=range(1,cols).map(()=>[]);a.forEach((p,k)=>c[k%cols].push([p,k]));return c};
+  const sw={initial:{opacity:0},animate:{opacity:1},exit:{opacity:0},transition:{duration:reduced?.1:.18}};
   return html`<${React.Fragment}>
     <${Header} user=${TU} desk=${desk}/>
     <main class="arch av6 av7 avtw" id="arch">
+      <div class="ztl">
       <header class="fkh tzh"><div class="fkhc"><p class="fkk">فضای گفت‌وگوی سینمایی</p><h1>رولوانا توییت</h1><p class="fki">اینجا درباره‌ی سینما حرف می‌زنیم، بدون اسپویل!</p></div></header>
-      <div class="tzbar"><${TwCompose} onPost=${post}/></div>
-      <div class="tzfh"><div class="fkrow"><${TwSearch} q=${q} setQ=${setQ}/><${Drop} label="مرتب‌سازی" value=${TABS.find(z=>z[0]===tab)[1]} opts=${TABS} isOn=${v=>v===tab} onPick=${go}/></div></div>
-      <${motion.div} key=${tab+(st==="reset"?"-sk":"")} class="tzres" aria-busy=${st!=="idle"} initial=${{opacity:0,y:8}} animate=${{opacity:1,y:0}} transition=${{duration:reduced?.1:.22,ease:[.22,1,.36,1]}}>
+      <div class="zttb"><${AnimatePresence} mode="wait" initial=${false}>${so?html`<${motion.div} key="s" class="zttbi" ...${sw}><${TwSearch} q=${q} setQ=${setQ} onClose=${()=>setSo(false)}/></${motion.div}>`
+        :html`<${motion.div} key="t" class="zttbi" ...${sw}><div class="zttabs" role="tablist" aria-label="مرتب‌سازی">${TABS.map(([k,l])=>html`<button key=${k} type="button" role="tab" aria-selected=${tab===k} class=${"zttab"+(tab===k?" on":"")} onClick=${()=>go(k)}><span>${l}${tab===k&&html`<${motion.i} layoutId="ztbar" class="ztbar" transition=${reduced?{duration:0}:{type:"spring",stiffness:420,damping:36}}/>`}</span></button>`)}</div>
+          <button type="button" class="ztsb" aria-label="جستجوی توییت‌ها" onClick=${()=>setSo(true)}><${I} n="search"/></button></${motion.div}>`}</${AnimatePresence}></div>
+      <${TwCompose} onPost=${post}/>
+      <${motion.div} key=${tab+(st==="reset"?"-sk":"")} class="tzres" aria-busy=${st!=="idle"} initial=${{opacity:0}} animate=${{opacity:1}} transition=${{duration:reduced?.1:.22,ease:[.22,1,.36,1]}}>
         ${empty&&qe?html`<div class="tzem"><p class="are1">توییتی درباره‌ی «${qe}» پیدا نشد</p><p class="are2">نام فیلم، سریال یا هنرمند را به فارسی یا انگلیسی امتحان کن.</p><button type="button" class="arclr" onClick=${()=>setQ("")}>پاک کردن جستجو</button></div>`
-        :empty?html`<div class="tzem"><p class="are1">${tab==="top"?"این هفته هنوز توییتی پسندیده نشده":"هنوز توییتی نوشته نشده"}</p><p class="are2">اولین نفری باش که درباره‌ی یک فیلم می‌نویسد.</p></div>`
-        :html`<div class="tzg2" style=${{"--c":cols}}>${colsOf(st==="reset"?range(1,cols*2):items).map((col,c)=>html`<div class="tzcol" key=${c}>
-            ${st==="reset"?html`<${TwSk} n=${col.length}/>`:col.map(([p,k])=>html`<${TwCard} key=${p.id} p=${p} i=${k} reduced=${reduced} onDel=${del}/>`)}
-            ${st==="more"&&html`<${TwSk} n=${1}/>`}
-          </div>`)}</div>`}
+        :empty?html`<div class="tzem"><p class="are1">${tab==="top"?"این هفته هنوز توییتی پسندیده نشده":"هنوز توییتی نوشته نشده"}</p><p class="are2">اولین نفری باش که درباره‌ی سینما می‌نویسد.</p></div>`
+        :html`<div class="ztfeed">${st==="reset"?html`<${TwSk} n=${4}/>`:items.map((p,k)=>html`<${TwCard} key=${p.id} p=${p} i=${k} reduced=${reduced} onDel=${del}/>`)}${st==="more"&&html`<${TwSk} n=${1}/>`}</div>`}
         <${AnimatePresence} initial=${false}>
           ${st==="error"&&html`<${motion.div} key="err" class="axerr" role="alert" ...${fade}><span>بارگذاری نشد</span><button type="button" class="axretry" onClick=${more}>دوباره</button></${motion.div}>`}
         </${AnimatePresence}>
         <div class="axsent" ref=${sent} aria-hidden="true"></div>
         ${st==="idle"&&n>=pages&&total>TWPER&&html`<p class="axend">همه‌ی توییت‌ها را دیدید</p>`}
       </${motion.div}>
+      </div>
     </main>
     <${Footer}/>
     ${!desk&&html`<${Tabs}/>`}
