@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="rollvana-archive-v7.css?v=7">
 <link rel="stylesheet" href="rollvana-artists.css?v=22">
 <link rel="stylesheet" href="rollvana-actor.css?v=2">
-<link rel="stylesheet" href="rollvana-tweet.css?v=38">
+<link rel="stylesheet" href="rollvana-tweet.css?v=40">
 </head><body class="axpage artpage actpage">
 <div id="app"></div>
 <script src="../home/media/vendor/react.production.min.js"></script>
@@ -1160,7 +1160,8 @@ function TwNew({open,close,onPost}){
 }
 function App(){
   const desk=useDesk();const reduced=useReducedMotion();
-  const [tab,setTab]=useState(TKEYS.includes(Q.get("tab"))?Q.get("tab"):"new");const [sOpen,setSOpen]=useState(false);const [nw,setNw]=useState(false);
+  const [tab,setTab]=useState(TKEYS.includes(Q.get("tab"))?Q.get("tab"):"new");const [sOpen,setSOpen]=useState(false);const [nw,setNw]=useState(false);const [fh,setFh]=useState(false);
+  useEffect(()=>{let ly=scrollY;const f=()=>{const y=scrollY;if(y<80)setFh(false);else if(y>ly+6)setFh(true);else if(y<ly-6)setFh(false);if(Math.abs(y-ly)>6||y<80)ly=y};addEventListener("scroll",f,{passive:true});return()=>removeEventListener("scroll",f)},[]);
   const [items,setItems]=useState([]);const [n,setN]=useState(0);const [st,setSt]=useState("reset");const [pages,setPages]=useState(1);const [total,setTotal]=useState(0);
   const ac=useRef(null);const sent=useRef(null);const pend=useRef([]);
   const [q,setQ]=useState(Q.get("q")||"");const qe=q.trim();const [so,setSo]=useState(!!qe);
@@ -1195,10 +1196,9 @@ function App(){
       <div class="zttb"><div class="fkrow ztrow"><${TwBox} q=${q} setQ=${setQ}/>
         <${Drop} label="مرتب‌سازی" on=${tab!=="new"} value=${TABS.find(z=>z[0]===tab)[1]} opts=${TABS} isOn=${v=>tab===v} onPick=${v=>go(v)}/>
       </div></div>
-      ${desk&&html`<${TwCompose} onPost=${post}/>`}
       <${TwSheet} open=${sOpen} close=${()=>setSOpen(false)} title="مرتب‌سازی" id="ztso" cls="ztso"><div class="ztsl" role="listbox" aria-label="مرتب‌سازی">${TABS.map(([k,l])=>html`<button key=${k} type="button" role="option" aria-selected=${tab===k} class=${"ztso1"+(tab===k?" on":"")} onClick=${()=>{go(k);setSOpen(false)}}><span>${l}</span><span class="ztsk2">${tab===k&&html`<${I} n="check"/>`}</span></button>`)}</div></${TwSheet}>
-      ${!desk&&html`<${motion.button} type="button" class="ztfab" aria-label="توییت جدید" whileTap=${{scale:.92}} onClick=${()=>{if(!TU)return location.href="../account/rollvana-login.html";setNw(true)}}><${I} n="plus"/></${motion.button}>`}
-      ${!desk&&html`<${TwNew} open=${nw} close=${()=>setNw(false)} onPost=${post}/>`}
+      ${html`<${motion.button} type="button" class="ztfab" aria-label="توییت جدید" aria-hidden=${fh} tabIndex=${fh?-1:0} initial=${false} animate=${fh?{y:96,opacity:0}:{y:0,opacity:1}} transition=${reduced?{duration:.1}:{duration:.28,ease:[.22,1,.36,1]}} whileTap=${{scale:.92}} onClick=${()=>{if(!TU)return location.href="../account/rollvana-login.html";setNw(true)}}><${I} n="plus"/></${motion.button}>`}
+      ${html`<${TwNew} open=${nw} close=${()=>setNw(false)} onPost=${post}/>`}
       <${motion.div} key=${tab+(st==="reset"?"-sk":"")} class="tzres" aria-busy=${st!=="idle"} initial=${{opacity:0}} animate=${{opacity:1}} transition=${{duration:reduced?.1:.22,ease:[.22,1,.36,1]}}>
         ${empty&&qe?html`<div class="tzem"><p class="are1">توییتی درباره‌ی «${qe}» پیدا نشد</p><p class="are2">نام فیلم، سریال یا هنرمند را به فارسی یا انگلیسی امتحان کن.</p><button type="button" class="arclr" onClick=${()=>setQ("")}>پاک کردن جستجو</button></div>`
         :empty?html`<div class="tzem"><p class="are1">${tab==="week"?"این هفته هنوز توییتی پسندیده نشده":"هنوز توییتی نوشته نشده"}</p><p class="are2">اولین نفری باش که درباره‌ی سینما می‌نویسد.</p></div>`
