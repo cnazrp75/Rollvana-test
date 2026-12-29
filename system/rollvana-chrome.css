@@ -29,3 +29,12 @@ html .hdr .login:hover,html .hdr .sub:hover{background:rgba(255,255,255,.16)!imp
 html .hdr .search{color:var(--ink-1)!important;will-change:width}
 html .hdr .search:focus-within{background:rgba(255,255,255,.14)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)!important}
 html .hdr .search input::placeholder{color:rgba(243,239,232,.62)}
+
+html.gold body .mfks{position:fixed;inset-inline:0;bottom:0;top:72px;z-index:61;display:flex;flex-direction:column;border-radius:20px 20px 0 0;background:var(--rv-night-1,#141416);box-shadow:inset 0 .5px 0 var(--rv-hair,rgba(255,255,255,.11)),0 -20px 50px rgba(0,0,0,.5);color:var(--rv-t,rgba(242,239,248,.94))}
+html.gold body .mfks .fksh2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;min-height:64px;padding:10px 16px 10px 68px;border-bottom:1px solid var(--rv-hair,rgba(255,255,255,.11))}
+html.gold body .mfks .fksh2 h2{margin:0;font:820 16px/1.4 var(--rv-font,IRANYekanX,system-ui,sans-serif)}
+html.gold body .mfks>.x{position:absolute;top:10px;left:12px;z-index:3;width:44px;height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--rv-fill-08,rgba(255,255,255,.08));color:var(--rv-t,rgba(242,239,248,.94));cursor:pointer}
+html.gold body .mfks>.x:hover{background:rgba(255,255,255,.1)}
+html.gold body .mfks>.x svg.i{width:20px;height:20px}
+html.gold body .mfks .fksb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
+html.gold body .mfks :is(.msec a,.mlib a,.mu,.mtg a){border-radius:10px!important}
