@@ -42,14 +42,13 @@ html.gold body .mfks :is(.msec a,.mlib a,.mu,.mtg a){border-radius:10px!importan
 html.gold body :is(.mfks,.mega) .mg{padding:16px!important;border-radius:10px!important}
 html.gold body :is(.mfks,.mega) .mg p{margin:0 0 14px!important}
 html.gold body :is(.mfks,.mega) .mg2{display:flex!important;gap:8px!important}
-html.gold body :is(.mfks,.mega) .mg2 a{flex:1 1 0;min-width:0;height:48px;padding:0 12px;display:flex;align-items:center;justify-content:center;border-radius:10px;white-space:nowrap;text-decoration:none;font-family:var(--rv-font,IRANYekanX,system-ui,sans-serif);font-size:14px;line-height:1}
+html.gold body :is(.mfks,.mega) .mg2 a{flex:none;height:40px;padding:0 16px;display:flex;align-items:center;justify-content:center;border-radius:10px;white-space:nowrap;text-decoration:none;font-family:var(--rv-font,IRANYekanX,system-ui,sans-serif);font-size:13px;line-height:1}
 html.gold body :is(.mfks,.mega) .mg2 .mgp{background:var(--rv-light,#F5C451);color:var(--rv-on-light,#141008);font-weight:820}
 html.gold body :is(.mfks,.mega) .mg2 .mgp:hover{background:var(--rv-light-hi,#F8D57A)}
 html.gold body :is(.mfks,.mega) .mg2 .mgs{background:none;box-shadow:inset 0 0 0 1px var(--rv-hair-ctl,rgba(255,255,255,.22));color:var(--rv-t,rgba(242,239,248,.94));font-weight:600}
 html.gold body :is(.mfks,.mega) .mg2 .mgs:hover{background:rgba(255,255,255,.06)}
 html.gold body .mega .mg{align-items:center!important}
 html.gold body .mega .mg p{margin:0!important}
-html.gold body .mega .mg2 a{flex:none;padding:0 20px}
 
 
 html.gold body :is(.mfks,.mega) .mso a{min-height:56px;color:var(--rv-t,rgba(242,239,248,.94));text-decoration:none}
