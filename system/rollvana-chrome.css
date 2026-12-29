@@ -50,3 +50,8 @@ html.gold body :is(.mfks,.mega) .mg2 .mgs:hover{background:rgba(255,255,255,.06)
 html.gold body .mega .mg{align-items:center!important}
 html.gold body .mega .mg p{margin:0!important}
 html.gold body .mega .mg2 a{flex:none;padding:0 20px}
+
+html.gold body .ft .ftsh{margin:20px 0 10px!important;font-size:14px;line-height:1.7;font-weight:600;color:rgba(242,239,248,.94)!important}
+html.gold body .ft .ftso{display:flex!important;flex-wrap:wrap;gap:8px;margin:0!important}
+html.gold body .ft .ftso a{width:auto!important;height:44px!important;padding:0 14px!important;display:inline-flex!important;align-items:center;gap:8px;border-radius:10px!important;white-space:nowrap;text-decoration:none;font-size:14px}
+html.gold body .ft .ftso a svg.i{flex:none;width:20px;height:20px}
