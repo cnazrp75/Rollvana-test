@@ -3,7 +3,7 @@
 <link rel="icon" type="image/svg+xml" sizes="32x32" href="../brand/rollvana-favicon-32.svg"><link rel="icon" type="image/svg+xml" sizes="16x16" href="../brand/rollvana-favicon-16.svg">
 <title>Rollvana Home</title>
 <link rel="stylesheet" href="../system/rollvana-tokens.css"><link rel="stylesheet" href="../system/rollvana-base.css"><link rel="stylesheet" href="../system/rollvana-catalog.css">
-<link rel="stylesheet" href="../system/rollvana-chrome.css">
+<link rel="stylesheet" href="../system/rollvana-chrome.css?v=menu2">
 <style>
 .hero .tFa{font-size:18px!important;font-weight:var(--w-heavy)!important;line-height:1.5}
 @media (min-width:1024px){.hero .tFa{font-size:26px!important}}
@@ -839,7 +839,7 @@ chev:'<path d="m6 9 6 6 6-6"/>',
 tgm:'<path d="m21 4-8.5 16-2.5-7-7-2.5Z"/><path d="m10 13 4-4"/>',
 x2:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
 });
-const MSEC=[["خانه","home","../home/home-v3.html"],["همه‌ی فیلم‌ها","film","../catalog/rollvana-archive-v7.html"],["همه‌ی سریال‌ها","tv","../catalog/rollvana-archive-v7.html?k=series"],["۲۵۰ فیلم برتر","top","../catalog/rollvana-top250.html"],["۲۵۰ سریال برتر","top","../catalog/rollvana-toptv.html"],["باکس‌آفیس","mticket","../catalog/rollvana-boxoffice.html"],["هنرمندان","user","../catalog/rollvana-artists.html"],["فیلم‌دوست‌ها","users","../catalog/rollvana-buffs.html"],["تقویم پخش","cal","../catalog/rollvana-calendar.html"],["بزودی","msoon","../catalog/rollvana-comingsoon.html"],["رولوانا توییت","mtweet","../catalog/rollvana-tweet.html"]];
+const MSEC=[["خانه","home","../home/home-v3.html"],["۲۵۰ فیلم برتر","top","../catalog/rollvana-top250.html"],["۲۵۰ سریال برتر","top","../catalog/rollvana-toptv.html"],["باکس‌آفیس","mticket","../catalog/rollvana-boxoffice.html"],["هنرمندان","user","../catalog/rollvana-artists.html"],["فیلم‌دوست‌ها","users","../catalog/rollvana-buffs.html"],["تقویم پخش","cal","../catalog/rollvana-calendar.html"],["بزودی","msoon","../catalog/rollvana-comingsoon.html"],["رولوانا توییت","mtweet","../catalog/rollvana-tweet.html"]];
 const MURL=(h,u)=>u?h+(h.includes("?")?"&":"?")+"user=1":h;
 Object.assign(ICON,{top:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/>',stack:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M6 5h12M9 2.5h6"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'});
 const MGEN={"فیلم":["اکشن","علمی‌تخیلی","درام","کمدی","ترسناک","انیمیشن","جنایی","عاشقانه","مستند"],"سریال":["درام","جنایی","علمی‌تخیلی","کمدی","فانتزی","انیمه","مینی‌سریال"]};
@@ -882,11 +882,10 @@ function AppMenu({user,desk}){
     ${desk?html`<${motion.div} class="mega" role="dialog" aria-label="همه‌ی بخش‌ها" ref=${ref}
         initial=${reduced?{opacity:0}:{opacity:0,y:-10,scale:.985}} animate=${{opacity:1,y:0,scale:1}} exit=${reduced?{opacity:0}:{opacity:0,y:-6,transition:{duration:.15}}} transition=${{duration:.28,ease:EASE}}>
         <${MenuBody} user=${user} close=${close}/></${motion.div}>`
-    :html`<${motion.div} class="sheet msheet" role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌ها"
-        initial=${reduced?{opacity:0}:{y:"100%"}} animate=${{y:0}} exit=${reduced?{opacity:0}:{y:"100%"}} transition=${{type:"spring",stiffness:300,damping:34}}
-        drag="y" dragConstraints=${{top:0,bottom:0}} dragElastic=${{top:0,bottom:.6}} onDragEnd=${(e,i)=>{if(i.offset.y>120||i.velocity.y>600)close()}}>
-        <div class="grab"><i></i></div><button class="x" onClick=${close} aria-label="بستن"><${I} n="x2"/></button>
-        <${MenuBody} user=${user} close=${close}/></${motion.div}>`}
+    :html`<${motion.div} class="fks mfks" role="dialog" aria-modal="true" aria-labelledby="mfks-t"
+        initial=${reduced?{opacity:0}:{y:"100%"}} animate=${{y:0,opacity:1}} exit=${reduced?{opacity:0}:{y:"100%"}} transition=${reduced?{duration:.15}:{type:"spring",stiffness:300,damping:34}}>
+        <div class="fksh2"><h2 id="mfks-t">منو</h2></div><button type="button" class="x" onClick=${close} aria-label="بستن منو"><${I} n="x2"/></button>
+        <div class="fksb"><${MenuBody} user=${user} close=${close}/></div></${motion.div}>`}
   </${React.Fragment}>`}</${AnimatePresence}>`;
 }
 function MoreNav(){
