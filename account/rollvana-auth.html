@@ -3,7 +3,7 @@
 <link rel="icon" type="image/svg+xml" sizes="32x32" href="../brand/rollvana-favicon-32.svg"><link rel="icon" type="image/svg+xml" sizes="16x16" href="../brand/rollvana-favicon-16.svg">
 <title>رولوانا · ورود و عضویت</title>
 <link rel="stylesheet" href="../system/rollvana-tokens.css"><link rel="stylesheet" href="../system/rollvana-base.css">
-<link rel="stylesheet" href="../system/rollvana-chrome.css?v=menu3">
+<link rel="stylesheet" href="../system/rollvana-chrome.css?v=menu4">
 <link rel="stylesheet" href="../system/rollvana-catalog.css"><link rel="stylesheet" href="../system/rollvana-archive.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
@@ -1026,7 +1026,7 @@ function Footer(){
   const Ic=d=>html`<svg class="i" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML=${{__html:d}}></svg>`;
   return html`<footer class="ft"><div class="fti">
     <div class="ftb"><span class="ftlg" role="img" aria-label="رولوانا" dangerouslySetInnerHTML=${{__html:LOGOS.frame}}/><p>حس خلسه‌ی تماشای فیلم و سریال؛ با دوبله و زیرنویس فارسی، هر جا که هستی.</p>
-      <div class="ftso"><a href="#" aria-label="رولوانا در تلگرام">${Ic(FT_TG)}</a><a href="#" aria-label="رولوانا در اینستاگرام">${Ic(FT_IG)}</a></div></div>
+      <p class="ftsh">در شبکه‌های اجتماعی همراه ما باشید.</p><div class="ftso"><a href="https://t.me/Rollvana" target="_blank" rel="noopener" aria-label="تلگرام رولوانا">${Ic(FT_TG)}<bdi dir="ltr">@Rollvana</bdi></a><a href="https://www.instagram.com/rollvana.tv" target="_blank" rel="noopener" aria-label="اینستاگرام رولوانا">${Ic(FT_IG)}<bdi dir="ltr">@Rollvana.Tv</bdi></a></div></div>
     ${FT_COLS.map(([h,l])=>html`<nav class="ftc" key=${h} aria-label=${h}><h3>${h}</h3><ul>${l.map(x=>html`<li key=${x}><a href="#">${x}</a></li>`)}</ul></nav>`)}
     <div class="ftl"><span>© ۱۴۰۵ رولوانا، همه‌ی حقوق محفوظ است</span></div>
   </div></footer>`;
