@@ -3,7 +3,7 @@
 <link rel="icon" type="image/svg+xml" sizes="32x32" href="../brand/rollvana-favicon-32.svg"><link rel="icon" type="image/svg+xml" sizes="16x16" href="../brand/rollvana-favicon-16.svg">
 <title>رولوانا · تقویم تماشا</title>
 <link rel="stylesheet" href="../system/rollvana-tokens.css"><link rel="stylesheet" href="../system/rollvana-base.css">
-<link rel="stylesheet" href="../system/rollvana-chrome.css?v=menu2">
+<link rel="stylesheet" href="../system/rollvana-chrome.css?v=menu3">
 <link rel="stylesheet" href="../system/rollvana-catalog.css"><link rel="stylesheet" href="../system/rollvana-archive.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
@@ -216,7 +216,7 @@ function MenuBody({user,close}){
   return html`<div class="mb">
     ${user?html`<a href=${MURL("../account/rollvana-dashboard.html",user)} class="mu"><span class="av" style=${{borderRadius:"50%",margin:0,width:44,height:44,fontSize:17}}><${RVC.Avatar}/></span><span><b>سینا</b><small>اشتراک فعال · ۲۴ روز مانده</small></span><svg class="i" viewBox="0 0 24 24" dangerouslySetInnerHTML=${{__html:ICON.left}}></svg></a>
       <div class="mlib"><a href=${MURL("../account/rollvana-dashboard.html?tab=saved",user)}><${I} n="list"/>نشان‌شده</a><a href=${MURL("../account/rollvana-dashboard.html?tab=history",user)}><${I} n="mhist"/>تاریخچه تماشا</a></div>`
-      :html`<div class="mg"><p>با حساب رولوانا نشان‌شده‌ها، ادامه‌ی تماشا و اعلان قسمت‌های تازه داری.</p><div class="mg2"><a href="#" class="cta">ورود یا ثبت‌نام</a><a href="#" class="sub">خرید اشتراک</a></div></div>`}
+      :html`<div class="mg"><p>با حساب رولوانا نشان‌شده‌ها، ادامه‌ی تماشا و اعلان قسمت‌های تازه داری.</p><div class="mg2"><a href="../account/rollvana-auth.html" class="mgp">ورود یا ثبت‌نام</a><a href="../subscription/rollvana-subscription.html" class="mgs">خرید اشتراک</a></div></div>`}
     <div class="mcol">
       <h3>بخش‌ها</h3>
       <div class="msec">${MSEC.map(([l,n,h])=>html`<a href=${MURL(h,user)} key=${l}><${I} n=${n}/>${l}</a>`)}</div>
