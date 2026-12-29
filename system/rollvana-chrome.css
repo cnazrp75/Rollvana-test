@@ -51,7 +51,11 @@ html.gold body .mega .mg{align-items:center!important}
 html.gold body .mega .mg p{margin:0!important}
 html.gold body .mega .mg2 a{flex:none;padding:0 20px}
 
-html.gold body .ft .ftsh{margin:20px 0 10px!important;font-size:14px;line-height:1.7;font-weight:600;color:rgba(242,239,248,.94)!important}
-html.gold body .ft .ftso{display:flex!important;flex-wrap:wrap;gap:8px;margin:0!important}
-html.gold body .ft .ftso a{width:auto!important;height:44px!important;padding:0 14px!important;display:inline-flex!important;align-items:center;gap:8px;border-radius:10px!important;white-space:nowrap;text-decoration:none;font-size:14px}
-html.gold body .ft .ftso a svg.i{flex:none;width:20px;height:20px}
+
+html.gold body :is(.mfks,.mega) .mso a{min-height:56px;color:var(--rv-t,rgba(242,239,248,.94));text-decoration:none}
+html.gold body :is(.mfks,.mega) .mso bdi{font-size:14px;font-weight:600;white-space:nowrap}
+html.gold body :is(.mfks,.mega) .mso .tgi{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff}
+html.gold body :is(.mfks,.mega) .mso .tgi svg.i{width:20px;height:20px}
+html.gold body :is(.mfks,.mega) .mso .igi{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+html.gold body .mfks .mso{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html.gold body .mfks .mso a{padding:8px 4px}

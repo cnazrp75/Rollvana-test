@@ -4,7 +4,7 @@
 <base href="../catalog/">
 <title>رولوانا · حساب من</title>
 <link rel="stylesheet" href="../system/rollvana-tokens.css"><link rel="stylesheet" href="../system/rollvana-base.css">
-<link rel="stylesheet" href="../system/rollvana-chrome.css?v=menu4">
+<link rel="stylesheet" href="../system/rollvana-chrome.css?v=menu5">
 <link rel="stylesheet" href="../system/rollvana-catalog.css"><link rel="stylesheet" href="../system/rollvana-archive.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-tokens.css">
 <link rel="stylesheet" href="../system/v2/rollvana-v2-chrome.css">
@@ -213,7 +213,6 @@ const MSEC=[["خانه","home","../home/home-v3.html"],["۲۵۰ فیلم برت�
 const MURL=(h,u)=>u?h+(h.includes("?")?"&":"?")+"user=1":h;
 Object.assign(ICON,{top:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/>',stack:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M6 5h12M9 2.5h6"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'});
 const MGEN={"فیلم":["اکشن","علمی‌تخیلی","درام","کمدی","ترسناک","انیمیشن","جنایی","عاشقانه","مستند"],"سریال":["درام","جنایی","علمی‌تخیلی","کمدی","فانتزی","انیمه","مینی‌سریال"]};
-const TG=[["@Rollvana","کانال رولوانا"]];
 function MenuBody({user,close}){
   const [g,setG]=useState(null);
   return html`<div class="mb">
@@ -232,8 +231,8 @@ function MenuBody({user,close}){
       </div>`)}
     </div>
     <div class="mcol">
-      <h3>تلگرام</h3>
-      <div class="mtg">${TG.map(([h,l])=>html`<a href=${"https://t.me/"+h.slice(1)} key=${h} target="_blank" rel="noopener"><span class="tgi"><${I} n="tgm"/></span><span><b>${l}</b><small><bdi dir="ltr">${h}</bdi> · تلگرام</small></span></a>`)}</div>
+      <h3>در شبکه‌های اجتماعی همراه ما باشید.</h3>
+      <div class="mtg mso"><a href="https://t.me/Rollvana" target="_blank" rel="noopener" aria-label="تلگرام رولوانا"><span class="tgi"><${I} n="tgm"/></span><bdi dir="ltr">@Rollvana</bdi></a><a href="https://www.instagram.com/rollvana.tv" target="_blank" rel="noopener" aria-label="اینستاگرام رولوانا"><span class="tgi igi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML=${{__html:FT_IG}}></svg></span><bdi dir="ltr">@Rollvana.Tv</bdi></a></div>
     </div>
   </div>`;
 }
@@ -1513,7 +1512,7 @@ function Footer(){
   const Ic=d=>html`<svg class="i" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML=${{__html:d}}></svg>`;
   return html`<footer class="ft"><div class="fti">
     <div class="ftb"><span class="ftlg" role="img" aria-label="رولوانا" dangerouslySetInnerHTML=${{__html:LOGOS.frame}}/><p>حس خلسه‌ی تماشای فیلم و سریال؛ با دوبله و زیرنویس فارسی، هر جا که هستی.</p>
-      <p class="ftsh">در شبکه‌های اجتماعی همراه ما باشید.</p><div class="ftso"><a href="https://t.me/Rollvana" target="_blank" rel="noopener" aria-label="تلگرام رولوانا">${Ic(FT_TG)}<bdi dir="ltr">@Rollvana</bdi></a><a href="https://www.instagram.com/rollvana.tv" target="_blank" rel="noopener" aria-label="اینستاگرام رولوانا">${Ic(FT_IG)}<bdi dir="ltr">@Rollvana.Tv</bdi></a></div></div>
+      <div class="ftso"><a href="#" aria-label="رولوانا در تلگرام">${Ic(FT_TG)}</a><a href="#" aria-label="رولوانا در اینستاگرام">${Ic(FT_IG)}</a></div></div>
     ${FT_COLS.map(([h,l])=>html`<nav class="ftc" key=${h} aria-label=${h}><h3>${h}</h3><ul>${l.map(x=>html`<li key=${x}><a href="#">${x}</a></li>`)}</ul></nav>`)}
     <div class="ftl"><span>© ۱۴۰۵ رولوانا، همه‌ی حقوق محفوظ است</span></div>
   </div></footer>`;
